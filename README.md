@@ -3,6 +3,8 @@
 [![Tests](https://github.com/mam084/pokemon-team-builder/actions/workflows/tests.yml/badge.svg)](https://github.com/mam084/pokemon-team-builder/actions/workflows/tests.yml)
 [![Refresh data](https://github.com/mam084/pokemon-team-builder/actions/workflows/refresh-data.yml/badge.svg)](https://github.com/mam084/pokemon-team-builder/actions/workflows/refresh-data.yml)
 
+**Try it: [champions-team-builder.streamlit.app](https://champions-team-builder.streamlit.app)** (free, no account; works on phones).
+
 A team builder for **Pokémon Champions** VGC (Reg M-C, plus Battle Stadium Singles) that learns from real
 results. It checks your team against the regulation, scores it against the meta with real damage calcs, finds
 swaps that fix your worst matchups, and plans the game against the six you're facing. Every model it ships is
