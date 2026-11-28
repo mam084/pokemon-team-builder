@@ -219,7 +219,7 @@ class TestApp(unittest.TestCase):
         self.assertIsNone(at.session_state["s0_preset"])
 
     def test_quick_picks_fill_the_slot(self):
-        at = click(fresh(), key="s0_example")  # the in-page example button (the sidebar is hidden on a phone)
+        at = click(fresh(), key="start_example")  # the in-page example button (the sidebar is hidden on a phone)
         self.assertClean(at)
         self.assertEqual(at.session_state["s0_species"], "Aerodactyl")
         at = click(at, key="s5_rm")
@@ -234,7 +234,7 @@ class TestApp(unittest.TestCase):
         self.assertClean(at)
 
     def test_cards_open_slots_and_spread_pills(self):
-        at = click(fresh(), key="s0_example")
+        at = click(fresh(), key="start_example")
         at = click(at, key="tp_edit3")  # tapping a team card opens that Pokémon's editor
         self.assertClean(at)
         self.assertEqual(at.session_state["slot_tabs"], at.session_state["s3_species"])

@@ -188,7 +188,7 @@ class TestDayOne(unittest.TestCase):
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=180)
         at.session_state["format"] = self.FAKE
         at = at.run()
-        b = next(b for b in at.sidebar.button if b.label == "Example team")
+        b = next(b for b in at.button if b.label == "Example team")   # the Start here card's
         at = b.click().run()
         self.assertEqual(at.session_state["format"], self.FAKE)
         # no tournaments yet: the last regulation's example, said to be from there

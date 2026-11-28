@@ -54,6 +54,11 @@ def inject_css() -> None:
 /* phones: tabs wrap onto a second row instead of scrolling off the edge ("Damag…") */
 @media (max-width: 640px) {{
   .stTabs [role="tablist"] {{ flex-wrap: wrap; overflow-x: visible; column-gap: 1rem; row-gap: .1rem; }}
+  /* the Start here card: on a phone, the pitch and buttons only, so the team is on the first screen
+     (the Guided tour walks through the steps) */
+  .st-key-start_here .start-steps {{ display: none; }}
+  .st-key-start_here {{ padding: .75rem .8rem; }}
+  .tp-empty {{ min-height: 90px; }}
 }}
 
 /* bordered containers read as raised cards, not outlines */

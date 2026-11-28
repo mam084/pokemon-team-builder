@@ -197,12 +197,14 @@ def sidebar() -> tuple[str, Dex, UsageData | None]:
         # stacked, not side by side: in a narrow sidebar two columns cut "Example team" to "Example te..."
         st.button("Import", width="stretch", type="primary" if paste.strip() else "secondary",
                   disabled=not paste.strip(), on_click=import_paste, args=(dex, "paste_side"))
-        example = example_for(fmt_id, dex)
-        st.button("Example team", width="stretch", disabled=example is None,
-                  help=(example[1][0].upper() + example[1][1:]) if example else "None yet for this format",
-                  on_click=load_example, args=(dex,))
-
         team = current_team()
+        from ui.start_here import card_showing
+        if not card_showing(team):   # while the Start here card is up, its own Example team button is the one
+            example = example_for(fmt_id, dex)
+            st.button("Example team", width="stretch", disabled=example is None,
+                      help=(example[1][0].upper() + example[1][1:]) if example else "None yet for this format",
+                      on_click=load_example, args=(dex,))
+
         if team:
             text = export_paste(team)
             with st.expander("Export paste"):
