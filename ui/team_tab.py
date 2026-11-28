@@ -45,10 +45,12 @@ def quick_picks(dex: Dex, usage: UsageData | None) -> list[tuple[str, str]]:
 def empty_slot(slot: int, dex: Dex, usage: UsageData | None, picks: list[tuple[str, str]]) -> None:
     team = current_team()
     if not team:  # the ways to start come first; single Pokémon to add come after
+        from ui.start_here import card_showing
         c = st.columns(2)
-        c[0].button("Load the example team", width="stretch", type="primary",
-                    on_click=load_example, args=(dex,), key=k(slot, "example"))
-        with c[1].popover("Paste a team", width="stretch"):
+        if not card_showing(team):   # the Start here card above has its own Example team button
+            c[0].button("Load the example team", width="stretch", type="primary",
+                        on_click=load_example, args=(dex,), key=k(slot, "example"))
+        with (c[1] if not card_showing(team) else c[0]).popover("Paste a team", width="stretch"):
             text = st.text_area("Showdown paste", height=180, key=k(slot, "paste"),
                                 placeholder="Paste a Showdown team here…", label_visibility="collapsed")
             st.button("Import", width="stretch", disabled=not text.strip(), key=k(slot, "paste_go"),

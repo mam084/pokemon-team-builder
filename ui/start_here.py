@@ -34,21 +34,29 @@ def hide() -> None:
     store().set_pref(HIDDEN, True)
 
 
+def card_showing(team) -> bool:
+    """Is the Start here card on the page? While the team is empty, unless the visitor hid it or the tour is on.
+    Shown before the browser's saved preferences arrive, so a new visitor's page doesn't jump when the card
+    pops in a moment later; only someone who hid it sees it briefly."""
+    if team:
+        return False
+    s = store()
+    from ui import tour
+    return not ((s.ready and s.pref(HIDDEN, False)) or tour.active())
+
+
 def start_here(team, dex) -> None:
     """The Start here card, while the team is empty and the visitor hasn't hidden it."""
-    if team:
+    if not card_showing(team):
         return
+    # Hiding waits for the saved list to load: writing before then would overwrite "My teams" with an empty list.
     s = store()
-    # Shown before the browser's saved preferences arrive, so a new visitor's page doesn't jump when the card
-    # pops in a moment later; only someone who hid it sees it briefly. Hiding waits for the saved list to
-    # load: writing before then would overwrite "My teams" with an empty list.
     from ui import tour
-    if (s.ready and s.pref(HIDDEN, False)) or tour.active():
-        return
     from ui.sidebar import load_example
     with st.container(border=True, key="start_here"):
         st.markdown(f"**Start here.** {PITCH}")
-        st.markdown("\n".join(f"{i}. **{title}.** {text}" for i, (title, text) in enumerate(STEPS, 1)))
+        steps = "".join(f"<li><b>{title}.</b> {_html(text)}</li>" for title, text in STEPS)
+        st.markdown(f'<ol class="start-steps">{steps}</ol>', unsafe_allow_html=True)
         b = st.container(key="button_row_start").columns(3)
         b[0].button("Guided tour", key="start_tour", type="primary", width="stretch",
                     on_click=tour.start, help="Two minutes: build a real team and see every tab, step by step.")
@@ -56,6 +64,12 @@ def start_here(team, dex) -> None:
                     on_click=load_example, args=(dex,))
         b[2].button("Hide", key="start_hide", width="stretch", on_click=hide, disabled=not s.ready,
                     help="It stays hidden in this browser. The tour is also at the bottom of every page.")
+
+
+def _html(text: str) -> str:
+    """The steps' **bold** as <b>, for the HTML list (markdown isn't read inside it)."""
+    import re
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
 
 
 def feedback_url() -> str:
@@ -74,8 +88,10 @@ def footer(team_size: int = 0) -> None:
                   help="Build a team and see every tab, step by step.")
     st.caption(f"Something confusing, wrong or missing? [Send feedback]({feedback_url()}). "
                "Usage data: Smogon and Pokémon Showdown replays; tournament teams: Limitless. "
+               "The app keeps anonymous counts of visits and which tabs are opened, nothing about who visited; "
+               "your teams stay in your browser and the page link. "
                "An unofficial fan tool, not affiliated with Nintendo, Game Freak, Creatures or The Pokémon "
                "Company; Pokémon and its names are their trademarks.")
 
 
-__all__ = ["start_here", "footer", "feedback_url", "HIDDEN", "PITCH"]
+__all__ = ["start_here", "card_showing", "footer", "feedback_url", "HIDDEN", "PITCH"]

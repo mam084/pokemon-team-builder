@@ -46,6 +46,18 @@ class TestStartHere(unittest.TestCase):
         self.assertIn("Start here.", text(at))                      # no pop-in a moment after the page loads
         self.assertTrue(at.button(key="start_hide").disabled)       # a write now would empty My teams
 
+    def test_one_example_button_while_the_card_is_up(self):
+        def examples(at):
+            return [b.key or "sidebar" for b in at.button if "example team" in b.label.lower()]
+        at = visitor()
+        self.assertEqual(examples(at), ["start_example"])
+        at = click(at, key="start_hide")                            # card gone: the other two come back
+        self.assertIn("s0_example", examples(at))
+        self.assertTrue(any(b.label == "Example team" for b in at.sidebar.button))
+
+    def test_usage_counts_are_disclosed(self):
+        self.assertIn("anonymous counts", text(visitor()))
+
     def test_feedback_link_on_every_page(self):
         at = visitor()
         self.assertTrue(any(FEEDBACK_URL in c.value for c in at.caption))
