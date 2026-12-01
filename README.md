@@ -79,7 +79,7 @@ python scripts/build.py Baxcalibur --mode hidden    # Hidden gems
 python scripts/build.py Baxcalibur --paste-only     # import straight into Showdown's teambuilder
 ```
 
-Click **Example team** in the sidebar to load a Garganacl team for Reg M-C.
+Click **Example team** to load a Hidden gems team built around Garchomp for Reg M-C.
 The app has light and dark themes. It follows your device setting by default,
 and you can switch in the top-right menu under Settings. Charts change colors
 to match.

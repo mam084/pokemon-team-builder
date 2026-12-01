@@ -12,68 +12,71 @@ from src.usage import UsageData, load_usage
 from ui.state import current_team, load_team
 from ui.url_state import share_link
 
-# A real winning team: 1st of 121 players (10-1) at a Limitless tournament on 2026-11-14. The app
-# grades it Strong; the old example (Garganacl, 0.1% of teams) graded Weak, a poor first impression.
-SAMPLE_TEAM = """Aerodactyl @ Aerodactylite
-Ability: Unnerve
-EVs: 2 HP / 32 Atk / 32 Spe
-Jolly Nature
-- Rock Slide
-- Dual Wingbeat
-- Tailwind
-- Wide Guard
-
-Sylveon @ Fairy Feather
-Ability: Pixilate
-EVs: 25 HP / 28 Def / 10 SpA / 3 Spe
-Modest Nature
-- Hyper Voice
-- Quick Attack
-- Hyper Beam
-- Detect
-
-Charizard @ Charizardite Y
-Ability: Blaze
-EVs: 2 HP / 32 SpA / 32 Spe
-Modest Nature
-- Heat Wave
-- Weather Ball
-- Solar Beam
-- Protect
-
-Kingambit @ Focus Sash
-Ability: Defiant
-EVs: 32 HP / 32 Atk / 2 SpD
-Adamant Nature
-- Kowtow Cleave
-- Sucker Punch
-- Iron Head
-- Low Kick
-
-Farigiraf @ Sitrus Berry
-Ability: Armor Tail
-EVs: 32 HP / 20 Def / 14 SpD
-Relaxed Nature
-- Psychic
-- Thunderbolt
-- Trick Room
-- Protect
-
-Garchomp @ Life Orb
+# A Hidden gems team: what the "Build a whole team around one Pokémon" builder made around Garchomp
+# (Dec 1, 2026), the highest-rated of the Hidden gems teams built around the 40 most-used Pokémon
+# (above 41% of tournament teams; On paper: Solid). It shows what the app does that others don't:
+# rare picks that win more than their players' ratings predict, instead of a copy of the meta's top team.
+SAMPLE_TEAM = """Garchomp @ Choice Scarf
 Ability: Rough Skin
 EVs: 2 HP / 32 Atk / 32 Spe
-Jolly Nature
+Adamant Nature
 - Dragon Claw
-- Stomping Tantrum
+- Rock Slide
 - Earthquake
+- Stomping Tantrum
+
+Aegislash @ Focus Sash
+Ability: Stance Change
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Poltergeist
+- King's Shield
+- Iron Head
+- Shadow Sneak
+
+Greninja @ Greninjite
+Ability: Protean
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Dark Pulse
+- Ice Beam
 - Protect
+- Hydro Pump
+
+Talonflame @ Sharp Beak
+Ability: Gale Wings
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Tailwind
+- Protect
+- Brave Bird
+- Flare Blitz
+
+Tsareena @ Wide Lens
+Ability: Queenly Majesty
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Triple Axel
+- Power Whip
+- Protect
+- Low Kick
+
+Rotom-Wash @ Sitrus Berry
+Ability: Levitate
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hydro Pump
+- Will-O-Wisp
+- Thunderbolt
+- Volt Switch
 """
 
 
 NEXT = "Next: the **Matchups** tab shows how it does against the meta."
-# A regulation's hand-picked example (checked to grade well); one without gets its newest big tournament
+# A regulation's hand-picked example; one without gets its newest big tournament
 # winner, and before its first tournaments the last regulation's pick if it's still legal.
-PINNED = {"regmc": (SAMPLE_TEAM, "the team that won a 121-player Reg M-C tournament on Nov 14 (10-1)")}
+PINNED = {"regmc": (SAMPLE_TEAM, "a Reg M-C Hidden gems team built around Garchomp: rare picks that win more than "
+                                  "their players' ratings predict")}
 MIN_PLAYERS = 32     # a winner of a smaller event says little
 RECENT_DAYS = 14     # among the last two weeks' winners, the biggest event
 

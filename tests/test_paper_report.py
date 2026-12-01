@@ -27,6 +27,15 @@ class TestBreakdown(unittest.TestCase):
         self.assertEqual(out["toughest"][0], ("Sun", 0.4))
         self.assertAlmostEqual(out["average"], (0.6 + 3 * 0.4) / 4)
 
+    def test_tailwind_is_left_out(self):
+        """Tailwind's sign (more of it, a little fewer wins) is about who runs it: the report doesn't show it."""
+        model = {"model": {"features": ["tool: Tailwind", "tool: Fake Out"], "coef": [-1.0, 1.0]}}
+        pushes = [("tool: Tailwind", -0.1), ("tool: Fake Out", -0.1)]
+        with mock.patch.object(P, "contributions", lambda m, a, b: pushes), \
+                mock.patch.object(P, "predict_match", lambda m, a, b: 0.5):
+            out = P.breakdown(model, [{"name": "me"}], [{"name": "A"}])
+        self.assertEqual([g for g, _, _ in out["parts"]], ["Fake Out"])
+
     def test_empty(self):
         self.assertEqual(P.breakdown({"model": {"features": [], "coef": []}}, [], [])["parts"], [])
 

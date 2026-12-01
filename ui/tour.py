@@ -34,7 +34,7 @@ STEPS = [
          "Open **Build a whole team around one Pokémon** (below your team). Pick who to build around and a **Style**: "
          "*Popular picks* leans on proven meta Pokémon, *Off-meta* picks any Pokémon for fit, *Hidden gems* "
          "finds rare picks that win more than expected. **Must include** keeps a partner you already want; **Leave out** skips ones you don't. "
-         "Then press **Build teams**, or **Build for me** here.",
+         "The tour starts you on *Hidden gems*. Then press **Build teams**, or **Build for me** here.",
          "builder"),
     Step("2 · Pick one of the three teams",
          "Each team leads with its **Team score** (how it compares with real tournament teams) and a "
@@ -88,6 +88,21 @@ def go(i: int, team_size: int) -> None:
 
 
 def start(team_size: int = 0) -> None:
+    # The tour builds Hidden gems teams (Popular picks tends to hand back a copy of the meta's top team),
+    # around the example team's lead, whose Hidden gems teams rate well. Set before the builder's widgets
+    # render, or they'd fill in their own defaults (Popular picks, the most used Pokémon).
+    ss = st.session_state
+    ss["build_mode"] = "hidden"
+    try:
+        from src.dex import load_dex
+        from src.formats import DEFAULT_FORMAT, FORMATS
+        from src.usage import load_usage
+        fmt = FORMATS.get(ss.get("format"), FORMATS[DEFAULT_FORMAT])
+        dex, usage = load_dex(fmt.regulation), load_usage(fmt.id)
+        if usage is not None:
+            ss["build_core"] = _example_core(fmt.id, dex, list(usage.team_sheet_usage(dex)))
+    except Exception:   # the tour still runs with the builder's own default
+        pass
     go(0, team_size)
 
 
@@ -99,8 +114,19 @@ def active() -> bool:
     return st.session_state.get(STEP) is not None
 
 
+def _example_core(fmt_id: str, dex, names: list[str]) -> str:
+    """Who the tour builds around when the visitor hasn't picked: the example team's first Pokémon (picked
+    because its Hidden gems teams rate well), else the most used one."""
+    from src.paste import parse_paste
+    from ui.sidebar import example_for
+    found = example_for(fmt_id, dex)
+    team = parse_paste(found[0], dex)[0] if found else []
+    first = team[0].species if team else None
+    return first if first in names else names[0]
+
+
 def build_for_me(fmt_id: str) -> None:
-    """Step 1's action: build three Popular picks teams around the chosen Pokémon (or the most used one)."""
+    """Step 1's action: build three Hidden gems teams around the chosen Pokémon (or the example's first one)."""
     from src.builder import build_teams
     from src.dex import load_dex
     from src.formats import FORMATS
@@ -113,8 +139,9 @@ def build_for_me(fmt_id: str) -> None:
     if usage is None:
         return
     names = list(usage.team_sheet_usage(dex))
-    core = ss.get("build_core") if ss.get("build_core") in names else names[0]
-    mode = ss.get("build_mode") if ss.get("build_mode") in ("popular", "hidden") else "popular"
+    core = ss.get("build_core") if ss.get("build_core") in names else _example_core(fmt_id, dex, names)
+    # Hidden gems unless the visitor picked another style in the builder (start() sets Hidden gems)
+    mode = ss.get("build_mode") if ss.get("build_mode") in ("popular", "neutral", "hidden") else "hidden"
     ss["build_core"], ss["build_mode"] = core, mode
     ss["built_teams"] = build_teams(core, dex, usage, doubles=fmt.is_doubles, mode=mode, weights=weights_for(mode),
                                     archetypes=archetypes_for(fmt_id), regulation=fmt.regulation,
@@ -150,7 +177,7 @@ def tour_banner(team_size: int, fmt_id: str) -> None:
                        on_click=go, args=(i - 1, team_size))
         if i == 1:
             cols[1].button("Build for me", key="tour_do", width="stretch",
-                           help="Builds three teams around the Pokémon picked in Build around (Popular picks).",
+                           help="Builds three Hidden gems teams around the Pokémon picked in Build around.",
                            on_click=build_for_me, args=(fmt_id,))
         elif i == 2:
             cols[1].button("Load Team 1", key="tour_do", width="stretch",
