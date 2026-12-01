@@ -42,7 +42,7 @@ class TestApp(unittest.TestCase):
     def test_example_team_renders_every_tab(self):
         at = click(fresh(), label="Example team")
         self.assertClean(at)
-        self.assertEqual(at.session_state["s0_species"], "Aerodactyl")
+        self.assertEqual(at.session_state["s0_species"], "Garchomp")
         self.assertFalse(at.error, [e.value for e in at.error])  # the example team is legal
         team = [at.session_state[f"s{i}_species"] for i in range(6)]
         for name in TABS[1:] + ["Team"]:
@@ -55,7 +55,7 @@ class TestApp(unittest.TestCase):
         self.assertIn("Toughest meta teams", md)
         # only the open tab is built, and the team (held in the Team tab's widgets) must survive
         self.assertEqual([at.session_state[f"s{i}_species"] for i in range(6)], team)
-        self.assertEqual(at.session_state["s1_move0"], "Hyper Voice")
+        self.assertEqual(at.session_state["s1_move0"], "Poltergeist")
 
     def test_pokemon_tab_build_around_and_real_team(self):
         at = open_tab(fresh(), "Pokémon")
@@ -137,9 +137,12 @@ class TestApp(unittest.TestCase):
         self.assertFalse(any(b.key == "start_example" for b in at.button))   # the card steps aside
         at = click(at, key="tour_next")
         self.assertEqual((at.session_state["tour_step"], at.session_state["main_tabs"]), (1, "Team"))
+        # the tour builds Hidden gems around the example's lead, not Popular picks around the most used
+        self.assertEqual((at.session_state["build_mode"], at.session_state["build_core"]), ("hidden", "Garchomp"))
         at = click(at, key="tour_do")                                         # Build teams for me
         self.assertClean(at)
         self.assertEqual(at.session_state["tour_step"], 2)
+        self.assertEqual(at.session_state["built_for"], ("Garchomp", "hidden"))
         self.assertEqual(len(at.session_state["built_teams"]), 3)
         at = click(at, key="tour_do")                                         # Load Team 1 for me
         self.assertClean(at)
@@ -221,7 +224,7 @@ class TestApp(unittest.TestCase):
     def test_quick_picks_fill_the_slot(self):
         at = click(fresh(), key="start_example")  # the in-page example button (the sidebar is hidden on a phone)
         self.assertClean(at)
-        self.assertEqual(at.session_state["s0_species"], "Aerodactyl")
+        self.assertEqual(at.session_state["s0_species"], "Garchomp")
         at = click(at, key="s5_rm")
         at = click(at, key="s5_quick0")  # a top pick for the team, straight into that slot
         self.assertClean(at)

@@ -63,10 +63,17 @@ class TestAppPolish(unittest.TestCase):
         at = open_tab(click(fresh(), label="Example team"), "Matchups")
         caps = " ".join(c.value for c in at.caption)
         self.assertNotIn("Beats it 1-on-1", caps)
-        self.assertTrue("**Your answers** (win 1-on-1)" in caps or "nothing on your team wins 1-on-1" in caps)
+        self.assertNotIn("1-on-1", caps)                                  # a doubles game isn't 1-on-1
+        self.assertTrue("**Hits it hardest** (KOs it first in the calcs)" in caps or "**Nothing KOs it first**" in caps)
         md = " ".join(m.value for m in at.markdown)
         self.assertIn("** in two hits", md)                            # no "2HKOs" jargon on the cards
         self.assertNotIn("2HKOs", md + caps)
+        # one headline score (the builder's), threats before the meta table, win chance only as a caption
+        self.assertTrue(any(m.value.startswith("#### Team score ") for m in at.markdown))
+        self.assertFalse(any(m.label == "Win chance" for m in at.metric))
+        self.assertIn("Win chance against the meta teams below", caps)
+        heads = [h.value for h in at.subheader]
+        self.assertLess(heads.index("Biggest threats to your team"), heads.index("Against the meta"))
         at = open_tab(at, "Playbook")
         caps = " ".join(c.value for c in at.caption)
         self.assertIn("are on the Battle plan tab", caps)

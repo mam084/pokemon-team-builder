@@ -76,6 +76,9 @@ Everything the app does, tab by tab. Back to the [README](../README.md).
   Singles), a pairing heatmap, your best answer to each of their Pokémon with
   the key calc (e.g. *Draco Meteor 83%*), and **counter picks** (meta Pokémon
   that beat that team).
+- The tab opens with the **team score** (the same 0-100 score the builder ranks teams by, with *Proven* and
+  *On paper* behind it) and the **biggest threats**; the average win chance is a caption under the meta
+  table, since between equal players a team moves it only a few points.
 - **Biggest threats**: the 30 most-used Pokémon ranked by
   `usage × (your Pokémon it 2HKOs + 1) ÷ (answers + 1)`, where an *answer*
   2HKOs it back while taking under 50%. Each row shows its hardest hits and

@@ -161,7 +161,12 @@ def team_check(fmt_id: str, team, dex, usage, chance: float) -> None:
         return
     proven, _ = seen["proven"]
     paper, paper_pct = seen["paper"]
-    st.markdown("#### Team check")
+    from src.team_rating import rate, score_line
+    rated = rate(team, dex, usage.teammates, chance, ref)
+    # One score, the same one the team builder ranks by; Proven and On paper are what goes into it.
+    st.markdown(f"#### {score_line(rated[1])}" if rated else "#### Team check")
+    if rated:
+        st.caption("Behind the score:")
     cols = st.columns(2)
     with cols[0].container(border=True):
         st.markdown(f"**Proven:** {proven}")
@@ -316,7 +321,8 @@ def matchups_tab(fmt_id, team, members, dex, usage, fmt) -> None:
     archetypes = archetypes_for(fmt_id)
     doubles = fmt.is_doubles
     if members:
-        jump_row(["Compare versions", "Biggest threats to your team", "Suggested swaps"])
+        jump_row(["Against the meta", "Compare versions", "Suggested swaps"])
+    threats = threats_section(fmt_id, team, members, dex, usage, doubles)
     section("Against the meta")
     how_it_works(
         "- **Meta teams** are rebuilt from Smogon teammate data: start from a popular Pokémon and keep adding "
@@ -349,17 +355,17 @@ def matchups_tab(fmt_id, team, members, dex, usage, fmt) -> None:
         if chances:
             team_check(fmt_id, team, dex, usage, cap_chance(learned_meta_sides(fmt_id)[0],
                                                             float(np.average(chances, weights=weights))))
-        c = st.container(key="metric_row").columns(4)
+        c = None if chances else st.container(key="metric_row").columns(4)
         if chances:
-            # one yardstick everywhere: the learned win chance (the calc score stays as a column)
+            # A footnote, not a headline: the team moves a win chance only a few points (the player decides
+            # most games), so the one score above leads and this says how the matchups spread out.
             avg = cap_chance(learned_meta_sides(fmt_id)[0], float(np.average(chances, weights=weights)))
-            c[0].metric("Win chance", f"{avg:.0%}", help="Usage-weighted average win chance against the meta "
-                                                         "teams below, from the learned model (equal players). "
-                                                         "Capped at the best real tournament team's.")
-            c[1].metric("Favorable", sum(p >= FAVORED for p in chances), help=f"{FAVORED:.0%}+ to win")
-            c[2].metric("Even", sum(1 - FAVORED < p < FAVORED for p in chances),
-                        help=f"Between {1 - FAVORED:.0%} and {FAVORED:.0%}: a coin flip decided by play")
-            c[3].metric("Unfavorable", sum(p <= 1 - FAVORED for p in chances), help=f"{1 - FAVORED:.0%} or less")
+            fav = sum(p >= FAVORED for p in chances)
+            even = sum(1 - FAVORED < p < FAVORED for p in chances)
+            unfav = sum(p <= 1 - FAVORED for p in chances)
+            st.caption(f"Win chance against the meta teams below: **{avg:.0%}** on average "
+                       f"({fav} favorable, {even} even, {unfav} unfavorable). Between equal players a team moves "
+                       "this only a few points: how you play decides most games.")
             table.insert(2, "win chance", [round(100 * p) for p in chances])
             untested = untested_parts(fmt_id, team_key(team))
             if untested:
@@ -412,7 +418,6 @@ def matchups_tab(fmt_id, team, members, dex, usage, fmt) -> None:
                 "and who answers what.")
     st.button("Open the Battle plan", key="to_battle_plan", on_click=_open_battle_plan)
 
-    threats = threats_section(fmt_id, team, members, dex, usage, doubles)
     swaps_section(team, dex, usage, fmt, threats)
 
 
@@ -426,8 +431,10 @@ def threats_section(fmt_id: str, team, members, dex, usage, doubles: bool) -> pd
         st.info("Add Pokémon on the **Team** tab to see which popular Pokémon threaten you.")
         return pd.DataFrame()
     how_it_works("The 30 most-used Pokémon (popular sets), ranked by **usage × (your Pokémon it KOs in two hits + 1) ÷ "
-                 "(answers + 1)**. An *answer* beats it 1-on-1: it needs fewer hits to KO it than it needs back, or "
-                 "the same number and it's faster (Choice Scarf counted).", "How threats are ranked")
+                 "(answers + 1)**. An *answer* KOs it first in the calcs: it needs fewer hits to KO it than it needs "
+                 "back, or the same number and it's faster (Choice Scarf counted). That's a damage-calc check, not a "
+                 "doubles game: Fake Out, Intimidate, priority, redirection and the partner's damage aren't in it.",
+                 "How threats are ranked")
     threats = cached_threats(fmt_id, team_key(team))
     if threats.empty:
         return threats
@@ -440,9 +447,9 @@ def threats_section(fmt_id: str, team, members, dex, usage, doubles: bool) -> pd
                 st.markdown(f"<div class='card-head'>{img}<div><b>{row['pokemon']}</b><br>"
                             f"{row['usage %']:.1f}% usage</div></div>", unsafe_allow_html=True)
                 n = int(row["2HKOs"])
-                answers = (f"**Your answers** (win 1-on-1): {row['answers']}" if row["answers"] != "none" else
-                           f"**No answer yet**: nothing on your team wins 1-on-1. "
-                           f"Your best hits on it: {row['your best hits']}")
+                answers = (f"**Hits it hardest** (KOs it first in the calcs): {row['answers']}"
+                           if row["answers"] != "none" else
+                           f"**Nothing KOs it first** in the calcs. Your best hits on it: {row['your best hits']}")
                 st.markdown(f"**Can KO {n} of your {len(team)}** in two hits  \n"
                             f"<span class='threat-detail'>Its best hits: {row['hardest hits']}</span>",
                             unsafe_allow_html=True)

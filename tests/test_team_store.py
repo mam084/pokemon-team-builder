@@ -60,7 +60,7 @@ class TestMyTeams(unittest.TestCase):
         at = click(with_store(), label="Example team")
         click(at, key="my_team_save")
         click(at, key="my_team_save")
-        self.assertEqual(list(at.session_state["my_teams"]), ["Aerodactyl + Sylveon + …"])
+        self.assertEqual(list(at.session_state["my_teams"]), ["Garchomp + Aegislash + …"])
 
     def test_waits_for_the_browser_list(self):
         at = AppTest.from_file(APP, default_timeout=120).run()

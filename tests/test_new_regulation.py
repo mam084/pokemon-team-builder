@@ -192,7 +192,7 @@ class TestDayOne(unittest.TestCase):
         at = b.click().run()
         self.assertEqual(at.session_state["format"], self.FAKE)
         # no tournaments yet: the last regulation's example, said to be from there
-        self.assertEqual(at.session_state["s0_species"], "Aerodactyl")
+        self.assertEqual(at.session_state["s0_species"], "Garchomp")
         self.assertTrue(any("last regulation" in s.value for s in at.success), [s.value for s in at.success])
         for tab in ["Analysis", "Matchups", "Playbook", "Damage calc", "Recommendations", "Pokémon"]:
             at.session_state["main_tabs"] = tab

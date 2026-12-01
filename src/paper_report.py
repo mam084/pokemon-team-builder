@@ -17,6 +17,10 @@ from src.match_model import GROUPS, contributions, predict_match
 
 POINTS = 25           # log-odds -> win-percentage points near 50%
 MIN_POINTS = 0.3      # smaller average pushes aren't worth a line
+# Groups the model fits but the report doesn't show. Tailwind's sign (teams with more of it won a little less)
+# is almost surely about who runs it, not Tailwind itself, and reads as bad advice to strong players.
+# The win chance still uses it; only the explanation leaves it out.
+HIDDEN = {"Tailwind"}
 
 # what would help when a part costs the team points
 FIX = {
@@ -82,7 +86,8 @@ def breakdown(model: dict, mine: list[dict], sides: list[dict], names: list[str]
             signs.setdefault(g, coef.get(name, 1.0))
     n = len(sides)
     total_w = sum(weights) or 1.0
-    parts = [(g, POINTS * v / total_w) for g, v in totals.items() if abs(POINTS * v / total_w) >= MIN_POINTS]
+    parts = [(g, POINTS * v / total_w) for g, v in totals.items()
+             if g not in HIDDEN and abs(POINTS * v / total_w) >= MIN_POINTS]
     parts.sort(key=lambda kv: kv[1])
     parts = [(g, v, fix_for(g, signs.get(g, 1.0)) if v < 0 else "") for g, v in parts]
     names = names or [f"Meta team {i + 1}" for i in range(n)]
