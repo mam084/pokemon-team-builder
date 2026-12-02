@@ -342,6 +342,9 @@ class TestAnalysis(unittest.TestCase):
         # popular Pokémon faster than your fastest are shown too (here: Choice Scarf users)
         faster = speeds[speeds["speed"] > mine]
         self.assertTrue(len(faster) and faster["pokemon"].str.contains("Scarf").all())
+        # a Scarf set is the base forme (Garchomp at 253), never a Scarf Mega
+        self.assertFalse(speeds["pokemon"].str.contains(r"Mega.*Scarf").any())
+        self.assertIn("Garchomp (Scarf, 25% of sets)", set(faster["pokemon"]))
         cover = coverage_vs_meta(self.members, self.dex, self.usage, n=5)
         self.assertEqual(len(cover), 5)
 
