@@ -1,17 +1,17 @@
 {
  "regulation": "regmc",
- "usage_month": "2026-10",
- "teams": 5626,
- "pairing_teams": 2186,
- "train_teams": 1741,
- "test_teams": 1699,
+ "usage_month": "2026-11",
+ "teams": 5670,
+ "pairing_teams": 2498,
+ "train_teams": 1528,
+ "test_teams": 1644,
  "train_tournaments": 34,
  "test_tournaments": 36,
  "test_dates": [
-  "2026-11-20",
-  "2026-11-27"
+  "2026-11-23",
+  "2026-12-01"
  ],
- "queries": 10194,
+ "queries": 9864,
  "candidate_pool": 68,
  "tuned_weights": {
   "synergy": 1.0,
@@ -21,42 +21,42 @@
   "meta": 0.0,
   "plan": 0.0
  },
- "train_mrr": 0.6864,
+ "train_mrr": 0.657,
  "results": {
   "tuned weights": {
-   "hit@1": 0.5461,
-   "hit@5": 0.7861,
-   "hit@10": 0.8494,
-   "mrr": 0.6528,
-   "in_pool": 0.9368
+   "hit@1": 0.5285,
+   "hit@5": 0.7656,
+   "hit@10": 0.8414,
+   "mrr": 0.6347,
+   "in_pool": 0.9329
   },
   "hand-set weights": {
-   "hit@1": 0.1867,
-   "hit@5": 0.4616,
-   "hit@10": 0.6199,
-   "mrr": 0.3266,
-   "in_pool": 0.9368
+   "hit@1": 0.1876,
+   "hit@5": 0.4698,
+   "hit@10": 0.6285,
+   "mrr": 0.3301,
+   "in_pool": 0.9329
   },
   "synergy only": {
-   "hit@1": 0.5461,
-   "hit@5": 0.7861,
-   "hit@10": 0.8494,
-   "mrr": 0.6528,
-   "in_pool": 0.9368
+   "hit@1": 0.5285,
+   "hit@5": 0.7656,
+   "hit@10": 0.8414,
+   "mrr": 0.6347,
+   "in_pool": 0.9329
   },
   "popularity only": {
-   "hit@1": 0.0665,
-   "hit@5": 0.3564,
-   "hit@10": 0.4906,
-   "mrr": 0.2112,
-   "in_pool": 0.9368
+   "hit@1": 0.0946,
+   "hit@5": 0.3404,
+   "hit@10": 0.4586,
+   "mrr": 0.2219,
+   "in_pool": 0.9329
   },
   "before: lift synergy": {
-   "hit@1": 0.4334,
-   "hit@5": 0.6946,
-   "hit@10": 0.7767,
-   "mrr": 0.5512,
-   "in_pool": 0.9368
+   "hit@1": 0.4146,
+   "hit@5": 0.6698,
+   "hit@10": 0.7465,
+   "mrr": 0.532,
+   "in_pool": 0.9329
   },
   "random": {
    "hit@1": 0.0147,
@@ -67,5 +67,5 @@
   }
  },
  "format": "gen9championsvgc2026regmc",
- "seconds": 1259.9
+ "seconds": 1107.4
 }

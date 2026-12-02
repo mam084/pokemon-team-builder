@@ -12,21 +12,21 @@ Pokémon ranks** among about 68 candidates. This is repeated
 for every member of every team.
 
 <!-- generated:recommender -->
-Tournaments are split by date. The teammate model learned from the 2,186 oldest teams (plus replays from before the next tournaments) and the weights were tuned by grid search on the next 1,741. Every number below comes from
-1,699 teams in the 36 newest tournaments (2026-11-20 to
-2026-11-27), which neither ever saw.
+Tournaments are split by date. The teammate model learned from the 2,498 oldest teams (plus replays from before the next tournaments) and the weights were tuned by grid search on the next 1,528. Every number below comes from
+1,644 teams in the 36 newest tournaments (2026-11-23 to
+2026-12-01), which neither ever saw.
 
 | model | top 1 | top 5 | top 10 | MRR |
 |---|---|---|---|---|
-| tuned weights | 54.6% | 78.6% | 84.9% | 0.653 |
-| hand-set weights | 18.7% | 46.2% | 62.0% | 0.327 |
-| synergy only | 54.6% | 78.6% | 84.9% | 0.653 |
-| popularity only | 6.7% | 35.6% | 49.1% | 0.211 |
-| before: lift synergy | 43.3% | 69.5% | 77.7% | 0.551 |
+| tuned weights | 52.8% | 76.6% | 84.1% | 0.635 |
+| hand-set weights | 18.8% | 47.0% | 62.8% | 0.330 |
+| synergy only | 52.8% | 76.6% | 84.1% | 0.635 |
+| popularity only | 9.5% | 34.0% | 45.9% | 0.222 |
+| before: lift synergy | 41.5% | 67.0% | 74.7% | 0.532 |
 | random | 1.5% | 7.3% | 14.7% | 0.071 |
 
-- The tuned weights find the missing Pokémon **first try 55% of the
-  time** and in the top 10 85% of the time: 100% better MRR than the
+- The tuned weights find the missing Pokémon **first try 53% of the
+  time** and in the top 10 84% of the time: 92% better MRR than the
   weights the recommender originally shipped with.
 <!-- /generated:recommender -->
 - **Two Mega Stones are normal**: 81% of these tournament teams carry two (you
@@ -94,22 +94,22 @@ size, so recommendations use who players pair, not pair win rates.
 
 The Matchups tab scores your team against others with damage calcs and Speed.
 <!-- generated:validation -->
-`src/validate.py` checks that score against **12,857 real Limitless
+`src/validate.py` checks that score against **12,950 real Limitless
 matches** where both players' team lists are known: each pair of teams is
 scored against each other, a win-chance curve is fitted on the older
-8,964 matches, and it's judged on the newest 3,893
-(2026-11-20 to 2026-11-27).
+9,223 matches, and it's judged on the newest 3,727
+(2026-11-23 to 2026-12-01).
 
 | model | picks the winner | log loss |
 |---|---|---|
-| team vs team (bring 4) | 53.3% | 0.6893 |
-| team vs team (all 6) | 53.9% | 0.6891 |
-| score vs the meta | 53.0% | 0.6896 |
-| popularity | 51.5% | 0.6923 |
+| team vs team (bring 4) | 53.1% | 0.6898 |
+| team vs team (all 6) | 53.5% | 0.6896 |
+| score vs the meta | 53.2% | 0.6904 |
+| popularity | 52.3% | 0.6911 |
 | coin flip | 50.0% | 0.6931 |
 
 Split into fifths by score, the side the model favors most strongly won
-**57%** and the side it disfavors most strongly
+**55%** and the side it disfavors most strongly
 **44%**, close to the fitted curve
 (54% / 46%).
 <!-- /generated:validation -->
@@ -152,20 +152,20 @@ Each match becomes a row of differences (player 1 minus player 2):
 An L2-regularized logistic regression is fitted on both orientations of every
 match (so swapping the players exactly flips the prediction). Its settings are
 <!-- generated:learned -->
-chosen by forward-chaining cross-validation inside the older 8,964
-matches, and it's tested once on the newest 3,893
-(2026-11-20 to 2026-11-27):
+chosen by forward-chaining cross-validation inside the older 9,223
+matches, and it's tested once on the newest 3,727
+(2026-11-23 to 2026-12-01):
 
 | model | picks the winner | log loss | AUC |
 |---|---|---|---|
-| learned model (skill + team) | 59.3% | 0.6662 | 0.631 |
-| player skill only | 58.8% | 0.6719 | 0.616 |
-| team only | 54.5% | 0.6874 | 0.565 |
-| damage-calc matchup score | 53.3% | 0.6897 | 0.551 |
-| popularity only | 51.4% | 0.6923 | 0.523 |
+| learned model (skill + team) | 60.4% | 0.6633 | 0.637 |
+| player skill only | 58.7% | 0.6670 | 0.625 |
+| team only | 53.7% | 0.6871 | 0.562 |
+| damage-calc matchup score | 52.6% | 0.6901 | 0.542 |
+| popularity only | 52.3% | 0.6911 | 0.535 |
 | coin flip | 50.0% | 0.6931 | 0.500 |
 
-- **Who's playing matters most.** The team adds a small but real signal on top of the players' ratings (log-loss gain +0.0031 to +0.0083 over ratings alone, 95% paired bootstrap).
+- **Who's playing matters most.** The team adds a small but real signal on top of the players' ratings (log-loss gain +0.0006 to +0.0069 over ratings alone, 95% paired bootstrap).
 <!-- /generated:learned -->
 
 **Upgrades tried and rejected (Nov 2026, `labs/match_lab.py`, `labs/match_lab2.py`).** None beat
@@ -233,51 +233,51 @@ the Matchups tab, and swaps can't climb past the best real team. `python -m src.
 the held-out week:
 
 <!-- generated:teamcheck -->
-Fitted on data before 2026-11-20; bounds from 1,200 real teams from before then
-(the best scores 56.6% vs the meta). **Ranking the 1,699 held-out teams**
+Fitted on data before 2026-11-23; bounds from 1,200 real teams from before then
+(the best scores 57.4% vs the meta). **Ranking the 1,644 held-out teams**
 by win chance vs the meta, then checking how they actually did:
 
 | teams, by win chance | without bounds: said | won | with bounds: said | won |
 |---|---|---|---|---|
-| lowest quarter | 45.7% | 45.7% | 45.7% | 45.7% |
-| 2nd quarter | 49.0% | 48.3% | 49.0% | 48.3% |
-| 3rd quarter | 50.8% | 51.9% | 50.8% | 51.9% |
-| highest quarter | 53.2% | 52.4% | 53.2% | 52.4% |
+| lowest quarter | 45.1% | 43.5% | 45.1% | 43.6% |
+| 2nd quarter | 49.0% | 48.5% | 49.0% | 48.4% |
+| 3rd quarter | 51.0% | 51.0% | 51.0% | 51.1% |
+| highest quarter | 53.7% | 51.2% | 53.7% | 51.2% |
 
-Rank correlation with real records: 0.106 without bounds, 0.107 with. The
-bounds moved 0.2% of real teams by more than 0.1 points.
+Rank correlation with real records: 0.105 without bounds, 0.106 with. The
+bounds moved 0.5% of real teams by more than 0.1 points.
 
 **Keep applying the best swap** (Neutral, any role) from the most popular meta teams:
 
 | start | ends at, without bounds | with bounds |
 |---|---|---|
-| Goodstuffs (Sneasler + Kingambit) | 60.5% | 56.6% |
-| Sun (Charizard-Mega-Y + Garchomp) | 59.9% | 56.6% |
-| Rain + Tailwind (Archaludon + Pelipper) | 59.9% | 56.6% |
+| Goodstuffs (Sneasler + Kingambit) | 63.4% | 57.4% |
+| Sun + Tailwind (Charizard-Mega-Y + Garchomp) | 63.4% | 57.4% |
+| Rain + Tailwind (Archaludon + Pelipper) | 63.4% | 57.4% |
 
-Without bounds the search walks to 60%-61%, past every real team; with them it stops at the best
+Without bounds the search walks to 63%-63%, past every real team; with them it stops at the best
 real team's score.
 
-**What swaps are judged by.** Ranking the same 1,699 held-out teams by **team score** (teammate fit
+**What swaps are judged by.** Ranking the same 1,644 held-out teams by **team score** (teammate fit
 plus win chance, `src/team_rating.py`) vs **win chance alone**, with the teammate model also fitted before
-2026-11-20:
+2026-11-23:
 
 | teams, by | win chance alone: won | team score: won |
 |---|---|---|
-| lowest quarter | 45.7% | 43.5% |
-| 2nd quarter | 48.3% | 48.7% |
-| 3rd quarter | 51.9% | 52.2% |
-| highest quarter | 52.4% | 53.5% |
+| lowest quarter | 43.6% | 43.1% |
+| 2nd quarter | 48.4% | 47.2% |
+| 3rd quarter | 51.1% | 50.8% |
+| highest quarter | 51.2% | 52.9% |
 
-Rank correlation with real records: 0.107 by win chance, 0.132
-by team score (paired 95% interval for the gain: -0.004 to +0.059). So swaps are judged by
+Rank correlation with real records: 0.106 by win chance, 0.138
+by team score (paired 95% interval for the gain: +0.002 to +0.065). So swaps are judged by
 team score. Keep applying the best swap that way (any role, bounds on):
 
 | start | team score | win chance at the end | real teams sharing 5+ of its six |
 |---|---|---|---|
-| Goodstuffs (Sneasler + Kingambit) | 48 → 94 | 56.0% | 3 |
-| Sun (Charizard-Mega-Y + Garchomp) | 34 → 94 | 56.0% | 3 |
-| Rain + Tailwind (Archaludon + Pelipper) | 61 → 61 | 49.0% | 213 |
+| Goodstuffs (Sneasler + Kingambit) | 58 → 88 | 51.9% | 263 |
+| Sun + Tailwind (Charizard-Mega-Y + Garchomp) | 62 → 74 | 51.8% | 166 |
+| Rain + Tailwind (Archaludon + Pelipper) | 53 → 53 | 47.9% | 200 |
 <!-- /generated:teamcheck -->
 
 **Support tools: count each copy, or just "has it"? Tested, not shipped** (`labs/win_model_lab.py`, Nov 21).
@@ -697,14 +697,14 @@ replays are saved publicly each day.
 choices on the newest replays (rates and model fitted on older ones):
 
 <!-- generated:bring -->
-211,865 replays; tested on 20,022 team previews.
+229,183 replays; tested on 20,418 team previews.
 
 | | bring-4 | lead pair |
 |---|---|---|
-| learned bring / lead model | 72.3% | 44.4% |
-| players' usual picks (bring / lead rates) | 70.6% | 42.7% |
-| damage-calc game plan | 68.2% | 34.2% |
-| random | 66.7% | 33.8% |
+| learned bring / lead model | 72.2% | 43.6% |
+| players' usual picks (bring / lead rates) | 70.9% | 43.1% |
+| damage-calc game plan | 68.0% | 34.1% |
+| random | 66.8% | 32.9% |
 <!-- /generated:bring -->
 
 The damage-calc plan barely beats random: real choices depend on more than

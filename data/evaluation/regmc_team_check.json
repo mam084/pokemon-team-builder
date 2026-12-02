@@ -1,262 +1,262 @@
 {
  "regulation": "regmc",
- "cut": "2026-11-20",
+ "cut": "2026-11-23",
  "test_dates": [
-  "2026-11-20",
-  "2026-11-27"
+  "2026-11-23",
+  "2026-12-01"
  ],
  "reference_teams": 1200,
- "best_real_team": 0.5658,
- "held_out_teams": 1699,
- "changed_share": 0.0024,
+ "best_real_team": 0.5742,
+ "held_out_teams": 1644,
+ "changed_share": 0.0055,
  "ranking": {
   "without bounds": {
-   "spearman": 0.1065,
+   "spearman": 0.1053,
    "quarters": [
     {
-     "predicted": 0.4569,
-     "actual": 0.4569,
-     "teams": 425,
-     "games": 2007
+     "predicted": 0.4514,
+     "actual": 0.4355,
+     "teams": 411,
+     "games": 1885
     },
     {
-     "predicted": 0.4901,
-     "actual": 0.4827,
-     "teams": 425,
-     "games": 1991
+     "predicted": 0.4898,
+     "actual": 0.4855,
+     "teams": 411,
+     "games": 2006
     },
     {
-     "predicted": 0.5081,
-     "actual": 0.5187,
-     "teams": 425,
-     "games": 2163
+     "predicted": 0.51,
+     "actual": 0.5105,
+     "teams": 411,
+     "games": 2043
     },
     {
-     "predicted": 0.5317,
-     "actual": 0.5242,
-     "teams": 424,
-     "games": 2194
+     "predicted": 0.5367,
+     "actual": 0.5124,
+     "teams": 411,
+     "games": 2024
     }
    ],
-   "max": 0.5582
+   "max": 0.5678
   },
   "with bounds": {
-   "spearman": 0.1066,
+   "spearman": 0.106,
    "quarters": [
     {
-     "predicted": 0.457,
-     "actual": 0.4569,
-     "teams": 425,
-     "games": 2007
+     "predicted": 0.4515,
+     "actual": 0.4364,
+     "teams": 411,
+     "games": 1886
     },
     {
-     "predicted": 0.4901,
-     "actual": 0.4827,
-     "teams": 425,
-     "games": 1991
+     "predicted": 0.4898,
+     "actual": 0.484,
+     "teams": 411,
+     "games": 2002
     },
     {
-     "predicted": 0.5081,
-     "actual": 0.5187,
-     "teams": 425,
-     "games": 2163
+     "predicted": 0.5099,
+     "actual": 0.5112,
+     "teams": 411,
+     "games": 2046
     },
     {
-     "predicted": 0.5317,
-     "actual": 0.5242,
-     "teams": 424,
-     "games": 2194
+     "predicted": 0.5367,
+     "actual": 0.5124,
+     "teams": 411,
+     "games": 2024
     }
    ],
-   "max": 0.5582
+   "max": 0.5678
   }
  },
  "objective": {
-  "teams": 1699,
+  "teams": 1644,
   "win chance": {
-   "spearman": 0.1066,
+   "spearman": 0.106,
    "quarters": [
     {
-     "predicted": 0.457,
-     "actual": 0.4569,
-     "teams": 425,
-     "games": 2007
+     "predicted": 0.4515,
+     "actual": 0.4364,
+     "teams": 411,
+     "games": 1886
     },
     {
-     "predicted": 0.4901,
-     "actual": 0.4827,
-     "teams": 425,
-     "games": 1991
+     "predicted": 0.4898,
+     "actual": 0.484,
+     "teams": 411,
+     "games": 2002
     },
     {
-     "predicted": 0.5081,
-     "actual": 0.5187,
-     "teams": 425,
-     "games": 2163
+     "predicted": 0.5099,
+     "actual": 0.5112,
+     "teams": 411,
+     "games": 2046
     },
     {
-     "predicted": 0.5317,
-     "actual": 0.5242,
-     "teams": 424,
-     "games": 2194
+     "predicted": 0.5367,
+     "actual": 0.5124,
+     "teams": 411,
+     "games": 2024
     }
    ]
   },
   "team score": {
-   "spearman": 0.1322,
+   "spearman": 0.1378,
    "quarters": [
     {
-     "predicted": -3.1916,
-     "actual": 0.435,
-     "teams": 425,
-     "games": 1947
+     "predicted": -3.039,
+     "actual": 0.4312,
+     "teams": 411,
+     "games": 1860
     },
     {
-     "predicted": -0.5588,
-     "actual": 0.4874,
-     "teams": 425,
-     "games": 2066
+     "predicted": -0.606,
+     "actual": 0.4725,
+     "teams": 411,
+     "games": 1979
     },
     {
-     "predicted": 0.6637,
-     "actual": 0.5223,
-     "teams": 425,
-     "games": 2148
+     "predicted": 0.6965,
+     "actual": 0.5085,
+     "teams": 411,
+     "games": 1996
     },
     {
-     "predicted": 1.5774,
-     "actual": 0.5351,
-     "teams": 424,
-     "games": 2194
+     "predicted": 1.6213,
+     "actual": 0.529,
+     "teams": 411,
+     "games": 2123
     }
    ]
   },
   "gain_ci": [
-   -0.0043,
-   0.0591
+   0.0024,
+   0.0647
   ]
  },
  "search": [
   {
    "start": "Goodstuffs (Sneasler + Kingambit)",
    "without bounds": {
-    "from": 0.5018,
-    "to": 0.6053,
+    "from": 0.5207,
+    "to": 0.6341,
     "swaps": 6,
     "team": [
-     "Dragonite",
-     "Azumarill",
-     "Sylveon",
      "Hippowdon",
-     "Gholdengo",
-     "Gyarados"
+     "Sylveon",
+     "Golisopod",
+     "Baxcalibur",
+     "Aggron",
+     "Azumarill"
     ]
    },
    "with bounds": {
-    "from": 0.5018,
-    "to": 0.5658,
-    "swaps": 3,
+    "from": 0.5207,
+    "to": 0.5742,
+    "swaps": 2,
     "team": [
-     "Dragonite",
-     "Gholdengo",
-     "Sylveon",
-     "Incineroar",
+     "Hippowdon",
+     "Baxcalibur",
      "Basculegion-M",
+     "Rillaboom",
+     "Incineroar",
      "Floette-Eternal"
     ]
    },
    "team score": {
-    "from": 48,
-    "to": 94,
-    "win": 0.5604,
-    "swaps": 4,
+    "from": 58,
+    "to": 88,
+    "win": 0.5191,
+    "swaps": 1,
     "team": [
-     "Garchomp",
-     "Dragonite",
+     "Sneasler",
+     "Salamence",
+     "Basculegion-M",
      "Rillaboom",
      "Incineroar",
-     "Gholdengo",
-     "Sylveon"
+     "Floette-Eternal"
     ],
-    "real_5of6": 3
+    "real_5of6": 263
    }
   },
   {
-   "start": "Sun (Charizard-Mega-Y + Garchomp)",
+   "start": "Sun + Tailwind (Charizard-Mega-Y + Garchomp)",
    "without bounds": {
-    "from": 0.4948,
-    "to": 0.5993,
-    "swaps": 7,
+    "from": 0.5044,
+    "to": 0.6341,
+    "swaps": 6,
     "team": [
-     "Feraligatr",
-     "Azumarill",
-     "Gyarados",
+     "Aggron",
+     "Baxcalibur",
      "Sylveon",
-     "Tauros-Paldea-Blaze",
-     "Gholdengo"
+     "Hippowdon",
+     "Azumarill",
+     "Golisopod"
     ]
    },
    "with bounds": {
-    "from": 0.4948,
-    "to": 0.5658,
-    "swaps": 3,
+    "from": 0.5044,
+    "to": 0.5742,
+    "swaps": 2,
     "team": [
-     "Golisopod",
+     "Charizard",
      "Garchomp",
      "Kingambit",
      "Sylveon",
-     "Incineroar",
-     "Gholdengo"
+     "Azumarill",
+     "Basculegion-M"
     ]
    },
    "team score": {
-    "from": 34,
-    "to": 94,
-    "win": 0.5604,
-    "swaps": 3,
+    "from": 62,
+    "to": 74,
+    "win": 0.5181,
+    "swaps": 1,
     "team": [
-     "Dragonite",
+     "Charizard",
      "Garchomp",
-     "Gholdengo",
-     "Sylveon",
-     "Incineroar",
-     "Rillaboom"
+     "Kingambit",
+     "Floette-Eternal",
+     "Whimsicott",
+     "Basculegion-M"
     ],
-    "real_5of6": 3
+    "real_5of6": 166
    }
   },
   {
    "start": "Rain + Tailwind (Archaludon + Pelipper)",
    "without bounds": {
-    "from": 0.4904,
-    "to": 0.5989,
+    "from": 0.4789,
+    "to": 0.6345,
     "swaps": 6,
     "team": [
-     "Azumarill",
+     "Avalugg",
+     "Hippowdon",
+     "Aggron",
      "Sylveon",
-     "Feraligatr",
-     "Tauros-Paldea-Blaze",
-     "Gholdengo",
-     "Gyarados"
+     "Azumarill",
+     "Baxcalibur"
     ]
    },
    "with bounds": {
-    "from": 0.4904,
-    "to": 0.5658,
+    "from": 0.4789,
+    "to": 0.5742,
     "swaps": 3,
     "team": [
-     "Archaludon",
-     "Sylveon",
+     "Venusaur",
+     "Hippowdon",
      "Golisopod",
-     "Bastiodon",
-     "Gholdengo",
+     "Sneasler",
+     "Azumarill",
      "Raichu"
     ]
    },
    "team score": {
-    "from": 61,
-    "to": 61,
-    "win": 0.4904,
+    "from": 53,
+    "to": 53,
+    "win": 0.4789,
     "swaps": 0,
     "team": [
      "Archaludon",
@@ -266,7 +266,7 @@
      "Basculegion-F",
      "Raichu"
     ],
-    "real_5of6": 213
+    "real_5of6": 200
    }
   }
  ]

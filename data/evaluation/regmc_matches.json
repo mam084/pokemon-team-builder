@@ -1,162 +1,162 @@
 {
  "regulation": "regmc",
- "matches": 12857,
- "fit_matches": 8964,
- "test_matches": 3893,
+ "matches": 12950,
+ "fit_matches": 9223,
+ "test_matches": 3727,
  "test_dates": [
-  "2026-11-20",
-  "2026-11-27"
+  "2026-11-23",
+  "2026-12-01"
  ],
  "models": {
   "team vs team (bring 4)": {
-   "k": 0.0942,
-   "accuracy": 0.5335,
-   "log_loss": 0.6893,
-   "brier": 0.2481,
+   "k": 0.103,
+   "accuracy": 0.5311,
+   "log_loss": 0.6898,
+   "brier": 0.2483,
    "calibration": [
     {
-     "score": -1.51,
-     "predicted": 0.465,
-     "actual": 0.44,
-     "matches": 779
+     "score": -1.54,
+     "predicted": 0.46,
+     "actual": 0.448,
+     "matches": 746
     },
     {
-     "score": -0.55,
-     "predicted": 0.487,
-     "actual": 0.48,
-     "matches": 779
+     "score": -0.54,
+     "predicted": 0.486,
+     "actual": 0.454,
+     "matches": 746
     },
     {
      "score": 0.04,
      "predicted": 0.501,
-     "actual": 0.519,
-     "matches": 779
+     "actual": 0.497,
+     "matches": 745
     },
     {
-     "score": 0.61,
-     "predicted": 0.514,
-     "actual": 0.527,
-     "matches": 778
+     "score": 0.62,
+     "predicted": 0.516,
+     "actual": 0.533,
+     "matches": 745
     },
     {
      "score": 1.55,
-     "predicted": 0.536,
-     "actual": 0.576,
-     "matches": 778
+     "predicted": 0.54,
+     "actual": 0.549,
+     "matches": 745
     }
    ]
   },
   "team vs team (all 6)": {
-   "k": 0.1919,
-   "accuracy": 0.5394,
-   "log_loss": 0.6891,
-   "brier": 0.248,
+   "k": 0.2226,
+   "accuracy": 0.5352,
+   "log_loss": 0.6896,
+   "brier": 0.2482,
    "calibration": [
     {
-     "score": -0.74,
-     "predicted": 0.464,
-     "actual": 0.436,
-     "matches": 779
+     "score": -0.76,
+     "predicted": 0.458,
+     "actual": 0.437,
+     "matches": 746
     },
     {
      "score": -0.27,
-     "predicted": 0.487,
-     "actual": 0.48,
-     "matches": 779
+     "predicted": 0.485,
+     "actual": 0.465,
+     "matches": 746
     },
     {
      "score": 0.02,
      "predicted": 0.501,
-     "actual": 0.515,
-     "matches": 779
+     "actual": 0.498,
+     "matches": 745
     },
     {
      "score": 0.3,
-     "predicted": 0.514,
-     "actual": 0.542,
-     "matches": 778
+     "predicted": 0.517,
+     "actual": 0.526,
+     "matches": 745
     },
     {
      "score": 0.77,
-     "predicted": 0.537,
-     "actual": 0.568,
-     "matches": 778
+     "predicted": 0.543,
+     "actual": 0.554,
+     "matches": 745
     }
    ]
   },
   "score vs the meta": {
-   "k": 0.2357,
-   "accuracy": 0.53,
-   "log_loss": 0.6896,
-   "brier": 0.2483,
+   "k": 0.2754,
+   "accuracy": 0.532,
+   "log_loss": 0.6904,
+   "brier": 0.2486,
    "calibration": [
     {
-     "score": -0.63,
-     "predicted": 0.463,
-     "actual": 0.449,
-     "matches": 779
+     "score": -0.64,
+     "predicted": 0.456,
+     "actual": 0.433,
+     "matches": 746
     },
     {
-     "score": -0.22,
-     "predicted": 0.487,
-     "actual": 0.483,
-     "matches": 779
+     "score": -0.23,
+     "predicted": 0.484,
+     "actual": 0.476,
+     "matches": 746
     },
     {
-     "score": 0.02,
-     "predicted": 0.501,
-     "actual": 0.507,
-     "matches": 779
+     "score": 0.01,
+     "predicted": 0.5,
+     "actual": 0.509,
+     "matches": 745
     },
     {
-     "score": 0.25,
-     "predicted": 0.515,
-     "actual": 0.531,
-     "matches": 778
+     "score": 0.23,
+     "predicted": 0.516,
+     "actual": 0.485,
+     "matches": 745
     },
     {
-     "score": 0.65,
-     "predicted": 0.538,
-     "actual": 0.572,
-     "matches": 778
+     "score": 0.62,
+     "predicted": 0.543,
+     "actual": 0.579,
+     "matches": 745
     }
    ]
   },
   "popularity": {
-   "k": 0.0122,
-   "accuracy": 0.5154,
-   "log_loss": 0.6923,
-   "brier": 0.2496,
+   "k": 0.0121,
+   "accuracy": 0.5231,
+   "log_loss": 0.6911,
+   "brier": 0.249,
    "calibration": [
     {
-     "score": -10.18,
-     "predicted": 0.469,
-     "actual": 0.483,
-     "matches": 779
+     "score": -11.66,
+     "predicted": 0.465,
+     "actual": 0.458,
+     "matches": 746
     },
     {
-     "score": -3.77,
-     "predicted": 0.488,
-     "actual": 0.483,
-     "matches": 779
+     "score": -4.67,
+     "predicted": 0.486,
+     "actual": 0.466,
+     "matches": 746
     },
     {
-     "score": 0.08,
+     "score": 0.13,
      "predicted": 0.5,
-     "actual": 0.511,
-     "matches": 779
+     "actual": 0.503,
+     "matches": 745
     },
     {
-     "score": 3.94,
-     "predicted": 0.512,
-     "actual": 0.518,
-     "matches": 778
+     "score": 4.72,
+     "predicted": 0.514,
+     "actual": 0.514,
+     "matches": 745
     },
     {
-     "score": 10.16,
-     "predicted": 0.531,
-     "actual": 0.548,
-     "matches": 778
+     "score": 11.73,
+     "predicted": 0.536,
+     "actual": 0.538,
+     "matches": 745
     }
    ]
   },
