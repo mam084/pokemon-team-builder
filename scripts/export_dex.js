@@ -14,6 +14,11 @@
  *   node scripts/export_dex.js --ps ../pokemon-showdown --out data/dex
  *
  * Writes one JSON file per regulation, e.g. data/dex/regmc.json.
+ *
+ * Past regulations (data/dex/frozen.json) are skipped: their committed dex is kept as it was
+ * during the regulation's run. When Reg M-D started, Showdown kept Reg M-C on the same mod with
+ * only an item banlist, so re-exporting M-C handed it all 24 of M-D's new Pokemon and M-D's
+ * balance patch. scripts/new_regulation.py add freezes the outgoing regulation.
  */
 
 'use strict';
@@ -200,4 +205,13 @@ function exportRegulation(regKey, formatId) {
 		`${Object.keys(moves).length} moves -> ${path.relative(process.cwd(), file)}`);
 }
 
-for (const [key, formatId] of Object.entries(REGULATIONS)) exportRegulation(key, formatId);
+const FROZEN_FILE = path.join(__dirname, '..', 'data', 'dex', 'frozen.json');
+const FROZEN = new Set(fs.existsSync(FROZEN_FILE) ? JSON.parse(fs.readFileSync(FROZEN_FILE, 'utf8')) : []);
+
+for (const [key, formatId] of Object.entries(REGULATIONS)) {
+	if (FROZEN.has(key)) {
+		console.log(`${key}: past regulation, kept as committed (data/dex/frozen.json)`);
+		continue;
+	}
+	exportRegulation(key, formatId);
+}

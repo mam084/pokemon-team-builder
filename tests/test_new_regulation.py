@@ -86,6 +86,26 @@ class TestDetectAndSwitch(unittest.TestCase):
         self.assertEqual(len(f), len(FORMATS) + 2)
 
 
+class TestFrozenPast(unittest.TestCase):
+    """Past regulations keep the dex they had during their run (scripts/export_dex.js skips them)."""
+
+    def test_freeze_adds_the_outgoing_regulation(self):
+        from new_regulation import freeze
+        self.assertEqual(freeze(["regmb"], {"regmc"}), ["regmb", "regmc"])
+        self.assertEqual(freeze(["regmb", "regmc"], {"regmc"}), ["regmb", "regmc"])
+
+    def test_every_past_regulation_is_frozen(self):
+        frozen = set(json.loads((ROOT / "data" / "dex" / "frozen.json").read_text()))
+        current = {f.regulation for f in FORMATS.values() if f.current}
+        past = {f.regulation for f in FORMATS.values()} - current
+        self.assertEqual(frozen & current, set())
+        self.assertLessEqual(past, frozen)
+
+    def test_reg_mc_has_its_own_pool(self):
+        # Showdown's M-C format picked up M-D's new Pokémon when M-D started; the committed dex must not
+        self.assertNotIn("heatran", load_dex("regmc").species)
+
+
 class TestReplayUsage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

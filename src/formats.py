@@ -37,13 +37,36 @@ FORMATS: dict[str, Format] = {
     f.id: f
     for f in [
         Format(
+            id="gen9championsvgc2026regmd",
+            label="VGC 2026 Reg M-D (Doubles)",
+            regulation="regmd",
+            game_type="doubles",
+            pick=4,
+            active="Dec 2, 2026 – Mar 2, 2027",
+            current=True,
+            start="2026-12-02",
+            replays=("gen9championsvgc2026regmd", "gen9championsvgc2026regmdbo3"),
+            limitless="M-D",
+            previous="gen9championsvgc2026regmc",
+        ),
+        Format(
+            id="gen9championsbssregmd",
+            label="Battle Stadium Singles Reg M-D",
+            regulation="regmd",
+            game_type="singles",
+            pick=3,
+            active="Dec 2, 2026 – Mar 2, 2027",
+            current=True,
+            start="2026-12-02",
+            previous="gen9championsbssregmc",
+        ),
+        Format(
             id="gen9championsvgc2026regmc",
-            label="VGC 2026 Reg M-C (Doubles)",
+            label="VGC 2026 Reg M-C (Doubles, past)",
             regulation="regmc",
             game_type="doubles",
             pick=4,
             active="Sep 9 – Dec 2, 2026",
-            current=True,
             start="2026-09-09",
             replays=("gen9championsvgc2026regmc", "gen9championsvgc2026regmcbo3"),
             limitless="M-C",
@@ -51,12 +74,11 @@ FORMATS: dict[str, Format] = {
         ),
         Format(
             id="gen9championsbssregmc",
-            label="Battle Stadium Singles Reg M-C",
+            label="Battle Stadium Singles Reg M-C (past)",
             regulation="regmc",
             game_type="singles",
             pick=3,
             active="Sep 9 – Dec 2, 2026",
-            current=True,
         ),
         Format(
             id="gen9championsvgc2026regmb",
@@ -69,7 +91,7 @@ FORMATS: dict[str, Format] = {
     ]
 }
 
-DEFAULT_FORMAT = "gen9championsvgc2026regmc"
+DEFAULT_FORMAT = "gen9championsvgc2026regmd"
 # The tests pin a regulation with a full season of data (tests/__init__.py), so a switch to a brand-new
 # one doesn't fail checks that need tournament sheets or a month of replays; the app never sets this.
 if os.environ.get("PTB_FORMAT") in FORMATS:

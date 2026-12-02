@@ -22,6 +22,7 @@ regulation starts".
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from datetime import date
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 FORMATS_PY = ROOT / "src" / "formats.py"
+FROZEN_JSON = ROOT / "data" / "dex" / "frozen.json"
 NAME = re.compile(r'name:\s*"\[Gen 9 Champions\] (VGC (\d{4}) Reg ([A-Z])-([A-Z]{1,3})|BSS Reg ([A-Z])-([A-Z]{1,3}))"')
 
 
@@ -131,6 +133,13 @@ def add_formats(text: str, vgc: str, start: str, bss: str = "", limitless: str =
     return text
 
 
+def freeze(frozen: list[str], regulations: set[str]) -> list[str]:
+    """The frozen list with these regulations added: scripts/export_dex.js stops re-exporting them,
+    because Showdown can widen a past regulation's pool when the next one starts (M-C kept only an
+    item banlist on the shared mod, which handed it M-D's new Pokémon)."""
+    return sorted(set(frozen) | regulations)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -150,6 +159,10 @@ def main() -> int:
             with args.github_output.open("a") as f:
                 f.write(f"new={' '.join(sorted(new))}\n")
         return 0
+    from src.formats import FORMATS
+    outgoing = {f.regulation for f in FORMATS.values() if f.current}
+    frozen = json.loads(FROZEN_JSON.read_text()) if FROZEN_JSON.exists() else []
+    FROZEN_JSON.write_text(json.dumps(freeze(frozen, outgoing)) + "\n")
     FORMATS_PY.write_text(add_formats(FORMATS_PY.read_text(), args.vgc, args.start, args.bss, args.limitless,
                                       args.active))
     print(f"src/formats.py: {args.vgc} is now the default; push to refresh the dex and start fetching replays")
