@@ -394,7 +394,7 @@ class TestPlanBuilderSwaps(unittest.TestCase):
         self.assertGreater(hits["Lucario-Mega-Z"], hits["Lucario"] * 1.2)
         self.assertLess(taken["Lucario-Mega-Z"], taken["Lucario"] * 0.7)  # Aura Guard halves Flare Blitz
         self.assertLess(taken["Golurk-Mega"], taken["Golurk"] * 0.9)  # (Iron Fist base Golurk hits as hard)
-        self.assertAlmostEqual(hits["Lucario-Mega-Z"], 75, delta=3)  # Aura Sphere into Sitrus Incineroar
+        self.assertAlmostEqual(hits["Lucario-Mega-Z"], 82, delta=3)  # Aura Sphere into Sitrus Incineroar (Nov stats spread)
 
     def test_bring_model_keeps_the_mega(self):
         from src.analysis import mega_variants
