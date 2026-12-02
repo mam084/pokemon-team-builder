@@ -123,7 +123,11 @@ def usage_from_replays(records: list[dict], dex: Dex, format_id: str, prev=None,
             if species is None:
                 continue
             stone = to_id(species.required_item or "")
-            forme_rows = [r for r in rows if (to_id(r.get("item", "")) == stone) == bool(stone)] if rows else []
+            if stone:   # this Mega's sheets: the ones holding its stone
+                forme_rows = [r for r in rows if to_id(r.get("item", "")) == stone]
+            else:       # the base forme's: everything but its Mega Stones (Garchompite Z sheets are Garchomp-Mega-Z's)
+                stones = {to_id(i) for i in dex.mega_options(base)}
+                forme_rows = [r for r in rows if r.get("item") and to_id(r["item"]) not in stones]
             old = prev_entry(forme)
             if len(forme_rows) >= MIN_SHEETS:
                 sets, source = sets_from_sheets(forme_rows), "sheets"

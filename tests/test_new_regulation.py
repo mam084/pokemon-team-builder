@@ -142,6 +142,29 @@ class TestReplayUsage(unittest.TestCase):
         usage = UsageData(data)
         self.assertIsNotNone(usage.popular_set("Incineroar", self.dex))
 
+    def test_mega_stone_sheets_stay_with_the_mega(self):
+        # Garchomp sheets: half Garchompite Z (Mega Evolved), half Choice Scarf. The stone belongs to
+        # Garchomp-Mega-Z's entry only; the base entry's sets are the Scarf ones, so the speed chart
+        # never shows a Scarf Mega.
+        team = ["Garchomp", "Incineroar", "Kingambit", "Sneasler", "Rillaboom", "Basculegion"]
+        out = []
+        for i in range(40):
+            mega = i % 2 == 0
+            sheet = [{"species": "Garchomp", "item": "Garchompite Z" if mega else "Choice Scarf",
+                      "ability": "Rough Skin", "moves": ["Earthquake", "Rock Slide", "Dragon Claw", "Protect"]}]
+            out.append(record(1_800_000_000 + i,
+                              side(f"g{i}", team, mega="Garchomp-Mega-Z" if mega else None, sheets=sheet),
+                              side(f"o{i}", ["Charizard", "Venusaur", "Incineroar", "Farigiraf", "Kingambit",
+                                             "Sneasler"])))
+        p = usage_from_replays(out, self.dex, "x", min_teams=10)["pokemon"]
+        self.assertEqual(p["Garchomp-Mega-Z"]["items"], {"garchompitez": 100.0})
+        self.assertEqual(p["Garchomp"]["items"], {"choicescarf": 100.0})
+        from src.analysis import meta_speed
+        from src.usage import UsageData
+        usage = UsageData({"info": {}, "pokemon": p})
+        self.assertEqual(meta_speed("Garchomp", usage, self.dex)["pokemon"], "Garchomp")
+        self.assertFalse(meta_speed("Garchomp-Mega-Z", usage, self.dex)["scarf"])
+
     def test_previous_regulation_fills_sets(self):
         prev = UsageData({"info": {}, "pokemon": {"Garchomp": {
             "usage": 9, "raw_count": 9, "abilities": {"roughskin": 100}, "items": {"choicescarf": 60},

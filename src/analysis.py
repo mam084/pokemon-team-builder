@@ -321,20 +321,30 @@ def meta_speed(name: str, usage: UsageData, dex: Dex) -> dict | None:
         return None
     base = form.base_stats["spe"]
     spreads = usage.section(name, "spreads")
-    common = None
+    common = nature = sps = None
     if spreads:
         nature_name, sps = parse_spread(next(iter(spreads)))
-        common = calc_stat(base, sps["spe"], "spe", dex.get_nature(nature_name))
+        nature = dex.get_nature(nature_name)
+        common = calc_stat(base, sps["spe"], "spe", nature)
     scarf_pct = usage.section(name, "items").get("choicescarf", 0)
     scarf = scarf_pct >= 20
+    # A Scarf is held instead of a Mega Stone: a Scarf set fights in the base forme, at its Speed
+    # (an entry whose top item is Garchompite Z can still be 25% Scarf Garchomp, never a Scarf Mega)
+    scarf_form = dex.get_species(form.battle_only[0] if form.battle_only else form.base_species) \
+        if (form.is_mega or form.battle_only) else form
+    scarf_speed = None
+    if scarf and scarf_form is not None and sps is not None:
+        scarf_speed = calc_stat(scarf_form.base_stats["spe"], sps["spe"], "spe", nature) * 3 // 2
     return {
         "pokemon": form.name,
         "base": base,
         "min": calc_stat(base, 0, "spe", {"minus": "spe"}),
         "common": common,
         "max": calc_stat(base, 32, "spe", {"plus": "spe"}),
-        "scarf": scarf,
+        "scarf": scarf and scarf_speed is not None,
         "scarf_pct": round(scarf_pct),
+        "scarf_pokemon": scarf_form.name if scarf_form is not None else form.name,
+        "scarf_speed": scarf_speed,
     }
 
 
@@ -353,12 +363,12 @@ def speed_table(members: list[Member], dex: Dex, usage: UsageData | None, n: int
             info = meta_speed(name, usage, dex)
             if info is None or info["common"] is None:
                 continue
-            scarf_speed = info["common"] * 3 // 2 if info["scarf"] else None
+            scarf_speed = info["scarf_speed"] if info["scarf"] else None
             if rank < n or info["common"] > fastest or (scarf_speed or 0) > fastest:
                 rows.append({"pokemon": info["pokemon"], "speed": info["common"],
                              "who": "Meta (most common spread)", "note": ""})
                 if scarf_speed:
-                    rows.append({"pokemon": f"{info['pokemon']} (Scarf, {info['scarf_pct']}% of sets)",
+                    rows.append({"pokemon": f"{info['scarf_pokemon']} (Scarf, {info['scarf_pct']}% of sets)",
                                  "speed": scarf_speed,
                                  "who": "Meta (most common spread)", "note": "often Choice Scarf"})
     return pd.DataFrame(rows).sort_values("speed", ascending=False).reset_index(drop=True)
