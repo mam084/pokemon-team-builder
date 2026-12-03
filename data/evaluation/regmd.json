@@ -1,0 +1,64 @@
+{
+ "regulation": "regmd",
+ "usage_month": "replays",
+ "teams": 0,
+ "pairing_teams": 0,
+ "train_teams": 0,
+ "test_teams": 0,
+ "train_tournaments": 0,
+ "test_tournaments": 0,
+ "test_dates": [
+  "",
+  ""
+ ],
+ "queries": 0,
+ "candidate_pool": 0,
+ "tuned_weights": {
+  "synergy": 0.0,
+  "defense": 0.0,
+  "offense": 0.0,
+  "roles": 0.0,
+  "meta": 1.0,
+  "plan": 0.0
+ },
+ "train_mrr": 0.0,
+ "results": {
+  "tuned weights": {
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.0,
+   "in_pool": 0.0
+  },
+  "hand-set weights": {
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.0,
+   "in_pool": 0.0
+  },
+  "synergy only": {
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.0,
+   "in_pool": 0.0
+  },
+  "popularity only": {
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.0,
+   "in_pool": 0.0
+  },
+  "random": {
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.0,
+   "in_pool": 1.0
+  }
+ },
+ "format": "gen9championsvgc2026regmd",
+ "seconds": 0.0
+}
