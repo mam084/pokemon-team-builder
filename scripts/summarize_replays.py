@@ -94,6 +94,14 @@ def main() -> None:
             if book:
                 save_book(book, app_id)
                 print(f"{app_id}: playbook for {len(book['styles'])} styles")
+        # team archetypes and how each is played (src/archetypes.py; the Archetypes tab)
+        if fmt.is_doubles:
+            from src.archetypes import build as build_archetypes, save as save_archetypes
+            arcs = build_archetypes(records, dex, usage, load_tournament_teams(fmt.regulation, dex))
+            if arcs:
+                save_archetypes(arcs, app_id)
+                print(f"{app_id}: {len(arcs['archetypes'])} archetypes covering "
+                      f"{1 - arcs['other'] / arcs['teams']:.0%} of {arcs['teams']} teams")
         if cores:
             (out_dir / f"{app_id}_cores.json").write_text(json.dumps({"format": app_id, **cores}, separators=(",", ":")))
             print(f"{app_id}: core report for {len(cores['pokemon'])} Pokémon ({cores['from']} to {cores['to']})")
