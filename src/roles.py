@@ -182,6 +182,32 @@ def role_text(tags: list[RoleTag], n: int = 3, show_pct: bool = False) -> str:
                       for t in tags[:n])
 
 
+# ---- browse by role ------------------------------------------------------------------------
+
+# Roles worth browsing the meta by, in the order players think of them (support first)
+BROWSE = ["Fake Out support", "Intimidate", "Redirector", "Tailwind setter", "Trick Room setter", "Speed control",
+          "Wide Guard", "Helping Hand support", "Screens", "Disruptor", "Healer", "Pivot",
+          "Rain setter", "Sun setter", "Sand setter", "Snow setter", "Terrain setter",
+          "Setup sweeper", "Priority attacker", "Spread attacker", "Choice Scarf attacker",
+          "Choice-locked attacker", "Focus Sash lead", "Physical attacker", "Special attacker", "Bulky"]
+
+
+def browse_labels(doubles: bool = True) -> list[str]:
+    singles_out = {r.label for r in RULES if r.doubles_only}
+    return [label for label in BROWSE if doubles or label not in singles_out]
+
+
+def role_board(usage: UsageData, dex: Dex, doubles: bool = True) -> dict[str, list[tuple[str, float, float]]]:
+    """{role: [(usage entry, % of its sets playing the role, usage %)]}, most used Pokemon first.
+    One pass over the meta, so the caller can cache it."""
+    board: dict[str, list[tuple[str, float, float]]] = {label: [] for label in browse_labels(doubles)}
+    for name, pct in usage.ranked():
+        for tag in meta_roles(name, usage, dex, doubles):
+            if tag.label in board:
+                board[tag.label].append((name, float(tag.strength), float(pct)))
+    return board
+
+
 # ---- broad jobs, for like-for-like swaps ----------------------------------------------------
 
 SUPPORT_LABELS = {"Tailwind setter", "Trick Room setter", "Speed control", "Fake Out support", "Redirector",

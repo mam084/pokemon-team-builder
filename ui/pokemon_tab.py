@@ -72,7 +72,8 @@ def pokemon_tab(dex: Dex, usage: UsageData | None, team_size: int, fmt) -> None:
         b[1].button(f"Add {name} to my team", width="stretch", on_click=add_set_to_team, args=(pset,),
                     key="poke_add")
 
-    jump_row(["Usually paired with", "How it's built", "Against the top 30", "Real teams with it", "The meta"])
+    jump_row(["Usually paired with", "How it's built", "Against the top 30", "Real teams with it", "The meta",
+              "By role"])
 
     # results, in one line each
     idx = R.index(fmt.id)
@@ -306,7 +307,45 @@ def meta_section(dex: Dex, usage: UsageData, fmt) -> None:
                  column_config={col: st.column_config.ProgressColumn(
                      col, min_value=0, max_value=float(board[col].max()), format="%.1f%%")})
     st.caption("Tap a row to open that Pokémon at the top of this tab.")
+    role_section(dex, usage, fmt)
     what_wins_section(fmt.regulation, dex)
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def _role_board(format_id: str, doubles: bool, _usage: UsageData, _dex: Dex) -> dict:
+    from src.roles import role_board
+    return role_board(_usage, _dex, doubles)
+
+
+def _open_from_roles(names: list[str]) -> None:
+    rows = st.session_state.get("poke_role_board", {}).get("selection", {}).get("rows", [])
+    if rows:
+        st.session_state["poke_name"] = names[rows[0]]
+
+
+def role_section(dex: Dex, usage: UsageData, fmt) -> None:
+    """Pick a job (Fake Out, Intimidate, Trick Room setter...) and see who in the meta does it."""
+    _section("By role", "who in the meta does each job")
+    board = _role_board(fmt.id, fmt.is_doubles, usage, dex)
+    labels = [label for label, rows in board.items() if rows]
+    if not labels:
+        return
+    role = st.selectbox("Role", labels, key="poke_role", format_func=lambda r: f"{r} ({len(board[r])} Pokémon)")
+    rows = board.get(role) or board[labels[0]]
+    col = f"usage %, {usage.window()}"
+    table = pd.DataFrame([(n, round(strength), pct) for n, strength, pct in rows[:40]],
+                         columns=["Pokémon", "% of its sets", col])
+    names = list(table["Pokémon"])
+    table.index += 1
+    st.dataframe(table, width="stretch", height=min(36 * len(table) + 38, 360), key="poke_role_board",
+                 on_select=lambda: _open_from_roles(names), selection_mode="single-row",
+                 column_config={"% of its sets": st.column_config.NumberColumn(format="%d%%"),
+                                col: st.column_config.ProgressColumn(col, min_value=0,
+                                                                     max_value=float(max(table[col].max(), 1)),
+                                                                     format="%.1f%%")})
+    st.caption("A Pokémon plays a role when at least 30% of its sets run the move, ability or item behind it "
+               "(Fake Out, Intimidate, Follow Me, a Choice Scarf...); most used first. Tap a row to open it. "
+               "The **Archetypes** tab shows who fills each role on the teams that run them.")
 
 
 __all__ = ["pokemon_tab", "meta_section"]

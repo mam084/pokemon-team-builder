@@ -26,6 +26,10 @@ tested on newer matches it never saw, and the app says how much each number can 
   ratings predict).
 - **Battle plan and Playbook**: what to bring and lead against a team, and what wins against Trick Room,
   Tailwind, weather and setup.
+- **Archetypes**: the team archetypes real players run, found in their teams (cores of three Pokémon), and how
+  each one is played: its game plan, usual leads and turn-1 moves, who fills each role, how it does against
+  the ratings and against each other archetype, and real teams to load. The Pokémon tab lists the meta **by
+  role** (Fake Out, Intimidate, Trick Room setters...).
 
 Full tour: [docs/features.md](docs/features.md).
 
@@ -133,7 +137,8 @@ The tests check:
 │   ├── analysis.py           type matchups, coverage, role checklist, speed tiers
 │   ├── damage.py             damage calculator (Showdown-exact)
 │   ├── presets.py            common sets assembled from usage stats
-│   ├── roles.py              role tags for meta Pokémon and for your sets
+│   ├── roles.py              role tags for meta Pokémon and for your sets; the meta by role
+│   ├── archetypes.py         team archetypes from replays (greedy cores) and how each is played
 │   ├── matchup.py            meta teams, damage-based pair scores, bring-N, counters, threats
 │   ├── recommend.py          explainable multi-signal recommender with popularity modes
 │   ├── plan.py               weather / Trick Room / Tailwind / terrain synergy

@@ -128,6 +128,21 @@ Everything the app does, tab by tab. Back to the [README](../README.md).
   best move (`data/replays/summary/<format>_turn1.json`, last 30 days). Every matchup (meta teams too) also lists the Playbook's plays
   for the styles that team sets up, matched on the forme each opponent battles as (a Mega Charizard Y sets
   Sun; a Charizard that doesn't Mega Evolve doesn't), and which of your Pokémon can make them.
+- **Archetypes tab: the team archetypes real players run, and how each is played** (`src/archetypes.py`,
+  `ui/archetypes_tab.py`). From the last 30 days of ladder and Bo3 teams (each player's team once), the three
+  Pokémon on the most teams make the first archetype; those teams are set aside and the search repeats until a
+  core is on too few teams (0.4% of teams, at least 40). A team joins the first archetype whose core it carries,
+  or the one whose usual six it shares four of (two from the core); the rest are one-offs. Each archetype is
+  named by the plans its teams *actually set up* in at least 35% of their games (Rain, Trick Room, Tailwind,
+  Psychic Terrain...; Grassy Terrain never names one, since Rillaboom brings it to every kind of team), else
+  Goodstuffs. Its page says what the plan does and how it's usually piloted, then what its players did: how
+  often and on which turn each plan went up, the usual leads (with their win rates), turn-1 moves, Mega
+  Evolutions and the four brought, who fills each support role, its win rate next to what the ratings predicted,
+  its tournament record, the archetypes it does best and worst against (30+ games), and real teams to load.
+  Rebuilt twice a day with the replays (`data/replays/summary/<format>_archetypes.json`).
+- **By role** (Pokémon tab, under The meta; `src/roles.role_board`): pick a role (Fake Out support,
+  Intimidate, Redirector, Tailwind or Trick Room setter, weather setters, Choice Scarf attacker...) for every
+  meta Pokémon that plays it (30%+ of its sets) and how often, most used first; tap one to open it.
 - **Playbook tab: how to play against Trick Room, Tailwind, weather, Psychic Terrain and setup sweepers**
   (`src/playbook.py`, `ui/playbook_tab.py`). From the last 30 days of rated ladder and Bo3 games: in the
   games where the opponent *led* with a setter, how each turn-1 choice (Fake Out on the setter, Taunt it,
