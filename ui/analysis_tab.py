@@ -210,12 +210,85 @@ def paper_section(team, dex, usage, fmt) -> None:
         "replacements against the same model.", "How this is worked out")
 
 
+def _checklist(roles: pd.DataFrame) -> None:
+    """The plain role checklist, for formats without ladder replays to compare with."""
+    missing = roles[roles["status"].isin(["Missing", "Partly"])]
+    optional = roles[roles["status"] == "Optional"]
+    covered = roles[roles["status"] == "Yes"]
+    if len(missing):
+        st.markdown("**Missing:** " + ", ".join(f"{r['role']}" + (" (partly)" if r["status"] == "Partly" else "")
+                                                for _, r in missing.iterrows()))
+    if len(covered):
+        st.markdown("**Covered**  \n" + "  \n".join(f"✓ {r['role']}: {_covered_by(r['covered by'])}"
+                                                    for _, r in covered.iterrows()))
+    if len(optional):
+        st.caption("Not on the team (optional): " + ", ".join(optional["role"]))
+    with st.expander("Why each role matters"):
+        st.dataframe(roles, hide_index=True, width="stretch",
+                     column_config={"why it matters": st.column_config.TextColumn(width="medium")})
+
+
+COMMON = 0.5   # a role on at least this share of real teams is one most teams have
+
+
+def roles_section(team, members, dex, fmt) -> None:
+    """Your team's roles next to how many real ladder teams fill each one (and teams of your archetype)."""
+    section("Roles vs real teams")
+    roles = role_checklist(members, fmt.is_doubles)
+    from src.archetypes import closest, load
+    data = load(fmt.id) if fmt.is_doubles else None
+    share = (data or {}).get("role_share")
+    if not share:
+        _checklist(roles)
+        return
+    from src.analysis import ROLES
+    label_of = {r.key: r.label for r in ROLES}
+    key_of = {v: k for k, v in label_of.items()}
+    arc = closest([p.species for p in team if p.species], data, dex) if len(team) >= 4 else None
+    arc_share = (arc or {}).get("role_share") or {}
+    rows = []
+    for _, r in roles.iterrows():
+        key = key_of.get(r["role"])
+        rows.append({"role": r["role"], "real teams": 100 * share.get(key, 0.0),
+                     **({"your archetype": 100 * arc_share.get(key, 0.0)} if arc else {}),
+                     "yours": _covered_by(r["covered by"]) if r["status"] == "Yes"
+                     else ("partly: " + _covered_by(r["covered by"]) if r["status"] == "Partly" else "—"),
+                     "has": r["status"] == "Yes", "why it matters": r["why it matters"]})
+    table = pd.DataFrame(rows).sort_values("real teams", ascending=False)
+    ref = "your archetype" if arc else "real teams"
+    gaps = table[~table["has"] & (table[ref] >= 100 * COMMON)]
+    rare = table[~table["has"] & (table[ref] < 100 * COMMON)]
+    who = f"teams of your archetype (**{arc['title']}**)" if arc else "real teams"
+    if gaps.empty:
+        st.success(f"You fill every role that most {who.replace('**', '')} fill.")
+    else:
+        st.markdown(f"**Most {who} have, and yours doesn't:** "
+                    + ", ".join(f"{r['role']} ({r[ref]:.0f}%)" for _, r in gaps.iterrows()))
+    if not rare.empty:
+        st.caption("Also missing, but rarer on real teams: "
+                   + ", ".join(f"{r['role']} ({r[ref]:.0f}%)" for _, r in rare.iterrows()))
+    if not arc:
+        st.caption("Your team doesn't match any archetype on the **Archetypes** tab (it's a one-off), so it's "
+                   "compared with every team on the ladder.")
+    cols = {"real teams": st.column_config.ProgressColumn(
+                "real teams", min_value=0, max_value=100, format="%.0f%%",
+                help=f"Share of the {data['teams']:,} ladder and Bo3 teams, {data['from'][5:].replace('-', '/')}"
+                     f"–{data['to'][5:].replace('-', '/')}, with the role on a member's usual sets (30%+ of them)."),
+            "why it matters": st.column_config.TextColumn(width="medium")}
+    if arc:
+        cols["your archetype"] = st.column_config.ProgressColumn("your archetype", min_value=0, max_value=100,
+                                                                 format="%.0f%%")
+    st.dataframe(table.drop(columns="has"), hide_index=True, width="stretch", column_config=cols)
+    st.caption("A role isn't a rule: a team built around a different plan can skip one on purpose. But a role "
+               "nearly every real team fills, and yours doesn't, is worth a deliberate answer.")
+
+
 def analysis_tab(team, members, dex, usage, fmt) -> None:
     if not members:
         st.info("Add Pokémon on the **Team** tab to see the analysis.")
         return
     jump_row(["Why it rates this way on paper", "Tournament teams like yours", "Defensive matchups",
-              "Role checklist", "Speed tiers", "Offensive coverage"])
+              "Roles vs real teams", "Speed tiers", "Offensive coverage"])
     paper_section(team, dex, usage, fmt)
     fit_check_section(team, dex, usage)
     similar_teams_section(team, dex, fmt.regulation)
@@ -234,22 +307,7 @@ def analysis_tab(team, members, dex, usage, fmt) -> None:
     st.caption("Damage each attacking type does to each member (Mega forms and abilities like Levitate or "
                "Purifying Salt applied). Red = weak, blue = resists.")
 
-    section("Role checklist")
-    roles = role_checklist(members, fmt.is_doubles)
-    missing = roles[roles["status"].isin(["Missing", "Partly"])]
-    optional = roles[roles["status"] == "Optional"]
-    covered = roles[roles["status"] == "Yes"]
-    if len(missing):
-        st.markdown("**Missing:** " + ", ".join(f"{r['role']}" + (" (partly)" if r["status"] == "Partly" else "")
-                                                for _, r in missing.iterrows()))
-    if len(covered):
-        st.markdown("**Covered**  \n" + "  \n".join(f"✓ {r['role']}: {_covered_by(r['covered by'])}"
-                                                    for _, r in covered.iterrows()))
-    if len(optional):
-        st.caption("Not on the team (optional): " + ", ".join(optional["role"]))
-    with st.expander("Why each role matters"):
-        st.dataframe(roles, hide_index=True, width="stretch",
-                     column_config={"why it matters": st.column_config.TextColumn(width="medium")})
+    roles_section(team, members, dex, fmt)
 
     section("Speed tiers")
     tr = st.toggle("Trick Room order (slowest first)", value=False)

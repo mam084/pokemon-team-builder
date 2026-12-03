@@ -237,6 +237,10 @@ ROLES = [
          frozenset({"partingshot", "willowisp", "nobleroar", "charm", "featherdance", "lunge",
                     "breakingswipe", "tickle"}),
          frozenset({"intimidate"})),
+    Role("priorityblock", "Fake Out / priority blocker",
+         "Stops Fake Out and other priority moves, so a Tailwind or Trick Room setter gets its move off.",
+         frozenset({"quickguard", "psychicterrain"}),
+         frozenset({"queenlymajesty", "dazzling", "armortail", "psychicsurge"}), doubles_only=True),
     Role("redirect", "Redirection", "Follow Me / Rage Powder pull attacks off a setup partner.",
          frozenset({"followme", "ragepowder"}),
          frozenset({"lightningrod", "stormdrain"}), doubles_only=True),
@@ -303,6 +307,46 @@ def role_checklist(members: list[Member], doubles: bool) -> pd.DataFrame:
         rows.append({"status": status, "role": role.label, "covered by": ("; ".join(label if role.key in ("protect", "fakeout") else f"{label} ({src})"
                                         for label, src in sources) or "—"), "why it matters": role.why})
     return pd.DataFrame(rows)
+
+
+USUAL = 30.0   # % of a meta Pokemon's sets that must run a move or ability for it to count
+
+
+def meta_role_keys(name: str, usage: UsageData, dex: Dex, doubles: bool = True) -> set[str]:
+    """The ROLES (keys) a meta Pokemon's usual sets fill: a move or ability on at least USUAL% of its
+    sets. `name` is a usage entry (Charizard-Mega-Y) or a team-sheet name (its most used entry)."""
+    entry = usage.entry(name)
+    if entry is None:
+        variants = usage.variants(name, dex)
+        entry = usage.entry(variants[0]) if variants else None
+        name = variants[0] if variants else name
+    if entry is None:
+        return set()
+    moves = {to_id(k) for k, v in entry["moves"].items() if v >= USUAL}
+    abilities = {to_id(k) for k, v in entry["abilities"].items() if v >= USUAL}
+    form = dex.get_species(name)
+    if form is not None and form.is_mega:   # a Mega's ability is fixed
+        abilities = {to_id(form.abilities[0])}
+    spread = any((mv := dex.moves.get(m)) and mv["spread"] and mv["category"] != "Status" and mv["basePower"]
+                 for m in moves)
+    keys = set()
+    for role in ROLES:
+        if role.doubles_only and not doubles:
+            continue
+        if role.key == "spread":
+            if spread:
+                keys.add(role.key)
+        elif moves & role.moves or abilities & role.abilities:
+            keys.add(role.key)
+    return keys
+
+
+def team_role_keys(member_keys: list[set[str]]) -> set[str]:
+    """A team's ROLES from its members' (Protect counts when all but two members have it)."""
+    keys = set().union(*member_keys) if member_keys else set()
+    if sum("protect" in k for k in member_keys) < max(1, len(member_keys) - 2):
+        keys.discard("protect")
+    return keys
 
 
 def provides_role(role_key: str, move_ids: set[str], ability_ids: set[str], has_spread: bool = False) -> bool:

@@ -16,7 +16,8 @@ tested on newer matches it never saw, and the app says how much each number can 
 
 - **Build a legal team** from the regulation's real pool, with Champions rules (level 50, 66 Stat Points),
   one-click popular sets, Showdown paste import/export, and the whole team kept in the page link.
-- **Analyze it**: defensive heatmap, role checklist, speed tiers and offensive coverage.
+- **Analyze it**: defensive heatmap, your roles next to how many real teams fill each one, speed tiers and
+  offensive coverage.
 - **Matchups vs the meta**: about 10 meta teams rebuilt from teammate data, every pairing decided by damage
   calcs in both directions, a learned win chance, the biggest threats, and swaps that fix them.
 - **Rising this week**: the Pokémon gaining ground on the ladder, Sunday to Sunday (risers stayed up the next
@@ -36,6 +37,8 @@ Full tour: [docs/features.md](docs/features.md).
 ## Results at a glance
 
 <!-- generated:summary -->
+From Reg M-C, the last regulation: Reg M-D's held-out tests start once its tournaments come in.
+
 Newest held-out data (2026-11-23 to 2026-12-01); the model never saw it.
 
 | held-out test | model | baseline | tested on |

@@ -145,3 +145,48 @@ class TestTabs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRealRoles(unittest.TestCase):
+    def test_meta_role_keys(self):
+        from src.analysis import meta_role_keys, team_role_keys
+        from src.dex import load_dex
+        from src.usage import load_usage
+        usage, dex = load_usage("gen9championsvgc2026regmc"), load_dex("regmc")
+        inc = meta_role_keys("Incineroar", usage, dex)
+        self.assertTrue({"fakeout", "intimidate", "pivot"} <= inc)
+        self.assertNotIn("fakeout", meta_role_keys("Incineroar", usage, dex, doubles=False))
+        # Protect counts for a team only when all but two members have it
+        self.assertNotIn("protect", team_role_keys([{"protect"}, {"protect"}, set(), set(), set(), set()]))
+        self.assertIn("protect", team_role_keys([{"protect"}] * 4 + [set(), set()]))
+
+    def test_saved_role_shares_and_closest(self):
+        from src.dex import load_dex
+        for fmt, reg in (("gen9championsvgc2026regmc", "regmc"), ("gen9championsvgc2026regmd", "regmd")):
+            data = A.load(fmt)
+            self.assertGreater(data["role_share"]["spread"], 0.5)
+            a = sorted(data["archetypes"], key=lambda x: x["order"])[0]
+            self.assertIn("role_share", a)
+            self.assertEqual(A.closest(list(a["members"])[:6], data, load_dex(reg))["id"], a["id"])
+            self.assertIsNone(A.closest(["Tsareena", "Araquanid", "Metagross", "Lucario"], data, load_dex(reg)))
+
+    def test_analysis_tab_compares_with_real_teams(self):
+        from streamlit.testing.v1 import AppTest
+        paste = "\n\n".join(f"{name}\n- Protect\n- {move}" for name, move in [
+            ("Tsareena\nAbility: Queenly Majesty", "Power Whip"), ("Talonflame", "Tailwind"), ("Araquanid", "Liquidation"),
+            ("Latios", "Dragon Pulse"), ("Metagross", "Meteor Mash"), ("Lucario", "Aura Sphere")])
+        at = AppTest.from_file(APP, default_timeout=180)
+        at.session_state["format"] = "gen9championsvgc2026regmd"
+        at = at.run()
+        at = at.text_area(key="paste_side").input(paste).run()
+        at = [b for b in at.sidebar.button if b.label == "Import"][0].click().run()
+        at.session_state["main_tabs"] = "Analysis"
+        at = at.run()
+        self.assertFalse(at.exception, [e.value for e in at.exception])
+        md = " ".join(m.value for m in at.markdown)
+        self.assertIn("Most real teams have, and yours doesn't:", md)
+        self.assertIn("Spread damage", md)
+        tables = [d.value for d in at.dataframe if "real teams" in d.value.columns]
+        self.assertTrue(tables)
+        row = tables[0].set_index("role").loc["Fake Out / priority blocker"]
+        self.assertIn("Tsareena", row["yours"])

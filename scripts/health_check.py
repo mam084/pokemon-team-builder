@@ -54,7 +54,7 @@ def checks(reg: str | None = None, now: datetime | None = None) -> list[tuple[st
         return False, "no evaluation file"
 
     rec = _load(f"{reg}.json")
-    if rec:
+    if rec and rec.get("test_teams"):
         r = rec["results"]
         tuned, pop = r["tuned weights"]["mrr"], r["popularity only"]["mrr"]
         out.append(("Recommender beats popularity", tuned > pop,
@@ -117,17 +117,18 @@ def checks(reg: str | None = None, now: datetime | None = None) -> list[tuple[st
     if young and not usage_file.exists():
         out.append(("Usage stats are current", True,
                     f"{WAITING} no Smogon stats yet for the new regulation; usage comes from its replays"))
-    elif rec:
+    elif rec and rec.get("usage_month"):
         y, m = map(int, rec["usage_month"].split("-"))
         months = (now.year - y) * 12 + now.month - m
         out.append(("Usage stats are current", months <= 2, f"Smogon month {rec['usage_month']} ({months} months back)"))
     tour = ROOT / "data" / "tournaments" / f"{reg}.json"
-    if tour.exists():
-        dates = [t.get("date") for t in json.loads(tour.read_text()).get("teams", []) if t.get("date")]
-        last = max(dates) if dates else None
-        days = (now - datetime.strptime(last, "%Y-%m-%d").replace(tzinfo=timezone.utc)).days if last else 999
+    dates = [t.get("date") for t in json.loads(tour.read_text()).get("teams", []) if t.get("date")] \
+        if tour.exists() else []
+    if dates:
+        last = max(dates)
+        days = (now - datetime.strptime(last, "%Y-%m-%d").replace(tzinfo=timezone.utc)).days
         out.append(("Tournaments are fresh", days <= 14, f"latest tournament {last} ({days} days ago)"))
-    elif young:
+    elif young:   # an empty list (the new regulation's first fetch) waits too
         out.append(("Tournaments are fresh", True, f"{WAITING} no tournament lists yet for the new regulation"))
     return out
 

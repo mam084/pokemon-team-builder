@@ -284,6 +284,24 @@ def build(records: list[dict], dex: Dex, usage=None, tournament_teams: list[dict
             acc[i]["teams"]["__n__"] += 1
     unassigned = sum(1 for t in teams if assign(t) is None)
 
+    # how many teams fill each role (Fake Out, spread damage, Intimidate...), from their members' usual sets
+    role_total, role_by = Counter(), [Counter() for _ in cores]
+    if usage is not None:
+        from src.analysis import meta_role_keys, team_role_keys
+        member_roles: dict[str, set[str]] = {}
+
+        def roles_of(root: str) -> set[str]:
+            if root not in member_roles:
+                member_roles[root] = meta_role_keys(roots.name(root), usage, dex, doubles)
+            return member_roles[root]
+
+        for t in teams:
+            keys = team_role_keys([roles_of(x) for x in t])
+            role_total.update(keys)
+            i = assign(t)
+            if i is not None:
+                role_by[i].update(keys)
+
     for r in recent:
         sides = {p: assign(roots.team(r["preview"][p])) for p in PLAYERS}
         for p in PLAYERS:
@@ -373,6 +391,7 @@ def build(records: list[dict], dex: Dex, usage=None, tournament_teams: list[dict
                       if t.get("placing") else 1.0)[:3]
         out.append({
             "id": "-".join(core),
+            "order": i,   # the greedy order: a team carrying two cores belongs to the earlier one
             "name": name,
             "core": [roots.name(x) for x in core],
             "teams": n_teams,
@@ -393,6 +412,7 @@ def build(records: list[dict], dex: Dex, usage=None, tournament_teams: list[dict
             "vs": {"-".join(cores[j]): [v[0], v[1], v[2], v[3], round(v[4], 2)]
                    for j, v in a["vs"].items() if v[0] >= MIN_VS_GAMES},
             "roles": _roles(members, usage, dex, doubles),
+            "role_share": {k: round(v / n_teams, 3) for k, v in role_by[i].most_common()},
             "samples": samples,
             "tournament": {"teams": tour[i]["teams"], "wins": tour[i]["wins"], "losses": tour[i]["losses"],
                            "best": [{"placing": t.get("placing"), "players": t.get("players"),
@@ -404,7 +424,8 @@ def build(records: list[dict], dex: Dex, usage=None, tournament_teams: list[dict
     fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")  # noqa: E731
     first = min(r["uploadtime"] for r in recent)
     return {"from": fmt(first), "to": fmt(end), "days": days, "teams": total_teams,
-            "other": unassigned, "archetypes": out}
+            "other": unassigned, "role_share": {k: round(v / total_teams, 3) for k, v in role_total.most_common()},
+            "archetypes": out}
 
 
 def _unique_names(archetypes: list[dict]) -> None:
@@ -427,6 +448,16 @@ def load(format_id: str) -> dict | None:
         return json.loads(path.read_text()) if path.exists() else None
     except (OSError, ValueError):
         return None
+
+
+def closest(names: list[str], data: dict, dex: Dex) -> dict | None:
+    """The archetype a team belongs to (by the saved cores and usual sixes), or None for a one-off."""
+    roots = Roots(dex)
+    arcs = sorted(data.get("archetypes") or [], key=lambda a: a.get("order", 0))
+    cores = [tuple(a["id"].split("-")) for a in arcs]
+    typical = [[roots(n) for n in list(a["members"])[:6]] for a in arcs]
+    i = Assigner(cores, [[x for x in t if x] for t in typical])(roots.team(names))
+    return arcs[i] if i is not None else None
 
 
 def vs_rows(archetype: dict, data: dict) -> list[dict]:

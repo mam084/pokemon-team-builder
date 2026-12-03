@@ -48,9 +48,14 @@ Everything the app does, tab by tab. Back to the [README](../README.md).
   It uses the Mega forms and accounts for abilities that change type matchups
   (Levitate, Purifying Salt, Thick Fat, Water Absorb…). Shared weaknesses are
   flagged.
-- **Role checklist**: speed control, Fake Out, Protect, Intimidate, redirection,
-  Wide Guard, pivoting, spread damage, weather/terrain, disruption and recovery.
-  The doubles-only roles are hidden in Singles.
+- **Roles vs real teams**: speed control, Fake Out, Protect, Intimidate, a Fake Out / priority blocker
+  (Queenly Majesty, Armor Tail, Psychic Terrain…), redirection, Wide Guard, pivoting, spread damage,
+  weather/terrain, disruption and recovery: what on your team fills each one, next to the share of real
+  ladder and Bo3 teams that fill it (from their members' usual sets, 30%+; last 30 days) and, when your team
+  belongs to an archetype, the share of that archetype's teams. Roles most teams fill and yours doesn't are
+  called out first. Built twice a day with the archetypes (`role_share` in
+  `data/replays/summary/<format>_archetypes.json`; `analysis.meta_role_keys`). Formats without ladder
+  replays (Singles) keep the plain checklist, with the doubles-only roles hidden.
 - **Speed tiers** compare your real Speed stats with the meta's most common
   spreads. There's also a Trick Room view.
 - **Offensive coverage** shows what your moves hit super effectively, by type and

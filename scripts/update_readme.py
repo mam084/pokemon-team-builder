@@ -157,6 +157,12 @@ def replace(text: str, name: str, body: str) -> str:
     return pattern.sub(lambda m: m.group(1) + body + m.group(2), text)
 
 
+def reg_label(reg: str) -> str:
+    """'regmc' -> 'Reg M-C'."""
+    tail = reg[3:].upper() if reg.startswith("reg") else reg
+    return f"Reg {tail[0]}-{tail[1:]}" if len(tail) >= 2 else f"Reg {tail}"
+
+
 def summary(reg: str) -> str | None:
     """The README's short table: one line per shipped model, from the same evaluation files."""
     from src.evidence import team_signal_sentence
@@ -191,8 +197,13 @@ FILES = [README, ROOT / "docs" / "experiments.md"]
 
 def render() -> dict[Path, str]:
     """Every file with its generated blocks rewritten (nothing written)."""
-    from src.formats import CURRENT
+    from src.formats import CURRENT, FORMATS
     reg = CURRENT.regulation
+    waiting = None
+    rec = load(f"{reg}.json")
+    if not (rec and rec.get("test_teams")) and CURRENT.previous in FORMATS:
+        # a new regulation has no held-out tournaments yet: keep showing the last one's results
+        waiting, reg = reg, FORMATS[CURRENT.previous].regulation
     blocks = {}
     for name, fn, file in (("recommender", recommender, f"{reg}.json"),
                            ("validation", validation, f"{reg}_matches.json"),
@@ -204,6 +215,9 @@ def render() -> dict[Path, str]:
             blocks[name] = fn(data)
     s = summary(reg)
     if s:
+        if waiting:
+            s = (f"From {reg_label(reg)}, the last regulation: {reg_label(waiting)}'s held-out tests start once "
+                 f"its tournaments come in.\n\n" + s)
         blocks["summary"] = s
     out = {}
     for path in FILES:
