@@ -682,6 +682,40 @@ filling a later team, a pick loses points for each earlier team that has it. Hel
 
 More variety, no tested gain, and Hidden gems got worse on paper: `DIVERSITY_WEIGHT = 0`.
 
+## A sharper builder test, and ranking gem teams by the win model (`labs/pooled_builder_lab.py`, Dec 3, not shipped)
+
+The one-week per-game test (*Off-meta cores*) gives each variant its own interval, about +-1.3 points: too
+wide to see a half-point change. The pooled test judges three held-out weeks of Reg M-C (from Nov 12, 19
+and 25; tournament matches with team lists start Nov 10), each with every model refitted on data from before
+it (teammates, sheet sets, and the learned match model with the shipped settings). Variants are compared on
+the same team-games, with one bootstrap over (week, player) for the difference, so the noise they share
+cancels: intervals on differences shrank to about +-0.55 points (+-0.15 for Off-meta).
+
+The idea tested: build 9 teams per core and keep the best 3 by the learned win chance vs the meta, or by the
+team rating (teammate fit + win chance), instead of the first 3. Slope in points of win chance per shared
+Pokemon, 90% intervals, 493,751 team-games:
+
+| variant | slope | vs shipped |
+|---|---|---|
+| Hidden gems (shipped) | +1.84 (+0.60 to +3.09) | |
+| Hidden gems, best 3 of 9 by win chance | +1.72 | -0.12 (-0.68 to +0.44) |
+| Hidden gems, best 3 of 9 by team rating | +2.13 | +0.29 (-0.24 to +0.85) |
+| Hidden gems, first 3 of 9 by fit | +1.80 | -0.04 (-0.61 to +0.47) |
+| Off-meta (shipped) | -0.43 (-0.69 to -0.15) | |
+| Off-meta, best 3 of 9 by win chance | -0.39 | +0.03 (-0.13 to +0.19) |
+
+Nothing clears zero, so the builder keeps its first three teams. What the pooled test does confirm, with three
+weeks behind it: **Hidden gems builds win more than their players' ratings predict** (+1.84, clear of zero),
+while Off-meta builds lean slightly the other way. The limit is the data, not the test: real ladder teams
+share only 0.07 of 5 Pokemon with Hidden gems builds on average, because hardly anyone plays them.
+
+**Also tested: a similar-Pokemon prior for rare edges (Dec 3, not shipped).** Instead of shrinking a rare
+Pokemon's ladder edge toward 0 (`labs/gem_edge_lab.py`), shrink it toward what Pokemon like it do (types,
+Speed band, physical / special, Mega, support tools, weather abuser; `labs/rare_prior_lab.features`). Over
+six rolling weeks the prior's guesses stayed within about +-1 point and held-out log loss on games with a
+Pokemon under 3% didn't move (+0.00134 toward 0, +0.00133 / +0.00131 toward half / the full prior). What a
+Pokemon is says little about its ladder edge.
+
 ## Battle replays
 
 A daily GitHub Action (`scripts/fetch_replays.py`, **Fetch replays** workflow)
