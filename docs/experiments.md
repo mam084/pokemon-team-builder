@@ -682,6 +682,48 @@ filling a later team, a pick loses points for each earlier team that has it. Hel
 
 More variety, no tested gain, and Hidden gems got worse on paper: `DIVERSITY_WEIGHT = 0`.
 
+## Clean ladder edges for Hidden gems: tested, not shipped (`labs/gem_edge_lab.py`, Dec 3)
+
+The ladder-edge bonus above (`EDGE_WEIGHT`) scored each Pokémon one at a time, over games it was *seen
+brought*. Two problems: replays only show Pokémon sent out (losers reveal all four 96% of the time, winners
+79%), so it missed wins where a Pokémon sat in the back; and a rare Pokémon on a strong team took credit
+for its teammates. `src/gem_edges.py` fits every Pokémon on both sixes at once with both players' ratings
+(a ridge-penalised logistic regression, like `labs/hidden_gems_lab.py`), numpy only.
+
+**Do the edges predict held-out games?** Weakly. Rolling weeks of Reg M-C (fit on everything before each
+week, test on that week), log-loss gain over ratings alone:
+
+| week of | all games | games with a Pokémon under 3% |
+|---|---|---|
+| Oct 22 | +0.0011 | +0.0025 |
+| Oct 29 | -0.0015 | -0.0017 |
+| Nov 5 | +0.0013 | +0.0025 |
+| Nov 12 | -0.0014 | -0.0028 |
+| Nov 19 | -0.0006 | +0.0001 |
+| Nov 26 | +0.0014 | +0.0055 |
+| pooled | +0.0002 | +0.0013 |
+
+Rare Pokémon's edges fitted on two halves of the data agree at r = 0.41 (common: 0.67).
+
+**Do they make Hidden gems builds better?** The per-game test from *Off-meta cores* on the held-out week
+(186 cores, edges from before it): slope in points of win chance per shared Pokémon, 90% interval:
+
+| Hidden gems | slope |
+|---|---|
+| no edge (shipped) | +2.39 (+1.20 to +3.70) |
+| old edge, weight 2 / 5 | +2.58 / +2.11 |
+| clean edge, weight 2 / 5 / 10 | +1.87 / +2.30 / +2.64 |
+
+Off-meta: no edge -0.47 (-0.77 to -0.18), clean edge 5 -0.20 (-0.62 to +0.20). Every change is inside
+the noise, so `EDGE_WEIGHT` stays 0. Hidden gems as shipped already builds teams that beat their players'
+ratings; ladder data can't yet say which gems beat the others. To re-run on Reg M-D once it has a month of
+replays: `python labs/gem_edge_lab.py --builder --shipped-c --cut <a week before the newest replays>`.
+
+Also found: Pokémon × the opposing team's plan (sun / rain / Trick Room / Tailwind on its preview) improved
+held-out log loss by +0.0010 (95% +0.0004 to +0.0016) over per-Pokémon edges, all from well-used Pokémon
+(Golisopod into sun and rain, Basculegion and Archaludon into rain, Sneasler into Trick Room); nothing yet
+for rare ones.
+
 ## Battle replays
 
 A daily GitHub Action (`scripts/fetch_replays.py`, **Fetch replays** workflow)
