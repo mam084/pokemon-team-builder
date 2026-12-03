@@ -10,7 +10,7 @@
 "previews": 3080,
 "brought %": 0.5795,
 "leads %": 0.2448,
-"win % when brought": 0.5137,
+"win % on team": 0.5117,
 "mega %": 0.0,
 "turn 1": "Fake Out 65%, Wood Hammer 13%, U-turn 9%"
 },
@@ -19,7 +19,7 @@
 "previews": 2525,
 "brought %": 0.6289,
 "leads %": 0.2824,
-"win % when brought": 0.4849,
+"win % on team": 0.5188,
 "mega %": 0.0,
 "turn 1": "Fake Out 40%, Close Combat 26%, Dire Claw 14%"
 },
@@ -28,7 +28,7 @@
 "previews": 2436,
 "brought %": 0.8058,
 "leads %": 0.6856,
-"win % when brought": 0.5262,
+"win % on team": 0.5263,
 "mega %": 0.0,
 "turn 1": "Tailwind 54%, Protect 22%, Moonblast 16%"
 },
@@ -37,7 +37,7 @@
 "previews": 2190,
 "brought %": 0.789,
 "leads %": 0.6014,
-"win % when brought": 0.5532,
+"win % on team": 0.5543,
 "mega %": 0.0,
 "turn 1": "Dragon Energy 60%, Protect 20%, Draco Meteor 13%"
 },
@@ -46,7 +46,7 @@
 "previews": 2072,
 "brought %": 0.6462,
 "leads %": 0.2756,
-"win % when brought": 0.4824,
+"win % on team": 0.4966,
 "mega %": 0.4085,
 "turn 1": "Heat Wave 32%, Protect 26%, Earth Power 15%"
 },
@@ -55,7 +55,7 @@
 "previews": 1930,
 "brought %": 0.5404,
 "leads %": 0.1767,
-"win % when brought": 0.4938,
+"win % on team": 0.5026,
 "mega %": 0.0,
 "turn 1": "Make It Rain 54%, Shadow Ball 22%, Nasty Plot 12%"
 },
@@ -64,7 +64,7 @@
 "previews": 1597,
 "brought %": 0.4496,
 "leads %": 0.082,
-"win % when brought": 0.4847,
+"win % on team": 0.5279,
 "mega %": 0.0,
 "turn 1": "Wave Crash 44%, Flip Turn 30%, Last Respects 8%"
 },
@@ -73,7 +73,7 @@
 "previews": 1358,
 "brought %": 0.6333,
 "leads %": 0.2467,
-"win % when brought": 0.457,
+"win % on team": 0.5022,
 "mega %": 0.9209,
 "turn 1": "Heat Wave 37%, Protect 35%, Weather Ball 18%"
 },
@@ -82,7 +82,7 @@
 "previews": 1356,
 "brought %": 0.6534,
 "leads %": 0.4314,
-"win % when brought": 0.4752,
+"win % on team": 0.4897,
 "mega %": 0.0,
 "turn 1": "Fake Out 66%, Flare Blitz 11%, Parting Shot 10%"
 },
@@ -91,7 +91,7 @@
 "previews": 1339,
 "brought %": 0.7244,
 "leads %": 0.3069,
-"win % when brought": 0.4701,
+"win % on team": 0.4884,
 "mega %": 0.0,
 "turn 1": "Endure 37%, Protect 19%, Muddy Water 18%"
 },
@@ -100,7 +100,7 @@
 "previews": 1255,
 "brought %": 0.4645,
 "leads %": 0.2343,
-"win % when brought": 0.5077,
+"win % on team": 0.4869,
 "mega %": 0.024,
 "turn 1": "Protect 24%, Earthquake 15%, Rock Slide 15%"
 },
@@ -109,7 +109,7 @@
 "previews": 1187,
 "brought %": 0.7987,
 "leads %": 0.3151,
-"win % when brought": 0.4399,
+"win % on team": 0.4558,
 "mega %": 0.0,
 "turn 1": "Flash Cannon 56%, Dragon Pulse 19%, Electro Shot 10%"
 },
@@ -118,7 +118,7 @@
 "previews": 1177,
 "brought %": 0.8071,
 "leads %": 0.3203,
-"win % when brought": 0.4695,
+"win % on team": 0.4919,
 "mega %": 0.0,
 "turn 1": "Tailwind 29%, Hurricane 22%, Weather Ball 18%"
 },
@@ -127,7 +127,7 @@
 "previews": 1119,
 "brought %": 0.6059,
 "leads %": 0.3923,
-"win % when brought": 0.5133,
+"win % on team": 0.5183,
 "mega %": 0.0,
 "turn 1": "Electroweb 32%, Volt Switch 23%, Protect 15%"
 },
@@ -136,7 +136,7 @@
 "previews": 1066,
 "brought %": 0.7083,
 "leads %": 0.2242,
-"win % when brought": 0.4636,
+"win % on team": 0.4925,
 "mega %": 0.0,
 "turn 1": "Order Up 28%, Earthquake 22%, Wave Crash 20%"
 },
@@ -145,7 +145,7 @@
 "previews": 982,
 "brought %": 0.5,
 "leads %": 0.3686,
-"win % when brought": 0.499,
+"win % on team": 0.5214,
 "mega %": 0.833,
 "turn 1": "Fake Out 56%, Zap Cannon 20%, Protect 11%"
 },
@@ -154,7 +154,7 @@
 "previews": 963,
 "brought %": 0.5265,
 "leads %": 0.1994,
-"win % when brought": 0.5306,
+"win % on team": 0.5421,
 "mega %": 0.0,
 "turn 1": "Calm Mind 28%, Hyper Voice 25%, Moonblast 21%"
 },
@@ -163,7 +163,7 @@
 "previews": 919,
 "brought %": 0.667,
 "leads %": 0.4363,
-"win % when brought": 0.509,
+"win % on team": 0.5169,
 "mega %": 0.0,
 "turn 1": "Follow Me 30%, Helping Hand 24%, Psychic 22%"
 },
@@ -172,7 +172,7 @@
 "previews": 833,
 "brought %": 0.5882,
 "leads %": 0.4082,
-"win % when brought": 0.4939,
+"win % on team": 0.5486,
 "mega %": 0.0,
 "turn 1": "Trick Room 64%, Helping Hand 8%, Psychic 6%"
 },
@@ -181,7 +181,7 @@
 "previews": 795,
 "brought %": 0.6264,
 "leads %": 0.439,
-"win % when brought": 0.5723,
+"win % on team": 0.5547,
 "mega %": 0.9116,
 "turn 1": "Aurora Veil 40%, Blizzard 27%, Protect 19%"
 },
@@ -190,7 +190,7 @@
 "previews": 727,
 "brought %": 0.5034,
 "leads %": 0.2366,
-"win % when brought": 0.5273,
+"win % on team": 0.5351,
 "mega %": 0.0,
 "turn 1": "Rock Slide 45%, Protect 32%, Close Combat 9%"
 },
@@ -199,7 +199,7 @@
 "previews": 715,
 "brought %": 0.5441,
 "leads %": 0.1986,
-"win % when brought": 0.4602,
+"win % on team": 0.5035,
 "mega %": 0.0,
 "turn 1": "Kowtow Cleave 40%, Sucker Punch 22%, Protect 12%"
 },
@@ -208,7 +208,7 @@
 "previews": 625,
 "brought %": 0.7584,
 "leads %": 0.7008,
-"win % when brought": 0.4346,
+"win % on team": 0.4416,
 "mega %": 0.0,
 "turn 1": "Light Screen 66%, Reflect 27%, Spirit Break 4%"
 },
@@ -217,7 +217,7 @@
 "previews": 585,
 "brought %": 0.5282,
 "leads %": 0.3658,
-"win % when brought": 0.5243,
+"win % on team": 0.5402,
 "mega %": 0.6893,
 "turn 1": "Tailwind 42%, Hyper Voice 22%, Protect 19%"
 },
@@ -226,7 +226,7 @@
 "previews": 574,
 "brought %": 0.4895,
 "leads %": 0.115,
-"win % when brought": 0.4769,
+"win % on team": 0.4599,
 "mega %": 0.0,
 "turn 1": "Trick Room 31%, Matcha Gotcha 23%, Rage Powder 21%"
 },
@@ -235,7 +235,7 @@
 "previews": 527,
 "brought %": 0.6926,
 "leads %": 0.3491,
-"win % when brought": 0.4521,
+"win % on team": 0.4782,
 "mega %": 0.4767,
 "turn 1": "Draco Meteor 22%, Luster Purge 21%, Tailwind 14%"
 },
@@ -244,7 +244,7 @@
 "previews": 520,
 "brought %": 0.6692,
 "leads %": 0.4538,
-"win % when brought": 0.5661,
+"win % on team": 0.5481,
 "mega %": 0.8132,
 "turn 1": "Protect 35%, Close Combat 31%, Tailwind 22%"
 },
@@ -253,7 +253,7 @@
 "previews": 466,
 "brought %": 0.4356,
 "leads %": 0.2446,
-"win % when brought": 0.4975,
+"win % on team": 0.5558,
 "mega %": 0.0,
 "turn 1": "Dazzling Gleam 28%, Protect 22%, Calm Mind 22%"
 },
@@ -262,7 +262,7 @@
 "previews": 441,
 "brought %": 0.5714,
 "leads %": 0.2993,
-"win % when brought": 0.4246,
+"win % on team": 0.4626,
 "mega %": 0.5635,
 "turn 1": "Tailwind 33%, Mist Ball 19%, Calm Mind 13%"
 },
@@ -271,7 +271,7 @@
 "previews": 401,
 "brought %": 0.6808,
 "leads %": 0.4688,
-"win % when brought": 0.4212,
+"win % on team": 0.4364,
 "mega %": 0.0,
 "turn 1": "Fake Out 69%, Protect 11%, Knock Off 8%"
 },
@@ -280,7 +280,7 @@
 "previews": 391,
 "brought %": 0.532,
 "leads %": 0.2737,
-"win % when brought": 0.5192,
+"win % on team": 0.5371,
 "mega %": 0.8798,
 "turn 1": "Hyper Voice 40%, Protect 19%, Expanding Force 17%"
 },
@@ -289,7 +289,7 @@
 "previews": 358,
 "brought %": 0.6508,
 "leads %": 0.2709,
-"win % when brought": 0.5365,
+"win % on team": 0.5223,
 "mega %": 0.0,
 "turn 1": "Expanding Force 51%, Armor Cannon 9%, Heat Wave 8%"
 },
@@ -298,7 +298,7 @@
 "previews": 357,
 "brought %": 0.521,
 "leads %": 0.2577,
-"win % when brought": 0.3602,
+"win % on team": 0.4286,
 "mega %": 0.0,
 "turn 1": "Scald 19%, Protect 19%, Coil 14%"
 },
@@ -307,7 +307,7 @@
 "previews": 343,
 "brought %": 0.6356,
 "leads %": 0.5481,
-"win % when brought": 0.4083,
+"win % on team": 0.4373,
 "mega %": 0.8899,
 "turn 1": "Perish Song 47%, Protect 24%, Sludge Bomb 15%"
 },
@@ -316,7 +316,7 @@
 "previews": 333,
 "brought %": 0.7868,
 "leads %": 0.5045,
-"win % when brought": 0.4542,
+"win % on team": 0.4625,
 "mega %": 0.9122,
 "turn 1": "Ice Punch 32%, High Horsepower 26%, Wave Crash 18%"
 },
@@ -325,7 +325,7 @@
 "previews": 331,
 "brought %": 0.6556,
 "leads %": 0.2598,
-"win % when brought": 0.5253,
+"win % on team": 0.5438,
 "mega %": 0.0,
 "turn 1": "Hyper Voice 67%, Detect 19%, Protect 7%"
 },
@@ -334,7 +334,7 @@
 "previews": 310,
 "brought %": 0.5129,
 "leads %": 0.3355,
-"win % when brought": 0.4528,
+"win % on team": 0.4903,
 "mega %": 0.5409,
 "turn 1": "Dragon Pulse 48%, Protect 16%, Tailwind 10%"
 },
@@ -343,7 +343,7 @@
 "previews": 302,
 "brought %": 0.6391,
 "leads %": 0.2119,
-"win % when brought": 0.4301,
+"win % on team": 0.4868,
 "mega %": 0.0,
 "turn 1": "Flare Blitz 37%, Head Smash 25%, Protect 22%"
 },
@@ -352,7 +352,7 @@
 "previews": 299,
 "brought %": 0.4816,
 "leads %": 0.2341,
-"win % when brought": 0.5903,
+"win % on team": 0.5619,
 "mega %": 0.9097,
 "turn 1": "Leech Life 61%, Protect 15%, Iron Head 10%"
 },
@@ -361,7 +361,7 @@
 "previews": 292,
 "brought %": 0.7671,
 "leads %": 0.5034,
-"win % when brought": 0.3929,
+"win % on team": 0.4007,
 "mega %": 0.0,
 "turn 1": "Protect 20%, Drain Punch 16%, Crush Grip 11%"
 },
@@ -370,7 +370,7 @@
 "previews": 274,
 "brought %": 0.5474,
 "leads %": 0.1496,
-"win % when brought": 0.56,
+"win % on team": 0.5073,
 "mega %": 0.0,
 "turn 1": "Close Combat 41%, Brave Bird 18%, Tailwind 15%"
 },
@@ -379,7 +379,7 @@
 "previews": 268,
 "brought %": 0.6791,
 "leads %": 0.3209,
-"win % when brought": 0.4725,
+"win % on team": 0.5224,
 "mega %": 0.0,
 "turn 1": "Ice Beam 58%, Protect 20%, Shadow Ball 8%"
 },
@@ -388,7 +388,7 @@
 "previews": 232,
 "brought %": 0.6595,
 "leads %": 0.4052,
-"win % when brought": 0.3987,
+"win % on team": 0.4095,
 "mega %": 0.1438,
 "turn 1": "Water Shuriken 40%, Protect 16%, Dark Pulse 13%"
 },
@@ -397,7 +397,7 @@
 "previews": 224,
 "brought %": 0.5625,
 "leads %": 0.3705,
-"win % when brought": 0.4841,
+"win % on team": 0.5179,
 "mega %": 0.2222,
 "turn 1": "Mortal Spin 25%, Spiky Shield 22%, Earth Power 19%"
 },
@@ -406,7 +406,7 @@
 "previews": 190,
 "brought %": 0.6579,
 "leads %": 0.3,
-"win % when brought": 0.416,
+"win % on team": 0.4263,
 "mega %": 0.328,
 "turn 1": "Knock Off 37%, Rock Slide 28%, Protect 20%"
 },
@@ -415,7 +415,7 @@
 "previews": 177,
 "brought %": 0.339,
 "leads %": 0.1412,
-"win % when brought": 0.3167,
+"win % on team": 0.4915,
 "mega %": 0.0,
 "turn 1": "U-turn 58%, Trop Kick 17%, Triple Axel 8%"
 },
@@ -424,7 +424,7 @@
 "previews": 174,
 "brought %": 0.7126,
 "leads %": 0.1724,
-"win % when brought": 0.2903,
+"win % on team": 0.3046,
 "mega %": 0.0,
 "turn 1": "Weather Ball 30%, Ice Beam 30%, Perish Song 10%"
 },
@@ -433,7 +433,7 @@
 "previews": 168,
 "brought %": 0.6548,
 "leads %": 0.375,
-"win % when brought": 0.4818,
+"win % on team": 0.4821,
 "mega %": 0.4818,
 "turn 1": "Explosion 37%, Psychic Fangs 14%, Protect 12%"
 },
@@ -442,7 +442,7 @@
 "previews": 165,
 "brought %": 0.6182,
 "leads %": 0.2667,
-"win % when brought": 0.3725,
+"win % on team": 0.4545,
 "mega %": 0.0,
 "turn 1": "Aurora Veil 45%, Freeze-Dry 23%, Blizzard 13%"
 },
@@ -451,7 +451,7 @@
 "previews": 154,
 "brought %": 0.6364,
 "leads %": 0.513,
-"win % when brought": 0.4796,
+"win % on team": 0.4805,
 "mega %": 0.0,
 "turn 1": "Tailwind 51%, Dual Wingbeat 14%, Brave Bird 10%"
 },
@@ -460,7 +460,7 @@
 "previews": 138,
 "brought %": 0.5725,
 "leads %": 0.2536,
-"win % when brought": 0.4304,
+"win % on team": 0.4638,
 "mega %": 0.0886,
 "turn 1": "High Horsepower 32%, Protect 25%, Rock Slide 21%"
 },
@@ -469,7 +469,7 @@
 "previews": 132,
 "brought %": 0.5303,
 "leads %": 0.1515,
-"win % when brought": 0.4571,
+"win % on team": 0.3712,
 "mega %": 0.0,
 "turn 1": "Protect 31%, Eruption 15%, Earth Power 15%"
 },
@@ -478,7 +478,7 @@
 "previews": 131,
 "brought %": 0.5649,
 "leads %": 0.084,
-"win % when brought": 0.5135,
+"win % on team": 0.5649,
 "mega %": 0.8919,
 "turn 1": "Earth Power 50%, Heat Wave 12%, Protect 12%"
 },
@@ -487,7 +487,7 @@
 "previews": 125,
 "brought %": 0.592,
 "leads %": 0.312,
-"win % when brought": 0.3919,
+"win % on team": 0.408,
 "mega %": 0.0,
 "turn 1": "Quiver Dance 26%, Tailwind 16%, Rage Powder 16%"
 },
@@ -496,7 +496,7 @@
 "previews": 123,
 "brought %": 0.5203,
 "leads %": 0.2033,
-"win % when brought": 0.4531,
+"win % on team": 0.4797,
 "mega %": 0.25,
 "turn 1": "Sludge Bomb 33%, Sleep Powder 33%, Solar Beam 13%"
 },
@@ -505,7 +505,7 @@
 "previews": 121,
 "brought %": 0.6942,
 "leads %": 0.562,
-"win % when brought": 0.3095,
+"win % on team": 0.3636,
 "mega %": 0.0,
 "turn 1": "Light Screen 26%, Fake Out 18%, Reflect 14%"
 },
@@ -514,7 +514,7 @@
 "previews": 116,
 "brought %": 0.4914,
 "leads %": 0.1293,
-"win % when brought": 0.5614,
+"win % on team": 0.6293,
 "mega %": 0.0,
 "turn 1": "Body Press 23%, Iron Defense 23%, Iron Head 15%"
 },
@@ -523,7 +523,7 @@
 "previews": 115,
 "brought %": 0.6261,
 "leads %": 0.3304,
-"win % when brought": 0.4583,
+"win % on team": 0.4609,
 "mega %": 0.0,
 "turn 1": "Expanding Force 58%, Trick 10%, Dazzling Gleam 10%"
 },
@@ -532,7 +532,7 @@
 "previews": 113,
 "brought %": 0.5752,
 "leads %": 0.292,
-"win % when brought": 0.4308,
+"win % on team": 0.4336,
 "mega %": 0.0,
 "turn 1": "Rage Fist 21%, Close Combat 18%, Bulk Up 11%"
 },
@@ -541,7 +541,7 @@
 "previews": 111,
 "brought %": 0.5135,
 "leads %": 0.2252,
-"win % when brought": 0.5439,
+"win % on team": 0.5676,
 "mega %": 0.9298,
 "turn 1": "Heat Wave 33%, Protect 24%, Nasty Plot 19%"
 },
@@ -550,7 +550,7 @@
 "previews": 111,
 "brought %": 0.7387,
 "leads %": 0.6577,
-"win % when brought": 0.3415,
+"win % on team": 0.3514,
 "mega %": 0.0,
 "turn 1": "Doodle 55%, Toxic 16%, Parting Shot 8%"
 },
@@ -559,7 +559,7 @@
 "previews": 100,
 "brought %": 0.68,
 "leads %": 0.51,
-"win % when brought": 0.2206,
+"win % on team": 0.28,
 "mega %": 0.0,
 "turn 1": "Calm Mind 39%, Protect 39%, Lumina Crash 13%"
 },
@@ -568,7 +568,7 @@
 "previews": 98,
 "brought %": 0.7959,
 "leads %": 0.5816,
-"win % when brought": 0.4872,
+"win % on team": 0.5,
 "mega %": 0.9231,
 "turn 1": "Skill Swap 52%, Protect 27%, Expanding Force 5%"
 },
@@ -577,7 +577,7 @@
 "previews": 96,
 "brought %": 0.4583,
 "leads %": 0.25,
-"win % when brought": 0.4545,
+"win % on team": 0.5521,
 "mega %": 0.1364,
 "turn 1": "Wide Guard 21%, Sacred Sword 21%, Night Slash 16%"
 },
@@ -586,7 +586,7 @@
 "previews": 94,
 "brought %": 0.617,
 "leads %": 0.0,
-"win % when brought": 0.4138,
+"win % on team": 0.4894,
 "mega %": 0.0,
 "turn 1": "Hyper Voice 100%"
 },
@@ -595,7 +595,7 @@
 "previews": 93,
 "brought %": 0.5806,
 "leads %": 0.2796,
-"win % when brought": 0.3519,
+"win % on team": 0.3226,
 "mega %": 0.0,
 "turn 1": "Tailwind 35%, Protect 30%, Dual Wingbeat 10%"
 },
@@ -604,7 +604,7 @@
 "previews": 89,
 "brought %": 0.7416,
 "leads %": 0.4831,
-"win % when brought": 0.5303,
+"win % on team": 0.5169,
 "mega %": 0.0,
 "turn 1": "Knock Off 21%, U-turn 21%, Flower Trick 18%"
 },
@@ -613,7 +613,7 @@
 "previews": 85,
 "brought %": 0.6,
 "leads %": 0.2588,
-"win % when brought": 0.549,
+"win % on team": 0.5647,
 "mega %": 0.0,
 "turn 1": "Blizzard 35%, Ice Beam 12%, Mirror Coat 12%"
 },
@@ -622,7 +622,7 @@
 "previews": 81,
 "brought %": 0.4074,
 "leads %": 0.2469,
-"win % when brought": 0.2424,
+"win % on team": 0.321,
 "mega %": 0.0,
 "turn 1": "Population Bomb 36%, Beat Up 21%, Helping Hand 14%"
 },
@@ -631,7 +631,7 @@
 "previews": 81,
 "brought %": 0.5309,
 "leads %": 0.2099,
-"win % when brought": 0.4419,
+"win % on team": 0.4444,
 "mega %": 0.0698,
 "turn 1": "Follow Me 43%, Cosmic Power 21%, After You 7%"
 },
@@ -640,7 +640,7 @@
 "previews": 79,
 "brought %": 0.4051,
 "leads %": 0.2658,
-"win % when brought": 0.3438,
+"win % on team": 0.4684,
 "mega %": 0.2188,
 "turn 1": "Tailwind 41%, Rock Slide 24%, Wide Guard 12%"
 },
@@ -649,7 +649,7 @@
 "previews": 79,
 "brought %": 0.443,
 "leads %": 0.2278,
-"win % when brought": 0.5143,
+"win % on team": 0.557,
 "mega %": 0.0,
 "turn 1": "Iron Defense 50%, Ice Spinner 7%, Iron Head 7%"
 },
@@ -658,7 +658,7 @@
 "previews": 77,
 "brought %": 0.6364,
 "leads %": 0.2208,
-"win % when brought": 0.3673,
+"win % on team": 0.4026,
 "mega %": 0.0,
 "turn 1": "Toxic 33%, Wide Guard 27%, Baneful Bunker 20%"
 },
@@ -667,7 +667,7 @@
 "previews": 74,
 "brought %": 0.3649,
 "leads %": 0.2297,
-"win % when brought": 0.5926,
+"win % on team": 0.3919,
 "mega %": 0.0,
 "turn 1": "Trick Room 62%, Protect 23%, Expanding Force 8%"
 },
@@ -676,7 +676,7 @@
 "previews": 74,
 "brought %": 0.4865,
 "leads %": 0.3649,
-"win % when brought": 0.4167,
+"win % on team": 0.5,
 "mega %": 0.8056,
 "turn 1": "Protect 32%, Shell Smash 32%, Ice Beam 14%"
 },
@@ -685,7 +685,7 @@
 "previews": 73,
 "brought %": 0.6986,
 "leads %": 0.5205,
-"win % when brought": 0.4118,
+"win % on team": 0.411,
 "mega %": 0.0,
 "turn 1": "Beat Up 14%, Surf 14%, Draco Meteor 11%"
 },
@@ -694,7 +694,7 @@
 "previews": 68,
 "brought %": 0.4118,
 "leads %": 0.1471,
-"win % when brought": 0.3929,
+"win % on team": 0.3676,
 "mega %": 0.0,
 "turn 1": "Leaf Blade 50%, Sacred Sword 25%, Stone Edge 12%"
 },
@@ -703,7 +703,7 @@
 "previews": 67,
 "brought %": 0.5522,
 "leads %": 0.2985,
-"win % when brought": 0.6216,
+"win % on team": 0.5522,
 "mega %": 0.9189,
 "turn 1": "Protect 40%, Dazzling Gleam 30%, Solar Beam 20%"
 },
@@ -712,7 +712,7 @@
 "previews": 65,
 "brought %": 0.4769,
 "leads %": 0.2154,
-"win % when brought": 0.7097,
+"win % on team": 0.6154,
 "mega %": 0.7742,
 "turn 1": "Perish Song 33%, Hyper Voice 33%, Protect 8%"
 },
@@ -721,7 +721,7 @@
 "previews": 62,
 "brought %": 0.4677,
 "leads %": 0.2258,
-"win % when brought": 0.4138,
+"win % on team": 0.4839,
 "mega %": 0.7931,
 "turn 1": "Protect 29%, Earth Power 21%, Shed Tail 14%"
 },
@@ -730,7 +730,7 @@
 "previews": 62,
 "brought %": 0.5645,
 "leads %": 0.371,
-"win % when brought": 0.5143,
+"win % on team": 0.5161,
 "mega %": 0.5429,
 "turn 1": "Fake Out 47%, Knock Off 26%, Sunny Day 5%"
 },
@@ -739,7 +739,7 @@
 "previews": 60,
 "brought %": 0.7333,
 "leads %": 0.4833,
-"win % when brought": 0.5227,
+"win % on team": 0.4833,
 "mega %": 0.0,
 "turn 1": "Self-Destruct 22%, Tri Attack 13%, Volt Switch 13%"
 },
@@ -748,7 +748,7 @@
 "previews": 60,
 "brought %": 0.5,
 "leads %": 0.3167,
-"win % when brought": 0.3667,
+"win % on team": 0.4167,
 "mega %": 0.0,
 "turn 1": "Will-O-Wisp 35%, Volt Switch 12%, Trick 12%"
 },
@@ -757,7 +757,7 @@
 "previews": 57,
 "brought %": 0.2807,
 "leads %": 0.0877,
-"win % when brought": 0.5,
+"win % on team": 0.5614,
 "mega %": 0.25,
 "turn 1": "Protect 40%, Swords Dance 20%, Tailwind 20%"
 },
@@ -766,7 +766,7 @@
 "previews": 57,
 "brought %": 0.8421,
 "leads %": 0.7018,
-"win % when brought": 0.4375,
+"win % on team": 0.4386,
 "mega %": 0.875,
 "turn 1": "Thunderbolt 56%, Flamethrower 22%, Protect 9%"
 },
@@ -775,7 +775,7 @@
 "previews": 56,
 "brought %": 0.4643,
 "leads %": 0.125,
-"win % when brought": 0.6538,
+"win % on team": 0.5536,
 "mega %": 0.0,
 "turn 1": "Fake Out 29%, Double Shock 14%, Upper Hand 14%"
 },
@@ -784,7 +784,7 @@
 "previews": 55,
 "brought %": 0.4545,
 "leads %": 0.2545,
-"win % when brought": 0.44,
+"win % on team": 0.4727,
 "mega %": 0.12,
 "turn 1": "Night Slash 42%, Shadow Claw 17%, Close Combat 17%"
 },
@@ -793,7 +793,7 @@
 "previews": 55,
 "brought %": 0.6182,
 "leads %": 0.4909,
-"win % when brought": 0.4706,
+"win % on team": 0.5455,
 "mega %": 0.8529,
 "turn 1": "Leech Seed 36%, Protect 16%, Overheat 16%"
 },
@@ -802,7 +802,7 @@
 "previews": 54,
 "brought %": 0.6296,
 "leads %": 0.2037,
-"win % when brought": 0.4706,
+"win % on team": 0.537,
 "mega %": 0.0,
 "turn 1": "Wide Guard 33%, Rock Slide 22%, Protect 11%"
 },
@@ -811,7 +811,7 @@
 "previews": 52,
 "brought %": 0.6923,
 "leads %": 0.3846,
-"win % when brought": 0.3889,
+"win % on team": 0.3846,
 "mega %": 0.6111,
 "turn 1": "Detect 29%, Protect 12%, Swords Dance 12%"
 },
@@ -820,7 +820,7 @@
 "previews": 52,
 "brought %": 0.5962,
 "leads %": 0.3077,
-"win % when brought": 0.3871,
+"win % on team": 0.4808,
 "mega %": 0.3871,
 "turn 1": "Final Gambit 27%, Meteor Mash 20%, Flash Cannon 13%"
 },
@@ -829,7 +829,7 @@
 "previews": 50,
 "brought %": 0.54,
 "leads %": 0.46,
-"win % when brought": 0.2963,
+"win % on team": 0.42,
 "mega %": 0.0,
 "turn 1": "Flip Turn 83%, Protect 8%, Waterfall 8%"
 },
@@ -838,7 +838,7 @@
 "previews": 50,
 "brought %": 0.7,
 "leads %": 0.46,
-"win % when brought": 0.3143,
+"win % on team": 0.38,
 "mega %": 0.0,
 "turn 1": "Tailwind 50%, Taunt 25%, Nuzzle 10%"
 },
@@ -847,7 +847,7 @@
 "previews": 49,
 "brought %": 0.4898,
 "leads %": 0.2245,
-"win % when brought": 0.5,
+"win % on team": 0.6531,
 "mega %": 0.0,
 "turn 1": "Discharge 25%, Rising Voltage 25%, Fake Tears 25%"
 },
@@ -856,7 +856,7 @@
 "previews": 49,
 "brought %": 0.5714,
 "leads %": 0.1224,
-"win % when brought": 0.3571,
+"win % on team": 0.4286,
 "mega %": 0.0,
 "turn 1": "Protect 50%, Rock Slide 25%, Ice Punch 25%"
 },
@@ -865,7 +865,7 @@
 "previews": 48,
 "brought %": 0.4583,
 "leads %": 0.2708,
-"win % when brought": 0.3182,
+"win % on team": 0.4167,
 "mega %": 0.0,
 "turn 1": "Protect 40%, Nasty Plot 20%, Dragon Pulse 20%"
 },
@@ -874,7 +874,7 @@
 "previews": 48,
 "brought %": 0.75,
 "leads %": 0.2917,
-"win % when brought": 0.5,
+"win % on team": 0.4583,
 "mega %": 0.0,
 "turn 1": "Rock Slide 22%, High Horsepower 22%, Earthquake 22%"
 },
@@ -883,7 +883,7 @@
 "previews": 47,
 "brought %": 0.6383,
 "leads %": 0.2553,
-"win % when brought": 0.3333,
+"win % on team": 0.3617,
 "mega %": 0.6333,
 "turn 1": "Glaive Rush 40%, Dragon Dance 20%, Icicle Crash 20%"
 },
@@ -892,7 +892,7 @@
 "previews": 47,
 "brought %": 0.617,
 "leads %": 0.1702,
-"win % when brought": 0.5862,
+"win % on team": 0.5106,
 "mega %": 0.0,
 "turn 1": "Volt Switch 43%, Thunder 29%, Acid Spray 14%"
 },
@@ -901,7 +901,7 @@
 "previews": 46,
 "brought %": 0.6739,
 "leads %": 0.5,
-"win % when brought": 0.6452,
+"win % on team": 0.5652,
 "mega %": 0.4194,
 "turn 1": "Speed Swap 36%, Expanding Force 23%, Skill Swap 14%"
 },
@@ -910,7 +910,7 @@
 "previews": 46,
 "brought %": 0.7174,
 "leads %": 0.4565,
-"win % when brought": 0.4242,
+"win % on team": 0.3696,
 "mega %": 0.2727,
 "turn 1": "Skill Swap 39%, Superpower 28%, Trick Room 22%"
 },
@@ -919,7 +919,7 @@
 "previews": 43,
 "brought %": 0.6047,
 "leads %": 0.2093,
-"win % when brought": 0.4615,
+"win % on team": 0.4884,
 "mega %": 0.0,
 "turn 1": "Poltergeist 50%, Iron Head 12%, Flash Cannon 12%"
 },
@@ -928,7 +928,7 @@
 "previews": 42,
 "brought %": 0.5,
 "leads %": 0.2381,
-"win % when brought": 0.2857,
+"win % on team": 0.3095,
 "mega %": 0.0,
 "turn 1": "Brave Bird 33%, Tailwind 33%, Protect 17%"
 },
@@ -937,7 +937,7 @@
 "previews": 42,
 "brought %": 0.5238,
 "leads %": 0.0952,
-"win % when brought": 0.6364,
+"win % on team": 0.5952,
 "mega %": 0.1364,
 "turn 1": "Earth Power 67%, Hyper Voice 33%"
 },
@@ -946,7 +946,7 @@
 "previews": 40,
 "brought %": 0.3,
 "leads %": 0.125,
-"win % when brought": 0.5,
+"win % on team": 0.625,
 "mega %": 0.4167,
 "turn 1": "Protect 50%, Aurora Veil 25%, Giga Drain 25%"
 },
@@ -955,7 +955,7 @@
 "previews": 39,
 "brought %": 0.5897,
 "leads %": 0.2564,
-"win % when brought": 0.4348,
+"win % on team": 0.4359,
 "mega %": 0.0,
 "turn 1": "Clangorous Soul 57%, Protect 29%, Dragon Dance 14%"
 },
@@ -964,7 +964,7 @@
 "previews": 38,
 "brought %": 0.5263,
 "leads %": 0.4211,
-"win % when brought": 0.3,
+"win % on team": 0.2895,
 "mega %": 0.95,
 "turn 1": "Fake Out 80%, Entrainment 7%, Encore 7%"
 },
@@ -973,7 +973,7 @@
 "previews": 38,
 "brought %": 0.6316,
 "leads %": 0.4474,
-"win % when brought": 0.25,
+"win % on team": 0.3421,
 "mega %": 0.0,
 "turn 1": "Sleep Powder 57%, Tailwind 29%, Protect 14%"
 },
@@ -982,7 +982,7 @@
 "previews": 38,
 "brought %": 0.4737,
 "leads %": 0.1842,
-"win % when brought": 0.3333,
+"win % on team": 0.4474,
 "mega %": 0.7778,
 "turn 1": "Rock Slide 33%, Protect 33%, Play Rough 17%"
 },
@@ -991,7 +991,7 @@
 "previews": 37,
 "brought %": 0.5676,
 "leads %": 0.3243,
-"win % when brought": 0.619,
+"win % on team": 0.5946,
 "mega %": 0.0,
 "turn 1": "Rising Voltage 43%, Acupressure 14%, Pain Split 14%"
 },
@@ -1000,7 +1000,7 @@
 "previews": 37,
 "brought %": 0.6757,
 "leads %": 0.3514,
-"win % when brought": 0.6,
+"win % on team": 0.6216,
 "mega %": 0.56,
 "turn 1": "Fake Out 50%, Protect 17%, Drain Punch 8%"
 },
@@ -1009,7 +1009,7 @@
 "previews": 37,
 "brought %": 0.7027,
 "leads %": 0.7027,
-"win % when brought": 0.6923,
+"win % on team": 0.7568,
 "mega %": 0.7692,
 "turn 1": "Explosion 38%, Protect 38%, Body Slam 21%"
 },
@@ -1018,7 +1018,7 @@
 "previews": 35,
 "brought %": 0.3429,
 "leads %": 0.2,
-"win % when brought": 0.5,
+"win % on team": 0.5714,
 "mega %": 0.3333,
 "turn 1": "Thunder Wave 33%, Waterfall 33%, Protect 17%"
 },
@@ -1027,7 +1027,7 @@
 "previews": 34,
 "brought %": 0.6471,
 "leads %": 0.5588,
-"win % when brought": 0.5455,
+"win % on team": 0.5,
 "mega %": 0.0,
 "turn 1": "Fake Out 31%, Surf 25%, Beat Up 12%"
 },
@@ -1036,7 +1036,7 @@
 "previews": 33,
 "brought %": 0.5758,
 "leads %": 0.2727,
-"win % when brought": 0.4211,
+"win % on team": 0.3939,
 "mega %": 0.0,
 "turn 1": "Eruption 57%, Shadow Ball 43%"
 },
@@ -1045,7 +1045,7 @@
 "previews": 32,
 "brought %": 0.6562,
 "leads %": 0.5,
-"win % when brought": 0.5714,
+"win % on team": 0.625,
 "mega %": 0.0,
 "turn 1": "Trick Room 85%, Will-O-Wisp 15%"
 },
@@ -1054,7 +1054,7 @@
 "previews": 32,
 "brought %": 0.4062,
 "leads %": 0.125,
-"win % when brought": 0.5385,
+"win % on team": 0.375,
 "mega %": 0.0,
 "turn 1": "Icy Wind 50%, Liquidation 25%, Skitter Smack 25%"
 },
@@ -1063,7 +1063,7 @@
 "previews": 32,
 "brought %": 0.6875,
 "leads %": 0.6562,
-"win % when brought": 0.5455,
+"win % on team": 0.5312,
 "mega %": 0.0,
 "turn 1": "Trick Room 80%, Will-O-Wisp 10%, Iron Defense 5%"
 },
@@ -1072,7 +1072,7 @@
 "previews": 31,
 "brought %": 0.7742,
 "leads %": 0.5161,
-"win % when brought": 0.3333,
+"win % on team": 0.3226,
 "mega %": 0.625,
 "turn 1": "Entrainment 73%, Protect 18%, Upper Hand 9%"
 },
@@ -1081,7 +1081,7 @@
 "previews": 30,
 "brought %": 0.7667,
 "leads %": 0.5667,
-"win % when brought": 0.2174,
+"win % on team": 0.3,
 "mega %": 0.1304,
 "turn 1": "Fake Out 43%, Skill Swap 43%, Protect 14%"
 },
@@ -1090,7 +1090,7 @@
 "previews": 30,
 "brought %": 0.5,
 "leads %": 0.2333,
-"win % when brought": 0.1333,
+"win % on team": 0.2333,
 "mega %": 0.0,
 "turn 1": "Bitter Blade 43%, Protect 29%, Shadow Sneak 14%"
 }

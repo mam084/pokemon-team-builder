@@ -156,7 +156,7 @@ THREAT_WEIGHT = 0.0
 
 
 # Ladder edge: how much more each Pokemon wins than its players' ratings predict, on the last 30 days of
-# rated replays (src/core_report.replay_index: won - expected over brought games, shrunk toward 0 by
+# rated replays (src/core_report.replay_index: won - expected over games on the team, shrunk toward 0 by
 # EDGE_PRIOR games). Among the recommender's top picks, each gets EDGE_WEIGHT score points per point of
 # edge. Held-out week (labs/offmeta_lab.py --edge, edges from the 30 days before it): slope of
 # wins-above-ratings on Pokemon shared with the builder's teams, Popular -0.39 / +0.10 at weight 2 / +0.19 at
