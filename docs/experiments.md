@@ -139,8 +139,8 @@ Hand-weighting support made match predictions worse, so `src/match_model.py`
 learns what matters instead, from 12,168 real matches with both team lists.
 Each match becomes a row of differences (player 1 minus player 2):
 
-- **player skill**: each player's Elo *before* the match (`src/ratings.py`,
-  updated match by match over all 13,000 Limitless results, K tuned on the older
+- **player skill**: each player's Elo and Glicko rating *before* the match (`src/ratings.py`,
+  updated match by match over all 13,000 Limitless results, tuned on the older
   tournaments) and games played, so a team doesn't get credit for its pilot
 - **matchup**: the damage-calc team score, bring-4 score, mean best damage each
   way, OHKO / 2HKO counts, share of pairings won on Speed
@@ -158,15 +158,31 @@ matches, and it's tested once on the newest 3,727
 
 | model | picks the winner | log loss | AUC |
 |---|---|---|---|
-| learned model (skill + team) | 60.4% | 0.6633 | 0.637 |
-| player skill only | 58.7% | 0.6670 | 0.625 |
+| learned model (skill + team) | 60.7% | 0.6619 | 0.641 |
+| player skill only | 59.2% | 0.6656 | 0.629 |
 | team only | 53.7% | 0.6871 | 0.562 |
-| damage-calc matchup score | 52.6% | 0.6901 | 0.542 |
-| popularity only | 52.3% | 0.6911 | 0.535 |
+| damage-calc matchup score | 52.6% | 0.6902 | 0.542 |
+| popularity only | 52.3% | 0.6912 | 0.535 |
 | coin flip | 50.0% | 0.6931 | 0.500 |
 
-- **Who's playing matters most.** The team adds a small but real signal on top of the players' ratings (log-loss gain +0.0006 to +0.0069 over ratings alone, 95% paired bootstrap).
+- **Who's playing matters most.** The team adds a small but real signal on top of the players' ratings (log-loss gain +0.0008 to +0.0067 over ratings alone, 95% paired bootstrap).
 <!-- /generated:learned -->
+
+**Glicko next to Elo (Dec 3, `labs/plan_skill_lab.py`, shipped).** Glicko-1 gives each player a rating
+deviation (RD) that shrinks with games and grows with days away, and damps the win chance by both players'
+RD, so a hot streak over three games counts for less than the same rating over sixty. Starting RD and its
+growth (150 and 20 per sqrt(day) on Reg M-C) are tuned on the older tournaments' own log loss. Added next to
+Elo, cross-validation inside the training period picked it, and on the held-out tournaments it improved log
+loss by +0.0014 (95% +0.0004 to +0.0024, paired bootstrap over tournaments). It held at every split tried:
+newest 15% / 20% / 40% / 50% held out, +0.0013 / +0.0016 / +0.0012 / +0.0009 (the last two clear of zero).
+Glicko alone, without Elo: +0.0015 (95% -0.0002 to +0.0030). The app still predicts with both players
+rated equal, so this sharpens what the model credits to teams rather than changing what it compares.
+
+**Plan vs plan (Dec 3, `labs/plan_skill_lab.py`, not shipped).** For each pair of game plans (Rain, Sun,
+Sand, Snow, Trick Room, Psychic Terrain, Tailwind) from each side's setters, a feature "my P into their Q".
+The effects look sensible (Snow into Trick Room -5.0 points, Sun into Snow +4.3, Snow into Tailwind +4.8),
+but cross-validation was worse (0.6770 vs 0.6762) and so was the held-out test (-0.0003, 95% -0.0020 to
++0.0014). With ~13,000 matches spread over 21 plan pairs, the tool and Speed features already carry it.
 
 **Upgrades tried and rejected (Nov 2026, `labs/match_lab.py`, `labs/match_lab2.py`).** None beat
 the model above on the held-out tournaments, so none shipped: one-on-one "answers" counts, walls,

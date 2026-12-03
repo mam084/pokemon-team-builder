@@ -98,7 +98,7 @@ def what_wins_section(regulation: str, dex: Dex) -> None:
 
 
 def _what_wins(model, dex) -> None:
-    skill = "skill (Elo)" in model["model"]["features"]
+    skill = any(f in model["model"]["features"] for f in ("skill (Elo)", "skill (Glicko)"))
     st.caption(f"Learned from {model['matches']:,} real Limitless matches with both team lists. Each number is "
                "the change in win chance (percentage points, near a 50/50 match) for one more Pokémon with that "
                "tool than the opponent, with everything else held equal"
