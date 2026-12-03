@@ -5,7 +5,7 @@ What real players do in battle, from parsed Showdown replays
 (scripts/fetch_replays.py -> data/replays/<format>/<day>.jsonl.gz).
 
 - species_stats: for each Pokemon, how often it's brought when it's on team
-  preview, how often it leads, its win rate when brought, how often it Mega
+  preview, how often it leads, its team's win rate, how often it Mega
   Evolves, and its most common turn-1 moves.
 - check_game_plans: does the Matchups tab's game plan predict what players
   actually bring and lead? Each side's team is rebuilt from its preview (the
@@ -112,7 +112,7 @@ def species_stats(records: list[dict], min_previews: int = 30) -> list[dict]:
     seen = Counter()
     brought = Counter()
     led = Counter()
-    won_brought = Counter()
+    won_team = Counter()
     mega = Counter()
     turn1: dict[str, Counter] = defaultdict(Counter)
     for rec in records:
@@ -121,9 +121,9 @@ def species_stats(records: list[dict], min_previews: int = 30) -> list[dict]:
             mega_base = (rec["mega"][p] or "").replace("-Mega-X", "").replace("-Mega-Y", "").replace("-Mega", "")
             for s in set(rec["preview"][p]):
                 seen[s] += 1
+                won_team[s] += win   # every game on the team: winners leave more of their four unrevealed
             for s in set(rec["brought"][p]):
                 brought[s] += 1
-                won_brought[s] += win
             for s in set(rec["leads"][p]):
                 led[s] += 1
             if mega_base:
@@ -139,7 +139,7 @@ def species_stats(records: list[dict], min_previews: int = 30) -> list[dict]:
         rows.append({
             "pokemon": s, "previews": n,
             "brought %": brought[s] / n, "leads %": led[s] / n,
-            "win % when brought": won_brought[s] / brought[s] if brought[s] else None,
+            "win % on team": won_team[s] / n,
             "mega %": mega[s] / brought[s] if brought[s] else 0.0,
             "turn 1": ", ".join(f"{m} {c / total1:.0%}" for m, c in top) if total1 else "",
         })
@@ -363,8 +363,8 @@ def load_summary(format_id: str) -> dict | None:
             a, n_a, n_b = rows[key], rows[key]["previews"], r["previews"]
             for k in ("brought %", "leads %", "mega %"):
                 a[k] = (a[k] * n_a + r[k] * n_b) / (n_a + n_b)
-            if r.get("win % when brought") is not None and a.get("win % when brought") is not None:
-                a["win % when brought"] = (a["win % when brought"] * n_a + r["win % when brought"] * n_b) / (n_a + n_b)
+            if r.get("win % on team") is not None and a.get("win % on team") is not None:
+                a["win % on team"] = (a["win % on team"] * n_a + r["win % on team"] * n_b) / (n_a + n_b)
             if n_b > n_a:
                 a["turn 1"] = r["turn 1"]
             a["previews"] = n_a + n_b

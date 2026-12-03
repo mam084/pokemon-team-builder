@@ -41,7 +41,7 @@ def summary(core, name: str, dex, usage, fmt) -> list[str]:
     row = ((load_index(fmt.id) or {}).get("pokemon") or {}).get(root) or {}
     if row.get("rated"):
         won, exp = row["rated_won"] / row["rated"], row["rated_expected"] / row["rated"]
-        out.append(f"  Last 30 days: brought in {row['rated']:,} rated games, won {won:.0%} "
+        out.append(f"  Last 30 days: on the team in {row['rated']:,} rated games, won {won:.0%} "
                    f"(its players' ratings predicted {exp:.0%})")
     if row.get("partners"):
         out.append("  Usual partners: " + ", ".join(

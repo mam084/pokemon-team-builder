@@ -76,11 +76,11 @@ def replay_line(name: str, dex: Dex, format_id: str) -> str:
     row = summary["pokemon"].get(to_id(base))
     if row is None:
         return ""
-    win = row.get("win % when brought")
+    win = row.get("win % on team")   # summaries before Dec 2026 have only "win % when brought" (left out)
     parts = [f"brought **{row['brought %']:.0%}** of the time it's on team preview",
              f"leads **{row['leads %']:.0%}**"]
     if win is not None:
-        parts.append(f"wins **{win:.0%}** of games it's brought to")
+        parts.append(f"its team wins **{win:.0%}**")
     if row.get("mega %"):
         parts.append(f"Mega Evolves in {row['mega %']:.0%} of them")
     text = f"**In {summary['games']:,} Showdown replays** ({summary['from']} to {summary['to']}): " + ", ".join(parts) + "."

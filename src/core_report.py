@@ -6,8 +6,10 @@ otherwise look up on Pikalytics, Pokémon Zone or Limitless before building arou
 
 - replay_index: from the last 30 days of ladder and Bo3 replays (scripts/summarize_replays.py writes
   it to data/replays/summary/<format>_cores.json, so the app never loads replays): for each Pokemon
-  on a team sheet, games on team preview, games brought and won, the win rate the two players'
-  ratings predicted for those games (Elo), the same for games where it Mega Evolved, its most common
+  on a team sheet, games on team preview, games seen brought, games its team won and the win rate
+  the two players' ratings predicted for them (Elo; every game it was on the team, not only the games
+  it was seen brought, which would leave out wins where it sat unrevealed), the same for games where it
+  Mega Evolved, its most common
   partners, the highest-rated winning teams, and the moves and items on Bo3 open team sheets.
 - tournament_core: the tournament teams that ran it (best finishes first), their combined record,
   and the natures and moves on those sheets.
@@ -129,14 +131,25 @@ def replay_index(records: list[dict], dex: Dex, days: int = DAYS, setters: dict 
                     s["moves"].update(to_id(m) for m in sheet[x].get("moves") or [])
                     if sheet[x].get("item"):
                         s["items"][to_id(sheet[x]["item"])] += 1
-                if x not in brought or not counted:
+                if not counted:
                     continue
-                s["brought"] += 1
+                # Results are counted for every game it was on the team, not only the games it was seen
+                # brought: replays only show Pokemon that were sent out, and losers reveal all four far more
+                # often than winners (Reg M-C: 96% vs 79%), so "won when brought" leaves out wins where it
+                # sat unrevealed in the back. On the last 30 days of Reg M-C that marked Pokemon down by up
+                # to ~6 points against their ratings (Ceruledge -8.3 when brought, -2.1 on its team).
                 s["won"] += won
                 if exp is not None:
                     s["rated"] += 1
                     s["rated_won"] += won
                     s["rated_expected"] += exp
+                if won and (own or 0) >= MIN_TEAM_RATING:
+                    s["teams"].append((own, day, r["format"].endswith("bo3"), mega, r["preview"][p]))
+                if x not in brought:
+                    continue
+                s["brought"] += 1   # seen brought: a lower bound, for the same reason
+                # Mega results still need the Mega to have Evolved (team preview doesn't show the stone),
+                # so they keep a little of the same lean.
                 if mega_root == x:
                     s["mega"] += 1
                     s["mega_won"] += won
@@ -144,8 +157,6 @@ def replay_index(records: list[dict], dex: Dex, days: int = DAYS, setters: dict 
                         s["mega_rated"] += 1
                         s["mega_rated_won"] += won
                         s["mega_expected"] += exp
-                if won and (own or 0) >= MIN_TEAM_RATING:
-                    s["teams"].append((own, day, r["format"].endswith("bo3"), mega, r["preview"][p]))
     out = {}
     for x, s in stats.items():
         if s["previews"] < 5:
