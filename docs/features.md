@@ -23,6 +23,11 @@ Everything the app does, tab by tab. Back to the [README](../README.md).
   and Stat Point limits. You also get a warning when more than one Pokémon holds
   a Mega Stone, since only one can Mega Evolve per battle.
 - Import and export Showdown pastes.
+- **Build sheet for the game** (Team tab): each Pokémon's item, ability, nature (and the stats it raises and
+  lowers), Stat Points in the game's stat order and moves, with the level-50 stats to check against the
+  summary screen; downloadable as text (`src/build_sheet.py`).
+- **Share as an image** (Team tab): a 1200 x 675 picture of the team (sprites, items, types, moves, a title)
+  to post or send (`src/team_card.py`).
 - **Your team lives in the page link.** The address bar updates as you build,
   so refreshing or bookmarking the page keeps your team, and the **Share**
   link in the sidebar sends it to anyone. The team is stored as a compressed
