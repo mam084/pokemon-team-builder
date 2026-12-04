@@ -336,6 +336,37 @@ class TestPlanBuilderSwaps(unittest.TestCase):
         recs = recommend(build_members(team[:3], self.dex), self.dex, self.usage, mode="hidden", top_n=50)
         self.assertFalse(set(recs["pokemon"]) & set(common))
 
+    def test_top_cap_challenge(self):
+        """Hidden gems' top-N challenge: at most `allowed` of the top N most used species, core included."""
+        names = list(self.usage.team_sheet_usage(self.dex))
+        top = self.usage.top_sheet(self.dex, 50)
+        self.assertEqual(len(top), 50)
+        self.assertTrue(self.usage.in_top(names[0], self.dex, 50))
+        self.assertFalse(self.usage.in_top(names[60], self.dex, 50))
+        count = lambda t: sum(self.usage.sheet_name(p.species, self.dex) in top for p in t.sets)  # noqa: E731
+        for core, allowed, most in ((names[60], 0, 0), (names[60], 1, 1), (names[3], 0, 1), (names[3], 2, 2)):
+            teams = build_teams(core, self.dex, self.usage, mode="hidden", cap=(50, allowed))
+            self.assertTrue(teams, (core, allowed))
+            # the core counts: a top-50 core with none allowed still keeps itself, and nothing else from the top
+            self.assertTrue(all(count(t) <= most for t in teams), (core, allowed, [count(t) for t in teams]))
+        # the cap only applies to Hidden gems
+        popular = build_teams(names[60], self.dex, self.usage, mode="popular", cap=(50, 0))
+        self.assertTrue(any(count(t) > 0 for t in popular))
+
+    def test_answers_to_strategies(self):
+        from src.playbook import answers
+        team, _ = parse_paste(GARGANACL_TEAM, self.dex)
+        members = build_members(team, self.dex)
+        book = {"styles": {"Trick Room": {"choices": [{"choice": "Fake Out on its partner", "lo": 1.2},
+                                                      {"choice": "Your own Trick Room", "lo": -3.0}]}}}
+        plays = answers(members, "Trick Room", book)
+        for play, who, proven in plays:
+            self.assertTrue(who)
+            if play == "Fake Out":
+                self.assertTrue(proven)
+        self.assertEqual(answers(members, "Psychic Terrain", book), [])
+        self.assertEqual([p for p, _, proven in answers(members, "Trick Room", None) if proven], [])
+
     def test_game_plan(self):
         from src.gameplan import game_plan
         from src.matchup import best_variant, opponent_members

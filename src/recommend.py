@@ -82,6 +82,10 @@ EXPLORE_WEIGHTS = {"synergy": 0.40, "defense": 0.25, "offense": 0.05, "roles": 0
 FIT_SCALE = 1.5  # learned fit (summed log-odds) -> 0..1: +1.5 -> 0.73, +3 -> 0.88
 POPULAR_FIT_SCALE = 3.0  # Popular picks adds the pick rate, so its logits run wider
 HIDDEN_MAX = 3.0  # Hidden gems leaves out Pokemon on this % of ladder teams or more
+# The top-N challenge (Hidden gems, optional): a Pokemon among the TOP_CAP_N most used species may join only
+# while the team has fewer than the allowed number of them (the core and locked picks count). It replaces
+# the HIDDEN_MAX cut, so everything outside the top N is open.
+TOP_CAP_N = 50
 MODES = {"neutral": "Off-meta", "popular": "Popular picks", "hidden": "Hidden gems"}
 # The styles the app offers, from most proven to most surprising. "neutral" is shown as Off-meta. Across 22
 # cores (Nov 27 snapshot), the best built team's learned win chance vs the meta: Popular 52.4%, Off-meta
@@ -254,6 +258,7 @@ def recommend(
     anchor: str | None = None,
     anchor_weight: float = 1.0,
     anchor_only: bool = False,
+    cap: tuple[int, int] | None = None,
 ) -> pd.DataFrame:
     """
     Rank candidates for the next slot. With raw=True, return every candidate
@@ -263,6 +268,8 @@ def recommend(
     a rarely used core keeps pairing with it instead of with its popular teammates.
     anchor_only: the teammate pull comes from the anchor alone (scaled by team size, so it sits on the
     same scale as the whole team's), ignoring how a candidate pairs with the other members.
+    cap: (top_n, allowed), Hidden gems only - the top-N challenge in place of the HIDDEN_MAX cut: a Pokemon
+    among the top_n most used may join only while fewer than `allowed` of the team are.
     """
     base_weights = DEFAULT_WEIGHTS if mode == "popular" else EXPLORE_WEIGHTS
     weights = {**base_weights, **(weights or {})}
@@ -299,7 +306,11 @@ def recommend(
     else:
         pool = [s.name for s in dex.selectable_species()]
     pool = [p for p in pool if dex.get_species(p) and dex.get_species(p).num not in on_team]
-    if mode == "hidden" and usage is not None:  # gems: leave common Pokémon out, not just marked down
+    if mode == "hidden" and usage is not None and cap:   # the top-N challenge
+        top = usage.top_sheet(dex, cap[0])
+        if sum(usage.sheet_name(m.form.name, dex) in top for m in members) >= cap[1]:
+            pool = [p for p in pool if usage.sheet_name(p, dex) not in top]
+    elif mode == "hidden" and usage is not None:  # gems: leave common Pokémon out, not just marked down
         pool = [p for p in pool if not usage.is_common(p, dex, HIDDEN_MAX)]
 
     max_usage = max((usage.usage(p) for p in pool), default=1.0) if usage else 1.0

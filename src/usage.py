@@ -258,6 +258,15 @@ class UsageData:
             return base.name if base else s.name
         return s.name
 
+    def top_sheet(self, dex: Dex, n: int) -> set[str]:
+        """The n most used species on ladder teams (Megas counted with their base species)."""
+        return set(list(self.team_sheet_usage(dex))[:n])
+
+    def in_top(self, name: str, dex: Dex, n: int) -> bool:
+        """Is this Pokemon (or the species it Mega Evolves from) among the n most used?"""
+        sheet = self.sheet_name(name, dex)
+        return sheet is not None and sheet in self.top_sheet(dex, n)
+
     def is_common(self, name: str, dex: Dex, cutoff: float = 3.0) -> bool:
         """On at least `cutoff`% of ladder teams (Megas count toward their base species)."""
         sheet = self.sheet_name(name, dex)
