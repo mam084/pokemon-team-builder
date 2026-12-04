@@ -87,7 +87,7 @@ def pokemon_tab(dex: Dex, usage: UsageData | None, team_size: int, fmt) -> None:
                        (row["rated"], row["rated_won"], row["rated_expected"]))
         when = f"{idx['from'][5:].replace('-', '/')}–{idx['to'][5:].replace('-', '/')}"
         results.append(f"**Ladder & Bo3** ({when}, on {row.get('players', 0):,} players' teams): "
-                       + ("when it Mega Evolved, " if mega else "when brought, ") + R.vs_ratings(won, n, exp) + ".")
+                       + ("when it Mega Evolved, " if mega else "on its team, ") + R.vs_ratings(won, n, exp) + ".")
     if teams:
         from src.core_report import tournament_core
         tour = tournament_core(root, teams, dex, form.required_item if form is not None and form.is_mega else None)

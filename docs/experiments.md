@@ -139,8 +139,8 @@ Hand-weighting support made match predictions worse, so `src/match_model.py`
 learns what matters instead, from 12,168 real matches with both team lists.
 Each match becomes a row of differences (player 1 minus player 2):
 
-- **player skill**: each player's Elo *before* the match (`src/ratings.py`,
-  updated match by match over all 13,000 Limitless results, K tuned on the older
+- **player skill**: each player's Elo and Glicko rating *before* the match (`src/ratings.py`,
+  updated match by match over all 13,000 Limitless results, tuned on the older
   tournaments) and games played, so a team doesn't get credit for its pilot
 - **matchup**: the damage-calc team score, bring-4 score, mean best damage each
   way, OHKO / 2HKO counts, share of pairings won on Speed
@@ -158,15 +158,31 @@ matches, and it's tested once on the newest 3,727
 
 | model | picks the winner | log loss | AUC |
 |---|---|---|---|
-| learned model (skill + team) | 60.4% | 0.6633 | 0.637 |
-| player skill only | 58.7% | 0.6670 | 0.625 |
+| learned model (skill + team) | 60.7% | 0.6619 | 0.641 |
+| player skill only | 59.2% | 0.6656 | 0.629 |
 | team only | 53.7% | 0.6871 | 0.562 |
-| damage-calc matchup score | 52.6% | 0.6901 | 0.542 |
-| popularity only | 52.3% | 0.6911 | 0.535 |
+| damage-calc matchup score | 52.6% | 0.6902 | 0.542 |
+| popularity only | 52.3% | 0.6912 | 0.535 |
 | coin flip | 50.0% | 0.6931 | 0.500 |
 
-- **Who's playing matters most.** The team adds a small but real signal on top of the players' ratings (log-loss gain +0.0006 to +0.0069 over ratings alone, 95% paired bootstrap).
+- **Who's playing matters most.** The team adds a small but real signal on top of the players' ratings (log-loss gain +0.0008 to +0.0067 over ratings alone, 95% paired bootstrap).
 <!-- /generated:learned -->
+
+**Glicko next to Elo (Dec 3, `labs/plan_skill_lab.py`, shipped).** Glicko-1 gives each player a rating
+deviation (RD) that shrinks with games and grows with days away, and damps the win chance by both players'
+RD, so a hot streak over three games counts for less than the same rating over sixty. Starting RD and its
+growth (150 and 20 per sqrt(day) on Reg M-C) are tuned on the older tournaments' own log loss. Added next to
+Elo, cross-validation inside the training period picked it, and on the held-out tournaments it improved log
+loss by +0.0014 (95% +0.0004 to +0.0024, paired bootstrap over tournaments). It held at every split tried:
+newest 15% / 20% / 40% / 50% held out, +0.0013 / +0.0016 / +0.0012 / +0.0009 (the last two clear of zero).
+Glicko alone, without Elo: +0.0015 (95% -0.0002 to +0.0030). The app still predicts with both players
+rated equal, so this sharpens what the model credits to teams rather than changing what it compares.
+
+**Plan vs plan (Dec 3, `labs/plan_skill_lab.py`, not shipped).** For each pair of game plans (Rain, Sun,
+Sand, Snow, Trick Room, Psychic Terrain, Tailwind) from each side's setters, a feature "my P into their Q".
+The effects look sensible (Snow into Trick Room -5.0 points, Sun into Snow +4.3, Snow into Tailwind +4.8),
+but cross-validation was worse (0.6770 vs 0.6762) and so was the held-out test (-0.0003, 95% -0.0020 to
++0.0014). With ~13,000 matches spread over 21 plan pairs, the tool and Speed features already carry it.
 
 **Upgrades tried and rejected (Nov 2026, `labs/match_lab.py`, `labs/match_lab2.py`).** None beat
 the model above on the held-out tournaments, so none shipped: one-on-one "answers" counts, walls,
@@ -723,6 +739,39 @@ Also found: Pokémon × the opposing team's plan (sun / rain / Trick Room / Tail
 held-out log loss by +0.0010 (95% +0.0004 to +0.0016) over per-Pokémon edges, all from well-used Pokémon
 (Golisopod into sun and rain, Basculegion and Archaludon into rain, Sneasler into Trick Room); nothing yet
 for rare ones.
+## A sharper builder test, and ranking gem teams by the win model (`labs/pooled_builder_lab.py`, Dec 3, not shipped)
+
+The one-week per-game test (*Off-meta cores*) gives each variant its own interval, about +-1.3 points: too
+wide to see a half-point change. The pooled test judges three held-out weeks of Reg M-C (from Nov 12, 19
+and 25; tournament matches with team lists start Nov 10), each with every model refitted on data from before
+it (teammates, sheet sets, and the learned match model with the shipped settings). Variants are compared on
+the same team-games, with one bootstrap over (week, player) for the difference, so the noise they share
+cancels: intervals on differences shrank to about +-0.55 points (+-0.15 for Off-meta).
+
+The idea tested: build 9 teams per core and keep the best 3 by the learned win chance vs the meta, or by the
+team rating (teammate fit + win chance), instead of the first 3. Slope in points of win chance per shared
+Pokemon, 90% intervals, 493,751 team-games:
+
+| variant | slope | vs shipped |
+|---|---|---|
+| Hidden gems (shipped) | +1.84 (+0.60 to +3.09) | |
+| Hidden gems, best 3 of 9 by win chance | +1.72 | -0.12 (-0.68 to +0.44) |
+| Hidden gems, best 3 of 9 by team rating | +2.13 | +0.29 (-0.24 to +0.85) |
+| Hidden gems, first 3 of 9 by fit | +1.80 | -0.04 (-0.61 to +0.47) |
+| Off-meta (shipped) | -0.43 (-0.69 to -0.15) | |
+| Off-meta, best 3 of 9 by win chance | -0.39 | +0.03 (-0.13 to +0.19) |
+
+Nothing clears zero, so the builder keeps its first three teams. What the pooled test does confirm, with three
+weeks behind it: **Hidden gems builds win more than their players' ratings predict** (+1.84, clear of zero),
+while Off-meta builds lean slightly the other way. The limit is the data, not the test: real ladder teams
+share only 0.07 of 5 Pokemon with Hidden gems builds on average, because hardly anyone plays them.
+
+**Also tested: a similar-Pokemon prior for rare edges (Dec 3, not shipped).** Instead of shrinking a rare
+Pokemon's ladder edge toward 0 (`labs/gem_edge_lab.py`), shrink it toward what Pokemon like it do (types,
+Speed band, physical / special, Mega, support tools, weather abuser; `labs/rare_prior_lab.features`). Over
+six rolling weeks the prior's guesses stayed within about +-1 point and held-out log loss on games with a
+Pokemon under 3% didn't move (+0.00134 toward 0, +0.00133 / +0.00131 toward half / the full prior). What a
+Pokemon is says little about its ladder edge.
 
 ## Battle replays
 

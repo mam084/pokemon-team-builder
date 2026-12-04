@@ -4,7 +4,7 @@ summarize_replays.py
 
 Per-Pokemon replay stats (src/replays.species_stats) for the app, so it doesn't
 load every replay: data/replays/summary/<format>.json with, for each Pokemon,
-how often it's brought / leads when on team preview, its win rate when brought,
+how often it's brought / leads when on team preview, its team's win rate,
 how often it Mega Evolves, and its usual turn-1 moves. Run after each fetch.
 """
 

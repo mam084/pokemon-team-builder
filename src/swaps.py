@@ -394,7 +394,7 @@ def _side_vector(model: dict, side: dict) -> np.ndarray:
     meta score, popularity / 10 and profile where it has them, species counts, zero elsewhere."""
     m = model["model"]
     row = {"score vs meta": side["meta"], **side["profile"]}
-    x = [row.get(f, 0.0) if f not in ("skill (Elo)", "experience") and f not in _MATCHUP_FEATURES else 0.0
+    x = [row.get(f, 0.0) if f not in ("skill (Glicko)", "skill (Elo)", "experience") and f not in _MATCHUP_FEATURES else 0.0
          for f in m["features"]]
     index = {s: i for i, s in enumerate(m["species"])}
     sp = [0.0] * len(index)

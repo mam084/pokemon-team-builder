@@ -8,27 +8,27 @@
   "2026-12-01"
  ],
  "settings": {
-  "C": 0.01,
+  "C": 0.003,
   "shrink": 1.0,
-  "cv_log_loss": 0.6762,
+  "cv_log_loss": 0.67566,
   "species_effects": false,
-  "cv_without_species": 0.6762,
-  "cv_with_species": 0.67656,
+  "cv_without_species": 0.67566,
+  "cv_with_species": 0.67553,
   "elo_k": 32.0,
   "elo_new_boost": 1.0
  },
  "test": {
   "learned model (skill + team)": {
-   "accuracy": 0.6037,
-   "log_loss": 0.6633,
-   "brier": 0.2356,
-   "auc": 0.6374
+   "accuracy": 0.6069,
+   "log_loss": 0.6619,
+   "brier": 0.2349,
+   "auc": 0.6407
   },
   "player skill only": {
-   "accuracy": 0.5873,
-   "log_loss": 0.667,
-   "brier": 0.2374,
-   "auc": 0.6247
+   "accuracy": 0.5916,
+   "log_loss": 0.6656,
+   "brier": 0.2367,
+   "auc": 0.6294
   },
   "team only": {
    "accuracy": 0.5374,
@@ -38,13 +38,13 @@
   },
   "damage-calc matchup score": {
    "accuracy": 0.5256,
-   "log_loss": 0.6901,
+   "log_loss": 0.6902,
    "brier": 0.2485,
-   "auc": 0.5425
+   "auc": 0.5424
   },
   "popularity only": {
    "accuracy": 0.5229,
-   "log_loss": 0.6911,
+   "log_loss": 0.6912,
    "brier": 0.249,
    "auc": 0.5351
   },
@@ -57,43 +57,44 @@
  },
  "gain_ci95": {
   "team beyond skill": [
-   0.00065,
-   0.0069
+   0.00083,
+   0.00672
   ],
   "learned vs damage-calc score": [
-   0.02011,
-   0.03334
+   0.02176,
+   0.03446
   ]
  },
  "calibration": [
   {
-   "predicted": 0.346,
-   "actual": 0.338,
+   "predicted": 0.352,
+   "actual": 0.322,
    "matches": 746
   },
   {
-   "predicted": 0.449,
-   "actual": 0.416,
+   "predicted": 0.45,
+   "actual": 0.432,
    "matches": 746
   },
   {
    "predicted": 0.506,
-   "actual": 0.495,
+   "actual": 0.494,
    "matches": 745
   },
   {
-   "predicted": 0.562,
-   "actual": 0.57,
+   "predicted": 0.561,
+   "actual": 0.568,
    "matches": 745
   },
   {
-   "predicted": 0.667,
-   "actual": 0.662,
+   "predicted": 0.662,
+   "actual": 0.666,
    "matches": 745
   }
  ],
  "model": {
   "features": [
+   "skill (Glicko)",
    "skill (Elo)",
    "experience",
    "matchup score",
@@ -128,286 +129,295 @@
   ],
   "species": [],
   "coef": [
-   0.886033,
-   0.028905,
-   0.152204,
-   0.019545,
-   0.264097,
-   0.024696,
-   0.009176,
-   0.202275,
-   -0.00479,
-   0.355516,
-   -0.01041,
-   0.027013,
-   -0.073149,
-   0.00343,
-   0.065268,
-   -0.013201,
-   0.057502,
-   0.051314,
-   -0.138314,
-   0.088738,
-   0.060192,
-   0.015713,
-   -0.593512,
-   -0.010011,
-   0.019945,
-   -0.004812,
-   -0.036953,
-   0.041572,
-   -0.122571,
-   -0.200348,
-   0.071109
+   0.451025,
+   0.331906,
+   0.030413,
+   0.127642,
+   0.028345,
+   0.239028,
+   0.029554,
+   0.012685,
+   0.140243,
+   -0.00305,
+   0.304154,
+   -0.008924,
+   0.025614,
+   -0.051883,
+   -0.00316,
+   0.051104,
+   -0.002753,
+   0.054873,
+   0.046327,
+   -0.13315,
+   0.081216,
+   0.056789,
+   0.018744,
+   -0.583013,
+   -0.018104,
+   0.019314,
+   -0.002862,
+   -0.037338,
+   0.040199,
+   -0.110796,
+   -0.163182,
+   0.04282
   ]
  },
  "effects": [
   {
+   "feature": "skill (Glicko)",
+   "coef": 0.45103,
+   "lo90": 0.37,
+   "hi90": 0.53825,
+   "points": 11.28,
+   "differs_in": 0.9296
+  },
+  {
    "feature": "skill (Elo)",
-   "coef": 0.88603,
-   "lo90": 0.8202,
-   "hi90": 0.96159,
-   "points": 22.15,
+   "coef": 0.33191,
+   "lo90": 0.22064,
+   "hi90": 0.45412,
+   "points": 8.3,
    "differs_in": 0.9296
   },
   {
    "feature": "experience",
-   "coef": 0.0289,
-   "lo90": 0.00583,
-   "hi90": 0.05869,
-   "points": 0.72,
+   "coef": 0.03041,
+   "lo90": 0.00855,
+   "hi90": 0.05878,
+   "points": 0.76,
    "differs_in": 0.7744
   },
   {
    "feature": "matchup score",
-   "coef": 0.1522,
-   "lo90": 0.04771,
-   "hi90": 0.32294,
-   "points": 3.81,
+   "coef": 0.12764,
+   "lo90": 0.06421,
+   "hi90": 0.19418,
+   "points": 3.19,
    "differs_in": 0.9905
   },
   {
    "feature": "bring-4 score",
-   "coef": 0.01954,
-   "lo90": -0.06476,
-   "hi90": 0.07251,
-   "points": 0.49,
+   "coef": 0.02834,
+   "lo90": -0.01082,
+   "hi90": 0.0603,
+   "points": 0.71,
    "differs_in": 0.9965
   },
   {
    "feature": "best damage (mean %)",
-   "coef": 0.2641,
-   "lo90": 0.03427,
-   "hi90": 0.48915,
-   "points": 6.6,
+   "coef": 0.23903,
+   "lo90": 0.04337,
+   "hi90": 0.43909,
+   "points": 5.98,
    "differs_in": 0.9969
   },
   {
    "feature": "OHKOs",
-   "coef": 0.0247,
-   "lo90": -0.04598,
-   "hi90": 0.10507,
-   "points": 0.62,
+   "coef": 0.02955,
+   "lo90": -0.03243,
+   "hi90": 0.09818,
+   "points": 0.74,
    "differs_in": 0.8906
   },
   {
    "feature": "2HKOs",
-   "coef": 0.00918,
-   "lo90": -0.04647,
-   "hi90": 0.06737,
-   "points": 0.23,
+   "coef": 0.01269,
+   "lo90": -0.03649,
+   "hi90": 0.06522,
+   "points": 0.32,
    "differs_in": 0.9123
   },
   {
    "feature": "outspeeds (share)",
-   "coef": 0.20227,
-   "lo90": 0.01657,
-   "hi90": 0.39925,
-   "points": 5.06,
+   "coef": 0.14024,
+   "lo90": 0.00435,
+   "hi90": 0.28204,
+   "points": 3.51,
    "differs_in": 0.9619
   },
   {
    "feature": "base speed (mean)",
-   "coef": -0.00479,
-   "lo90": -0.00872,
-   "hi90": -0.00057,
-   "points": -0.12,
+   "coef": -0.00305,
+   "lo90": -0.00573,
+   "hi90": -0.00013,
+   "points": -0.08,
    "differs_in": 0.9877
   },
   {
    "feature": "bulk (mean)",
-   "coef": 0.35552,
-   "lo90": 0.15451,
-   "hi90": 0.56613,
-   "points": 8.89,
+   "coef": 0.30415,
+   "lo90": 0.13824,
+   "hi90": 0.48474,
+   "points": 7.6,
    "differs_in": 0.9951
   },
   {
    "feature": "tool: Fake Out",
-   "coef": -0.01041,
-   "lo90": -0.04798,
-   "hi90": 0.02396,
-   "points": -0.26,
+   "coef": -0.00892,
+   "lo90": -0.04184,
+   "hi90": 0.02102,
+   "points": -0.22,
    "differs_in": 0.7158
   },
   {
    "feature": "tool: Intimidate",
-   "coef": 0.02701,
-   "lo90": -0.02656,
-   "hi90": 0.07372,
-   "points": 0.68,
+   "coef": 0.02561,
+   "lo90": -0.02004,
+   "hi90": 0.06658,
+   "points": 0.64,
    "differs_in": 0.5148
   },
   {
    "feature": "tool: Tailwind",
-   "coef": -0.07315,
-   "lo90": -0.14107,
-   "hi90": 0.00659,
-   "points": -1.83,
+   "coef": -0.05188,
+   "lo90": -0.10229,
+   "hi90": 0.01139,
+   "points": -1.3,
    "differs_in": 0.5038
   },
   {
    "feature": "tool: Trick Room",
-   "coef": 0.00343,
-   "lo90": -0.05238,
-   "hi90": 0.05728,
-   "points": 0.09,
+   "coef": -0.00316,
+   "lo90": -0.0528,
+   "hi90": 0.04283,
+   "points": -0.08,
    "differs_in": 0.4434
   },
   {
    "feature": "tool: Reflect",
-   "coef": 0.06527,
-   "lo90": -0.07379,
-   "hi90": 0.221,
-   "points": 1.63,
+   "coef": 0.0511,
+   "lo90": -0.02723,
+   "hi90": 0.13681,
+   "points": 1.28,
    "differs_in": 0.2579
   },
   {
    "feature": "tool: Light Screen",
-   "coef": -0.0132,
-   "lo90": -0.17776,
-   "hi90": 0.1437,
-   "points": -0.33,
+   "coef": -0.00275,
+   "lo90": -0.09273,
+   "hi90": 0.09962,
+   "points": -0.07,
    "differs_in": 0.2649
   },
   {
    "feature": "tool: Redirection",
-   "coef": 0.0575,
-   "lo90": 0.01201,
-   "hi90": 0.09556,
-   "points": 1.44,
+   "coef": 0.05487,
+   "lo90": 0.01095,
+   "hi90": 0.09065,
+   "points": 1.37,
    "differs_in": 0.5142
   },
   {
    "feature": "tool: Sleep",
-   "coef": 0.05131,
-   "lo90": -0.00736,
-   "hi90": 0.10529,
-   "points": 1.28,
+   "coef": 0.04633,
+   "lo90": -0.0109,
+   "hi90": 0.09516,
+   "points": 1.16,
    "differs_in": 0.2658
   },
   {
    "feature": "tool: Taunt",
-   "coef": -0.13831,
-   "lo90": -0.24244,
-   "hi90": -0.03072,
-   "points": -3.46,
+   "coef": -0.13315,
+   "lo90": -0.23502,
+   "hi90": -0.02995,
+   "points": -3.33,
    "differs_in": 0.0549
   },
   {
    "feature": "tool: Encore",
-   "coef": 0.08874,
-   "lo90": 0.02676,
-   "hi90": 0.15986,
-   "points": 2.22,
+   "coef": 0.08122,
+   "lo90": 0.02349,
+   "hi90": 0.14695,
+   "points": 2.03,
    "differs_in": 0.2903
   },
   {
    "feature": "tool: Helping Hand",
-   "coef": 0.06019,
-   "lo90": 0.01344,
-   "hi90": 0.10669,
-   "points": 1.5,
+   "coef": 0.05679,
+   "lo90": 0.01402,
+   "hi90": 0.09915,
+   "points": 1.42,
    "differs_in": 0.4373
   },
   {
    "feature": "tool: Speed drops",
-   "coef": 0.01571,
-   "lo90": -0.04857,
-   "hi90": 0.07383,
-   "points": 0.39,
+   "coef": 0.01874,
+   "lo90": -0.04051,
+   "hi90": 0.0741,
+   "points": 0.47,
    "differs_in": 0.2766
   },
   {
    "feature": "tool: Paralysis",
-   "coef": -0.59351,
-   "lo90": -1.08413,
-   "hi90": -0.15781,
-   "points": -14.84,
+   "coef": -0.58301,
+   "lo90": -1.05089,
+   "hi90": -0.17743,
+   "points": -14.58,
    "differs_in": 0.0057
   },
   {
    "feature": "tool: Burn",
-   "coef": -0.01001,
-   "lo90": -0.11671,
-   "hi90": 0.08068,
-   "points": -0.25,
+   "coef": -0.0181,
+   "lo90": -0.11812,
+   "hi90": 0.06733,
+   "points": -0.45,
    "differs_in": 0.0669
   },
   {
    "feature": "tool: Priority attack",
-   "coef": 0.01995,
-   "lo90": -0.0084,
-   "hi90": 0.04796,
-   "points": 0.5,
+   "coef": 0.01931,
+   "lo90": -0.00714,
+   "hi90": 0.04462,
+   "points": 0.48,
    "differs_in": 0.6407
   },
   {
    "feature": "tool: Weather",
-   "coef": -0.00481,
-   "lo90": -0.04676,
-   "hi90": 0.05413,
-   "points": -0.12,
+   "coef": -0.00286,
+   "lo90": -0.04177,
+   "hi90": 0.05176,
+   "points": -0.07,
    "differs_in": 0.5409
   },
   {
    "feature": "tool: Terrain",
-   "coef": -0.03695,
-   "lo90": -0.08504,
-   "hi90": 0.01704,
-   "points": -0.92,
+   "coef": -0.03734,
+   "lo90": -0.08111,
+   "hi90": 0.00947,
+   "points": -0.93,
    "differs_in": 0.4988
   },
   {
    "feature": "tool: Setup",
-   "coef": 0.04157,
-   "lo90": 0.01645,
-   "hi90": 0.07133,
-   "points": 1.04,
+   "coef": 0.0402,
+   "lo90": 0.01775,
+   "hi90": 0.06816,
+   "points": 1.0,
    "differs_in": 0.6473
   },
   {
    "feature": "tool: Recovery",
-   "coef": -0.12257,
-   "lo90": -0.17897,
-   "hi90": -0.06664,
-   "points": -3.06,
+   "coef": -0.1108,
+   "lo90": -0.16277,
+   "hi90": -0.05758,
+   "points": -2.77,
    "differs_in": 0.2487
   },
   {
    "feature": "Trick Room x slow team",
-   "coef": -0.20035,
-   "lo90": -0.34717,
-   "hi90": -0.04891,
-   "points": -5.01,
+   "coef": -0.16318,
+   "lo90": -0.2759,
+   "hi90": -0.05799,
+   "points": -4.08,
    "differs_in": 0.4239
   },
   {
    "feature": "Tailwind x fast team",
-   "coef": 0.07111,
-   "lo90": -0.05586,
-   "hi90": 0.1716,
-   "points": 1.78,
+   "coef": 0.04282,
+   "lo90": -0.04911,
+   "hi90": 0.11343,
+   "points": 1.07,
    "differs_in": 0.7735
   }
  ]
