@@ -336,8 +336,8 @@ class TestPlanBuilderSwaps(unittest.TestCase):
         recs = recommend(build_members(team[:3], self.dex), self.dex, self.usage, mode="hidden", top_n=50)
         self.assertFalse(set(recs["pokemon"]) & set(common))
 
-    def test_top_cap_challenge(self):
-        """Hidden gems' top-N challenge: at most `allowed` of the top N most used species, core included."""
+    def test_top_cap_limit(self):
+        """Hidden gems' top-N limit: at most `allowed` of the top N most used species, core included."""
         names = list(self.usage.team_sheet_usage(self.dex))
         top = self.usage.top_sheet(self.dex, 50)
         self.assertEqual(len(top), 50)
@@ -352,6 +352,28 @@ class TestPlanBuilderSwaps(unittest.TestCase):
         # the cap only applies to Hidden gems
         popular = build_teams(names[60], self.dex, self.usage, mode="popular", cap=(50, 0))
         self.assertTrue(any(count(t) > 0 for t in popular))
+
+    def test_trick_room_not_pushed_on_a_fast_team(self):
+        """One slow Pokemon next to fast ones: Trick Room would slow the rest, so no credit for starting it."""
+        import copy
+        from src.plan import enabler_score, profile_from, team_plans
+        dex, usage = load_dex("regmd"), load_usage("gen9championsvgc2026regmd")   # Latios isn't in Reg M-C
+        names = ["Latios", "Tsareena", "Araquanid", "Lucario"]
+        sets = [copy.deepcopy(usage.popular_set(n, dex)) for n in names]
+        if any(s is None for s in sets):
+            self.skipTest("a Pokemon isn't in this regulation's usage")
+        sets[0].moves = ["Draco Meteor", "Luster Purge", "Protect", "Calm Mind"]   # no Tailwind
+        members = build_members(sets, dex)
+        setter = dex.get_species("Chandelure")
+        prof = profile_from(setter, {"flashfire"}, {"trickroom", "shadowball"}, dex)
+        score, _, label = enabler_score(prof, members, team_plans(members, dex), dex)
+        self.assertNotEqual(label, "Trick Room")
+        # three slow attackers still welcome a Trick Room setter
+        slow = [usage.popular_set(n, dex) for n in ("Torkoal", "Ursaluna", "Araquanid")]
+        slow = [s for s in slow if s is not None]
+        score, _, label = enabler_score(prof, build_members(slow, dex), [], dex)
+        self.assertEqual(label, "Trick Room")
+        self.assertGreater(score, 0)
 
     def test_answers_to_strategies(self):
         from src.playbook import answers

@@ -369,7 +369,7 @@ def build_teams(core: PokemonSet | str, dex: Dex, usage: UsageData, doubles: boo
     """
     Up to `alternatives` teams around the core. `lock`: Pokemon (names or sets) every team must include,
     added right after the core; `ban`: names no team may use (their Megas included). `cap`: Hidden gems'
-    top-N challenge, (top_n, allowed) - see src/recommend.py.
+    top-N limit, (top_n, allowed) - see src/recommend.py.
     """
     if mode != "hidden":
         cap = None

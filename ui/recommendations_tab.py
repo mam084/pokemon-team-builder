@@ -109,7 +109,7 @@ def team_builder_section(team, dex, usage, fmt, mode=None, weights=None) -> None
         weights = weights_for(mode)
         sheet = usage.team_sheet_usage(dex)
         names = list(sheet)
-        cap = challenge_controls(sheet) if mode == "hidden" else None
+        cap = top_limit_controls(sheet) if mode == "hidden" else None
         default = team[0].species if team and team[0].species in names else names[0]
         if st.session_state.get("build_core") not in names:   # the Pokémon tab's button sets it too
             st.session_state.pop("build_core", None)
@@ -227,11 +227,11 @@ def team_builder_section(team, dex, usage, fmt, mode=None, weights=None) -> None
                 st.button("Load this team", key=f"load_built_{n}", width="stretch",
                           on_click=load_team, args=(t.sets,))
 
-def challenge_controls(sheet: dict[str, float]) -> tuple[int, int] | None:
-    """Hidden gems' top-N challenge: (top_n, allowed), or None for the usual under-3% rule."""
+def top_limit_controls(sheet: dict[str, float]) -> tuple[int, int] | None:
+    """Hidden gems' top-N limit: (top_n, allowed), or None for the usual under-3% rule."""
     from src.recommend import HIDDEN_MAX, TOP_CAP_N
     names = list(sheet)
-    on = st.toggle(f"Top-{TOP_CAP_N} challenge", key="build_challenge",
+    on = st.toggle(f"Limit Pokémon from the top {TOP_CAP_N}", key="build_challenge",
                    help=f"Build mostly from Pokémon outside the {TOP_CAP_N} most used (counted by species, Megas "
                         f"with their base), with at most a few from inside it. Replaces the usual rule (only "
                         f"Pokémon on under {HIDDEN_MAX:.0f}% of ladder teams).")

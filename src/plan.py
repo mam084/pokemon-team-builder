@@ -119,8 +119,9 @@ def _attacks_with(p: Profile, mtype: str) -> bool:
     return mtype in p.attack_types
 
 
-def fit(profile: Profile, plan: Plan) -> tuple[float, str]:
-    """How well a candidate plays into one plan: (0-1, short reason)."""
+def fit(profile: Profile, plan: Plan, signed: bool = False) -> tuple[float, str]:
+    """How well a candidate plays into one plan: (0-1, short reason). signed=True keeps a plan that works
+    against it below 0 (down to -1): a fast Pokemon under Trick Room."""
     p, key = profile, plan.key
     types = set(p.form.types)
     spe = p.form.base_stats["spe"]
@@ -203,7 +204,7 @@ def fit(profile: Profile, plan: Plan) -> tuple[float, str]:
             why.append(f"boosted {ttype} attacks")
         if moves & {"expandingforce", "grassyglide", "risingvoltage"}:
             score += 0.4
-    return max(0.0, min(1.0, score)), ", ".join(why[:2])
+    return max(-1.0 if signed else 0.0, min(1.0, score)), ", ".join(why[:2])
 
 
 # Diminishing returns: the more members already play into a plan, the less another
@@ -247,7 +248,8 @@ def enabler_score(profile: Profile, members, plans: list[Plan], dex: Dex) -> tup
     """
     Credit for *starting* a plan the team doesn't run yet but already benefits
     from: a sand setter next to Garganacl (Rock types get +50% Special Defense
-    in sand), Trick Room next to slow attackers. Worth 80% of the best fit.
+    in sand), Trick Room next to slow attackers. Worth 80% of the best fit, scaled by how much of the plan's
+    gain the rest of the team gives back (Trick Room slows the fast members).
     Returns (score, reason, the plan's label).
     """
     present = {p.key for p in plans if not p.needed}
@@ -259,8 +261,15 @@ def enabler_score(profile: Profile, members, plans: list[Plan], dex: Dex) -> tup
         if OPPOSITE.get(key) in present:
             continue
         plan = Plan(key, LABELS[key], [])
-        for label, prof in profiles:
-            value = 0.8 * fit(prof, plan)[0]
+        fits = [(label, fit(prof, plan, signed=True)[0]) for label, prof in profiles]
+        # Count the whole team, not just its best user: Trick Room for one slow Pokemon next to three fast
+        # ones (whom it slows) nets nothing. Credit shrinks by the share of the gain the rest give back.
+        gain = sum(v for _, v in fits if v > 0)
+        if gain <= 0:
+            continue
+        net = max(0.0, sum(v for _, v in fits)) / gain
+        for label, v in fits:
+            value = 0.8 * v * net
             if value > best:
                 best, why, label_out = value, f"its {LABELS[key]} helps your {label}", LABELS[key]
     return best, why, label_out
