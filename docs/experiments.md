@@ -178,6 +178,14 @@ newest 15% / 20% / 40% / 50% held out, +0.0013 / +0.0016 / +0.0012 / +0.0009 (th
 Glicko alone, without Elo: +0.0015 (95% -0.0002 to +0.0030). The app still predicts with both players
 rated equal, so this sharpens what the model credits to teams rather than changing what it compares.
 
+**Team effects from ladder replays (Dec 3, `labs/ladder_team_lab.py`, not shipped).** Ladder replays have
+about seven times the rated games (82,249 Reg M-C games before the tournament test window), but only the
+six species, so each stood in with its most common set. A model of ladder rating + the shipped team features
+fitted on them predicted the last ladder week *worse* than ladder rating alone (log loss 0.6822 vs 0.6807),
+and its team part, carried over as one feature on tournament matches, added nothing (-0.00001, 95% -0.00004
+to +0.00002). The team signal the tournament model finds comes from what's on the sheets (items, moves,
+spreads), which stand-in sets don't carry; more games of species alone don't replace it.
+
 **Plan vs plan (Dec 3, `labs/plan_skill_lab.py`, not shipped).** For each pair of game plans (Rain, Sun,
 Sand, Snow, Trick Room, Psychic Terrain, Tailwind) from each side's setters, a feature "my P into their Q".
 The effects look sensible (Snow into Trick Room -5.0 points, Sun into Snow +4.3, Snow into Tailwind +4.8),
