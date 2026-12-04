@@ -223,18 +223,23 @@ CONTEXT = ["base speed (mean)", "bulk (mean)"]
 NOT_FEATURES = {"Wide Guard"}
 SUPPORT = [f"tool: {t}" for t in TOOLS if t not in NOT_FEATURES]
 INTERACT = ["Trick Room x slow team", "Tailwind x fast team"]
-SKILL = ["skill (Elo)", "experience"]
+SKILL = ["skill (Glicko)", "skill (Elo)", "experience"]
 
 
 def add_skill(df: pd.DataFrame, regulation: str) -> pd.DataFrame:
-    """Each player's Elo and games played *before* the match (src/ratings.py), as features:
-    the Elo log-odds of player 1 winning and the difference in log games played."""
-    from src.ratings import K_BASE, NEW_BOOST, ordered_matches, run
+    """Each player's Elo, Glicko and games played *before* the match (src/ratings.py), as features:
+    the Elo and Glicko log-odds of player 1 winning and the difference in log games played."""
+    from src.ratings import K_BASE, NEW_BOOST, glicko, glicko_logodds, ordered_matches, run, tune_glicko
+    matches = ordered_matches(regulation)
     pre = {(r["tournament"], r.get("phase"), r.get("round"), r["p1"], r["p2"]): r
-           for r in run(ordered_matches(regulation), K_BASE, NEW_BOOST)}
-    rows = [pre.get((t, ph, rd, a, b)) for t, ph, rd, a, b in
-            zip(df["tournament"], df["phase"], df["round"], df["p1"], df["p2"])]
+           for r in run(matches, K_BASE, NEW_BOOST)}
+    keys = list(zip(df["tournament"], df["phase"], df["round"], df["p1"], df["p2"]))
+    rows = [pre.get(k) for k in keys]
+    settings = tune_glicko(matches)   # tuned on the older tournaments only
+    gl = {(r["tournament"], r.get("phase"), r.get("round"), r["p1"], r["p2"]): r
+          for r in glicko(matches, settings["rd0"], settings["c"])}
     df = df.copy()
+    df["skill (Glicko)"] = [glicko_logodds(gl[k]) if k in gl else 0.0 for k in keys]
     df["skill (Elo)"] = [((r["r1"] - r["r2"]) / 400 * math.log(10)) if r else 0.0 for r in rows]
     df["experience"] = [(math.log1p(r["g1"]) - math.log1p(r["g2"])) if r else 0.0 for r in rows]
     return df
@@ -552,7 +557,8 @@ def contributions(model: dict, a: dict, b: dict, parts: dict | None = None,
     m = model["model"]
     row = matchup_features(parts if parts is not None else pair_parts(a["members"], b["members"]),
                            a["members"], b["members"])
-    row["skill (Elo)"] = row["experience"] = 0.0   # the app compares teams, not players
+    for f in SKILL:   # the app compares teams, not players
+        row[f] = 0.0
     row["score vs meta"] = a["meta"] - b["meta"]
     row["popularity"] = (a["popularity"] - b["popularity"]) / 10
     for k in a["profile"]:
