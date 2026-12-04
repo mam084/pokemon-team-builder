@@ -739,6 +739,7 @@ Also found: Pokémon × the opposing team's plan (sun / rain / Trick Room / Tail
 held-out log loss by +0.0010 (95% +0.0004 to +0.0016) over per-Pokémon edges, all from well-used Pokémon
 (Golisopod into sun and rain, Basculegion and Archaludon into rain, Sneasler into Trick Room); nothing yet
 for rare ones.
+
 ## A sharper builder test, and ranking gem teams by the win model (`labs/pooled_builder_lab.py`, Dec 3, not shipped)
 
 The one-week per-game test (*Off-meta cores*) gives each variant its own interval, about +-1.3 points: too
