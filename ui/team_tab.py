@@ -464,3 +464,58 @@ def team_tab(dex: Dex, usage: UsageData | None) -> None:
                                     on_change=on_slot_tab_change)):
         with tab:
             slot_editor(i, dex, usage, picks)
+    build_sheet_section(current_team(), dex)
+
+
+def build_sheet_section(team, dex: Dex) -> None:
+    """The team laid out for entering it in Pokémon Champions itself (src/build_sheet.py)."""
+    if not team:
+        return
+    from src.build_sheet import sheet_rows, sheet_text
+    with st.expander("Build sheet for the game"):
+        st.caption("Everything to enter in Pokémon Champions, one Pokémon at a time. Check your work against the "
+                   "level-50 stats on the summary screen (before Mega Evolving). To move the team to another "
+                   "tool, use the Showdown paste in the sidebar.")
+        for r in sheet_rows(team, dex):
+            with st.container(border=True):
+                points = " · ".join(f"**{s}** {v}" for s, v in r["sps"]) or "none"
+                st.markdown(f"**{r['name']}** @ {r['item']}  \n"
+                            f"Ability: {r['ability']}  \n"
+                            f"Nature: **{r['nature']}** ({r['nature_effect']})  \n"
+                            f"Stat Points ({r['spent']}): {points}  \n"
+                            f"Moves: {' / '.join(r['moves']) or 'none yet'}")
+                st.caption(f"Level 50: {r['stats']}")
+        st.download_button("Download build sheet", sheet_text(team, dex), file_name="champions-build-sheet.txt",
+                           width="stretch")
+    team_image_section(team, dex)
+
+
+@st.cache_data(show_spinner=False, max_entries=32)
+def _card_png(paste: str, title: str, subtitle: str, regulation: str) -> bytes:
+    from src.dex import load_dex
+    from src.paste import parse_paste
+    from src.team_card import team_card
+    from ui.common import TYPE_COLORS
+    dex = load_dex(regulation)
+    team, _ = parse_paste(paste, dex)
+    return team_card(team, dex, title=title, subtitle=subtitle, type_colors=TYPE_COLORS)
+
+
+def team_image_section(team, dex: Dex) -> None:
+    """A picture of the team to post or send (src/team_card.py)."""
+    from src.formats import DEFAULT_FORMAT, FORMATS
+    from src.paste import export_paste
+    fmt = FORMATS.get(st.session_state.get("format", DEFAULT_FORMAT)) or FORMATS[DEFAULT_FORMAT]
+    with st.expander("Share as an image"):
+        title = st.text_input("Title", value="My team", max_chars=40, key="card_title")
+        if st.button("Make image", width="stretch", key="card_make"):
+            st.session_state["card_for"] = (export_paste(team), title or "My team")
+        made = st.session_state.get("card_for")
+        if made and made[0] == export_paste(team):
+            with st.spinner("Drawing…"):
+                png = _card_png(made[0], made[1], fmt.label, dex.regulation)
+            st.image(png)
+            st.download_button("Download image", png, file_name="champions-team.png", mime="image/png",
+                               width="stretch")
+        elif made:
+            st.caption("The team changed: make the image again.")
