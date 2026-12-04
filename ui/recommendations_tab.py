@@ -13,6 +13,7 @@ from src.dex import to_id
 from src.matchup import verdict
 from src.recommend import (DEFAULT_WEIGHTS, EXPLORE_WEIGHTS, MODES, STYLE_NOTES, STYLE_SCALE, UI_DEFAULT, UI_MODES,
                            recommend)
+from src.playbook import STYLES
 from src.roles import meta_roles, role_text, set_roles
 from ui.common import SLOTS, sprite, type_badges, no_usage
 from ui.core_report import core_threats, thin_line, threats_line
@@ -108,6 +109,7 @@ def team_builder_section(team, dex, usage, fmt, mode=None, weights=None) -> None
         weights = weights_for(mode)
         sheet = usage.team_sheet_usage(dex)
         names = list(sheet)
+        cap = top_limit_controls(sheet) if mode == "hidden" else None
         default = team[0].species if team and team[0].species in names else names[0]
         if st.session_state.get("build_core") not in names:   # the Pokémon tab's button sets it too
             st.session_state.pop("build_core", None)
@@ -160,12 +162,22 @@ def team_builder_section(team, dex, usage, fmt, mode=None, weights=None) -> None
             with st.spinner("Building teams…"):
                 st.session_state["built_teams"] = build_teams(
                     core, dex, usage, doubles=fmt.is_doubles, mode=mode, weights=weights,
-                    archetypes=archetypes_for(fmt.id), regulation=fmt.regulation, lock=lock, ban=ban)
+                    archetypes=archetypes_for(fmt.id), regulation=fmt.regulation, lock=lock, ban=ban, cap=cap)
             st.session_state["built_for"] = (core_name, mode)
+            st.session_state["built_cap"] = cap
         built = st.session_state.get("built_teams") or []
+        check = []
         if built:
             core_label, built_mode = st.session_state.get("built_for", ("", ""))
-            st.markdown(f"**Teams around {core_label}** ({MODES.get(built_mode, built_mode)} style)")
+            built_cap = st.session_state.get("built_cap")
+            rule = (f", at most {built_cap[1]} from the top {built_cap[0]}" if built_cap else "")
+            st.markdown(f"**Teams around {core_label}** ({MODES.get(built_mode, built_mode)} style{rule})")
+            check = st.multiselect("Check each team against", STYLES, default=["Trick Room", "Rain", "Sun"],
+                                   key="build_check_styles",
+                                   help="For each strategy, the plays each team can make against it (Fake Out, "
+                                        "Taunt, your own speed control or weather...), from the Playbook tab. "
+                                        "★ = won clearly more than the players' ratings predicted in recent "
+                                        "ladder and Bo3 replays.")
         for n, t in enumerate(built):
             with st.container(border=True):
                 theme = f" · {t.theme} team" if t.theme else ""
@@ -189,6 +201,13 @@ def team_builder_section(team, dex, usage, fmt, mode=None, weights=None) -> None
                 if weak:
                     from src.team_rating import WEAK_NOTE
                     st.caption(f"⚠️ {WEAK_NOTE}")
+                if built_cap:
+                    top = usage.top_sheet(dex, built_cap[0])
+                    in_top = [p.species for p in t.sets if usage.sheet_name(p.species, dex) in top]
+                    st.caption(f"From the top {built_cap[0]}: {len(in_top)} of {len(t.sets)}"
+                               + (f" ({', '.join(in_top)})" if in_top else ""))
+                if check:
+                    st.markdown(answers_text(t.sets, check, dex, fmt))
                 core_form = t.sets[0].battle_form(dex)
                 covered = threats_line(t.sets, threats, core_form.name if core_form else core_label,
                                        dex, usage, fmt.is_doubles) if core_label == core_name else ""
@@ -207,6 +226,41 @@ def team_builder_section(team, dex, usage, fmt, mode=None, weights=None) -> None
                         st.markdown(f"- {r}")
                 st.button("Load this team", key=f"load_built_{n}", width="stretch",
                           on_click=load_team, args=(t.sets,))
+
+def top_limit_controls(sheet: dict[str, float]) -> tuple[int, int] | None:
+    """Hidden gems' top-N limit: (top_n, allowed), or None for the usual under-3% rule."""
+    from src.recommend import HIDDEN_MAX, TOP_CAP_N
+    names = list(sheet)
+    on = st.toggle(f"Limit Pokémon from the top {TOP_CAP_N}", key="build_challenge",
+                   help=f"Build mostly from Pokémon outside the {TOP_CAP_N} most used (counted by species, Megas "
+                        f"with their base), with at most a few from inside it. Replaces the usual rule (only "
+                        f"Pokémon on under {HIDDEN_MAX:.0f}% of ladder teams).")
+    if not on:
+        return None
+    st.session_state.setdefault("build_top_allowed", 1)
+    allowed = st.slider(f"Allowed from the top {TOP_CAP_N}", 0, 6, key="build_top_allowed",
+                        help="Your core and any Must include picks count toward it.")
+    if len(names) >= TOP_CAP_N:
+        last = names[TOP_CAP_N - 1]
+        st.caption(f"The top {TOP_CAP_N} ends at {last} ({sheet[last]:.1f}% of ladder teams). Your core and "
+                   "Must include picks count.")
+    return TOP_CAP_N, allowed
+
+
+def answers_text(sets, styles, dex, fmt) -> str:
+    """One line per strategy: the plays this team can make against it (★ = proven in replays)."""
+    from src.playbook import answers
+    from ui.playbook_tab import _book
+    from src.builder import build_members
+    members = build_members(sets, dex)
+    book = _book(fmt.id)
+    lines = []
+    for style in styles:
+        plays = answers(members, style, book)
+        text = "; ".join(f"{'★ ' if proven else ''}{play} ({', '.join(who)})" for play, who, proven in plays)
+        lines.append(f"- **{style}**: {text or 'no tools against it (attack the setter)'}")
+    return "\n".join(lines)
+
 
 LINES = [("fit", "Pairs with"), ("clash", "Caution"), ("plan", "Plan"), ("cover", "Covers"), ("hits", "Hits"),
          ("adds", "Adds")]

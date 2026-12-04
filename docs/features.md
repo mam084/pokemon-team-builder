@@ -198,6 +198,11 @@ Everything the app does, tab by tab. Back to the [README](../README.md).
     ground. Its builds no longer swap their third team for a Hidden gems one (`NEUTRAL_GEMS = 0`): that team
     was always an exact copy of a Hidden gems team.
   - *Hidden gems*: only Pokémon on few ladder teams; picks that beat their players' ratings.
+    Optional **Limit Pokémon from the top 50**: build from Pokémon outside the 50 most used species (Megas counted with
+    their base), with at most a chosen number (0-6) from inside it; the core and Must include picks count.
+    It replaces the under-3% rule. Each built team also lists the plays it can make against the strategies
+    you pick (Trick Room, Rain and Sun by default): Fake Out, Taunt, your own speed control or weather, with
+    a ★ on plays that won clearly more than the players' ratings predicted in recent replays (Playbook tab).
 - **Game-plan synergy** (`src/plan.py`): the recommender knows what weather,
   Trick Room, Tailwind and terrain do. A Mega Froslass (Snow Warning) team gets
   Beartic (Slush Rush), Glaceon and Rotom-Frost (Blizzard never misses in snow)

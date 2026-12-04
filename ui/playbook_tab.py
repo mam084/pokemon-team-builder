@@ -6,26 +6,9 @@ from __future__ import annotations
 import streamlit as st
 
 from src.analysis import build_members
-from src.playbook import BLURB, STYLES, setter_hits, style_setters, team_tools
+from src.playbook import BLURB, NEEDS, SHORT, STYLES, setter_hits, style_setters, team_tools
 from ui.common import sprite, no_usage
 from ui.theme import how_it_works
-
-# what each choice needs from your team (a tool from src.playbook.team_tools); None: any team can
-NEEDS = {
-    "Taunt or Encore on the setter": ["Taunt", "Encore"],
-    "Your own Trick Room": ["Trick Room"],
-    "Imprison": ["Imprison"],
-    "Fake Out on the setter": ["Fake Out"],
-    "Fake Out on its partner": ["Fake Out"],
-    "Trick Room or speed drops": ["Trick Room", "Speed drops"],
-    "Your own Tailwind": ["Tailwind"],
-    "Tailwind": ["Tailwind"],
-    "Led your own weather setter": ["Weather"],
-    "Brought your own weather setter (not leading)": ["Weather"],
-    "Used Haze, Clear Smog, Roar, Whirlwind or Encore in the game": ["Haze / phazing", "Encore"],
-    "Attacked the setter": None, "Both attacked the setter": None, "Both Protected": None,
-}
-
 
 @st.cache_data(show_spinner=False, ttl=3600)
 def _book(format_id: str) -> dict | None:
@@ -47,10 +30,6 @@ def _who(choice: str, tools: dict) -> list[str] | None:
     if need is None:
         return None
     return sorted({m for t in need for m in tools.get(t, [])})
-
-
-SHORT = {"Used Haze, Clear Smog, Roar, Whirlwind or Encore in the game": "Haze, Roar or Encore during the game",
-         "Brought your own weather setter (not leading)": "Brought your own weather setter"}
 
 
 def _name(choice: str) -> str:

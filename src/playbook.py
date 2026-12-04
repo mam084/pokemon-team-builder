@@ -289,6 +289,62 @@ TOOL_ABILITIES = {"Unaware": {"unaware"}, "Weather": {"drizzle", "drought", "san
                   "Intimidate": {"intimidate"}}
 
 
+# what each choice needs from your team (a tool from team_tools); None: any team can
+NEEDS = {
+    "Taunt or Encore on the setter": ["Taunt", "Encore"],
+    "Your own Trick Room": ["Trick Room"],
+    "Imprison": ["Imprison"],
+    "Fake Out on the setter": ["Fake Out"],
+    "Fake Out on its partner": ["Fake Out"],
+    "Trick Room or speed drops": ["Trick Room", "Speed drops"],
+    "Your own Tailwind": ["Tailwind"],
+    "Tailwind": ["Tailwind"],
+    "Led your own weather setter": ["Weather"],
+    "Brought your own weather setter (not leading)": ["Weather"],
+    "Used Haze, Clear Smog, Roar, Whirlwind or Encore in the game": ["Haze / phazing", "Encore"],
+    "Attacked the setter": None, "Both attacked the setter": None, "Both Protected": None,
+}
+SHORT = {"Used Haze, Clear Smog, Roar, Whirlwind or Encore in the game": "Haze, Roar or Encore during the game",
+         "Brought your own weather setter (not leading)": "Brought your own weather setter"}
+
+
+# The plays against each strategy that need a tool, as the replay playbook scores them (src/playbook.py
+# _labels): (shown as, the playbook choices it covers). Same choices with Fake Out on the setter or its
+# partner merged, and leading or bringing your own weather setter merged.
+_WEATHER_PLAYS = [("Fake Out", ["Fake Out on the setter", "Fake Out on its partner"]),
+                  ("Your own weather", ["Led your own weather setter", "Brought your own weather setter (not leading)"])]
+PLAYS = {
+    "Trick Room": [("Fake Out", ["Fake Out on the setter", "Fake Out on its partner"]),
+                   ("Taunt or Encore the setter", ["Taunt or Encore on the setter"]),
+                   ("Your own Trick Room", ["Your own Trick Room"]), ("Imprison", ["Imprison"]),
+                   ("Tailwind", ["Tailwind"])],
+    "Tailwind": [("Fake Out", ["Fake Out on the setter", "Fake Out on its partner"]),
+                 ("Trick Room or speed drops", ["Trick Room or speed drops"]),
+                 ("Your own Tailwind", ["Your own Tailwind"])],
+    "Rain": _WEATHER_PLAYS, "Sun": _WEATHER_PLAYS, "Sand": _WEATHER_PLAYS, "Snow": _WEATHER_PLAYS,
+    "Setup sweepers": [("Fake Out", ["Fake Out on the setter", "Fake Out on its partner"]),
+                       ("Haze, Roar or Encore", ["Used Haze, Clear Smog, Roar, Whirlwind or Encore in the game"])],
+    "Psychic Terrain": [],
+}
+
+
+def answers(members, style: str, book: dict | None) -> list[tuple[str, list[str], bool]]:
+    """[(play, your Pokemon that can make it, proven)] against `style`: the plays that need a tool (Fake Out,
+    Taunt, your own speed control or weather...) that your team has. proven: in the replay playbook, one of
+    its choices won clearly more than the players' ratings predicted (the 90% interval above zero); plays
+    with too few games to judge are listed, not starred."""
+    tools = team_tools(members)
+    scored = {c["choice"]: c for c in ((book or {}).get("styles", {}).get(style) or {}).get("choices", [])}
+    out = []
+    for shown, choices in PLAYS.get(style, []):
+        who = sorted({m for ch in choices for t in (NEEDS.get(ch) or []) for m in tools.get(t, [])})
+        if who:
+            proven = any(scored.get(ch, {}).get("lo", 0) > 0 for ch in choices)
+            out.append((shown, who, proven))
+    out.sort(key=lambda a: not a[2])   # proven first
+    return out
+
+
 def team_tools(members) -> dict[str, list[str]]:
     """{tool: your Pokemon that have it} from moves and abilities (Mega abilities included)."""
     out: dict[str, list[str]] = defaultdict(list)
@@ -322,4 +378,5 @@ def setter_hits(members, style: str, setters: dict[str, set[str]], usage, dex: D
     return out
 
 
-__all__ = ["STYLES", "BLURB", "style_setters", "common_moves", "replay_playbook", "save", "load", "team_tools", "setter_hits"]
+__all__ = ["STYLES", "BLURB", "NEEDS", "PLAYS", "SHORT", "answers", "style_setters", "common_moves", "replay_playbook", "save",
+           "load", "team_tools", "setter_hits"]

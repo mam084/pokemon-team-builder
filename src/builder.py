@@ -275,12 +275,13 @@ def _beats(pset: PokemonSet, threat, dex: Dex, doubles: bool) -> bool:
 
 
 def _complete(team: list[PokemonSet], reasons: list[str], dex: Dex, usage: UsageData, doubles: bool,
-              mode: str, weights: dict | None, used: dict | None = None, ban: frozenset = frozenset()) -> None:
+              mode: str, weights: dict | None, used: dict | None = None, ban: frozenset = frozenset(),
+              cap: tuple[int, int] | None = None) -> None:
     threats = _threats(team[0], dex, usage, doubles) if THREAT_WEIGHT > 0 else []
     while len(team) < TEAM_SIZE:
         recs = recommend(build_members(team, dex), dex, usage, doubles=doubles, weights=weights,
                          top_n=15, mode=mode, anchor=team[0].species, anchor_weight=ANCHOR_WEIGHT,
-                         anchor_only=CORE_ONLY)
+                         anchor_only=CORE_ONLY, cap=cap)
         open_ = [t for t in threats if not any(_beats(p, t[2], dex, doubles) for p in team)]
         total = sum(w for _, w, _ in open_) or 1.0
         best, fallback = None, None
@@ -364,11 +365,14 @@ NEUTRAL_GEMS = 0
 def build_teams(core: PokemonSet | str, dex: Dex, usage: UsageData, doubles: bool = True,
                 mode: str = "popular", weights: dict | None = None, alternatives: int = 3,
                 archetypes=None, regulation: str | None = None, gems: bool = True,
-                lock=(), ban=()) -> list[BuiltTeam]:
+                lock=(), ban=(), cap: tuple[int, int] | None = None) -> list[BuiltTeam]:
     """
     Up to `alternatives` teams around the core. `lock`: Pokemon (names or sets) every team must include,
-    added right after the core; `ban`: names no team may use (their Megas included).
+    added right after the core; `ban`: names no team may use (their Megas included). `cap`: Hidden gems'
+    top-N limit, (top_n, allowed) - see src/recommend.py.
     """
+    if mode != "hidden":
+        cap = None
     if isinstance(core, str):
         core = core_set(core, dex, usage)
         if core is None:
@@ -399,7 +403,7 @@ def build_teams(core: PokemonSet | str, dex: Dex, usage: UsageData, doubles: boo
                 species.append({to_id(p.species) for p in t.sets})
         return _order(teams, dex, usage, doubles, archetypes, regulation)
     first = recommend(build_members(base, dex), dex, usage, doubles=doubles, weights=weights,
-                      top_n=None, mode=mode)
+                      top_n=None, mode=mode, cap=cap)
     if not first.empty and ban:
         first = first[[not _banned_name(n, ban, dex) for n in first["pokemon"]]]
     first = first.reset_index(drop=True)
@@ -426,7 +430,7 @@ def build_teams(core: PokemonSet | str, dex: Dex, usage: UsageData, doubles: boo
         theme = row["starts"] if row["starts"] and f"its {row['starts']} helps" in why else ""
         built = BuiltTeam(base + [second], base_reasons + [f"{second.species}: {why}"], theme=theme)
         used = Counter(to_id(p.species) for t in teams for p in t.sets[len(base):])
-        _complete(built.sets, built.reasons, dex, usage, doubles, mode, weights, used, ban=ban)
+        _complete(built.sets, built.reasons, dex, usage, doubles, mode, weights, used, ban=ban, cap=cap)
         if len(built.sets) == TEAM_SIZE and all(
             {to_id(p.species) for p in built.sets} != {to_id(p.species) for p in t.sets} for t in teams
         ):
