@@ -27,7 +27,7 @@ def click(at: AppTest, key: str | None = None, label: str | None = None) -> AppT
 
 
 TABS = ["Team", "Analysis", "Matchups", "Battle plan", "Playbook", "Damage calc", "Recommendations", "Pokémon",
-        "Archetypes"]
+        "Archetypes", "Guide"]
 
 
 def open_tab(at: AppTest, name: str) -> AppTest:

@@ -31,6 +31,8 @@ tested on newer matches it never saw, and the app says how much each number can 
   each one is played: its game plan, usual leads and turn-1 moves, who fills each role, how it does against
   the ratings and against each other archetype, and real teams to load. The Pokémon tab lists the meta **by
   role** (Fake Out, Intimidate, Trick Room setters...).
+- **Guide**: a plain-language team-building primer for new players: game plans, cores, roles, speed
+  control, covering weaknesses, sets, moves, team preview and testing, with sections to jump between.
 
 Full tour: [docs/features.md](docs/features.md).
 
