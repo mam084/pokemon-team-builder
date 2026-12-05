@@ -27,6 +27,7 @@ from src.formats import FORMATS  # noqa: E402
 from src.legality import check_team  # noqa: E402
 from ui.analysis_tab import analysis_tab  # noqa: E402
 from ui.damage_tab import damage_tab  # noqa: E402
+from ui.guide_tab import guide_tab  # noqa: E402
 from ui.archetypes_tab import archetypes_tab  # noqa: E402
 from ui.battle_plan_tab import battle_plan_tab  # noqa: E402
 from ui.matchups_tab import matchups_tab  # noqa: E402
@@ -93,7 +94,7 @@ def reload_if_data_changed() -> None:
 
 
 TAB_NAMES = ["Team", "Analysis", "Matchups", "Battle plan", "Playbook", "Damage calc", "Recommendations", "Pokémon",
-             "Archetypes"]
+             "Archetypes", "Guide"]
 
 
 def github_token() -> str | None:
@@ -174,7 +175,8 @@ def main() -> None:
              lambda: damage_tab(team, dex, usage, fmt),
              lambda: recommendations_tab(team, members, dex, usage, fmt),
              lambda: pokemon_tab(dex, usage, len(team), fmt),
-             lambda: archetypes_tab(dex, usage, len(team), fmt)]
+             lambda: archetypes_tab(dex, usage, len(team), fmt),
+             lambda: guide_tab()]
     for tab, page, name in zip(tabs, pages, TAB_NAMES):
         if tab.open:
             count_visit_and_tab(name)
