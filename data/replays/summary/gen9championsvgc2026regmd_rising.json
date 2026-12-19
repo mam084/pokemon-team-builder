@@ -1,6 +1,6 @@
 {
 "format": "gen9championsvgc2026regmd",
-"teams": 3954,
+"teams": 4270,
 "teams_before": 3022,
 "first_day": "2026-12-13",
 "last_day": "2026-12-19",
@@ -11,63 +11,63 @@
 "pokemon": [
 {
 "id": "basculegion",
-"share": 0.25847,
+"share": 0.26089,
 "before": 0.22833,
-"teams": 1022
+"teams": 1114
 },
 {
 "id": "tyranitar",
-"share": 0.08245,
+"share": 0.08525,
 "before": 0.05295,
-"teams": 326
-},
-{
-"id": "incineroar",
-"share": 0.21244,
-"before": 0.19093,
-"teams": 840
+"teams": 364
 },
 {
 "id": "excadrill",
-"share": 0.06348,
+"share": 0.06487,
 "before": 0.04302,
-"teams": 251
-},
-{
-"id": "milotic",
-"share": 0.05185,
-"before": 0.0321,
-"teams": 205
-},
-{
-"id": "kingambit",
-"share": 0.19777,
-"before": 0.17869,
-"teams": 782
+"teams": 277
 },
 {
 "id": "charizard",
-"share": 0.1439,
+"share": 0.1452,
 "before": 0.12541,
-"teams": 569
+"teams": 620
+},
+{
+"id": "kingambit",
+"share": 0.19836,
+"before": 0.17869,
+"teams": 847
+},
+{
+"id": "incineroar",
+"share": 0.21054,
+"before": 0.19093,
+"teams": 899
+},
+{
+"id": "milotic",
+"share": 0.05152,
+"before": 0.0321,
+"teams": 220
 },
 {
 "id": "metagross",
-"share": 0.07688,
+"share": 0.07728,
 "before": 0.06155,
-"teams": 304
-},
-{
-"id": "dragapult",
-"share": 0.05134,
-"before": 0.03839,
-"teams": 203
+"teams": 330
 },
 {
 "id": "volcarona",
-"share": 0.0392,
+"share": 0.03934,
 "before": 0.02647,
-"teams": 155
+"teams": 168
+},
+{
+"id": "indeedeef",
+"share": 0.13653,
+"before": 0.12409,
+"teams": 583
 }
 ]
 }
