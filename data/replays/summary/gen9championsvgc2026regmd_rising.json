@@ -1,6 +1,6 @@
 {
 "format": "gen9championsvgc2026regmd",
-"teams": 1519,
+"teams": 1827,
 "teams_before": 4521,
 "first_day": "2026-12-20",
 "last_day": "2026-12-22",
@@ -11,63 +11,63 @@
 "pokemon": [
 {
 "id": "kingambit",
-"share": 0.24687,
+"share": 0.24412,
 "before": 0.20062,
-"teams": 375
-},
-{
-"id": "basculegion",
-"share": 0.29361,
-"before": 0.26277,
 "teams": 446
 },
 {
-"id": "salamence",
-"share": 0.14615,
-"before": 0.12276,
-"teams": 222
+"id": "basculegion",
+"share": 0.29885,
+"before": 0.26277,
+"teams": 546
 },
 {
 "id": "staraptor",
-"share": 0.1343,
+"share": 0.1341,
 "before": 0.11413,
-"teams": 204
+"teams": 245
 },
 {
-"id": "garchomp",
-"share": 0.17117,
-"before": 0.15417,
-"teams": 260
+"id": "salamence",
+"share": 0.14176,
+"before": 0.12276,
+"teams": 259
 },
 {
 "id": "indeedeef",
-"share": 0.15142,
+"share": 0.15326,
 "before": 0.13692,
-"teams": 230
+"teams": 280
 },
 {
 "id": "gengar",
-"share": 0.06715,
+"share": 0.06732,
 "before": 0.05309,
-"teams": 102
+"teams": 123
 },
 {
-"id": "primarina",
-"share": 0.21791,
-"before": 0.20416,
-"teams": 331
+"id": "garchomp",
+"share": 0.16804,
+"before": 0.15417,
+"teams": 307
 },
 {
 "id": "sneasler",
-"share": 0.42791,
+"share": 0.43076,
 "before": 0.41716,
-"teams": 650
+"teams": 787
 },
 {
 "id": "gardevoir",
-"share": 0.04411,
+"share": 0.04488,
 "before": 0.03517,
-"teams": 67
+"teams": 82
+},
+{
+"id": "talonflame",
+"share": 0.03065,
+"before": 0.0219,
+"teams": 56
 }
 ]
 }
