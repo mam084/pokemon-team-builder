@@ -1,720 +1,738 @@
 {
 "format": "gen9championsvgc2026regmdbo3",
-"games": 36300,
-"games_1300_plus": 1297,
+"games": 37939,
+"games_1300_plus": 1635,
 "first_day": "2026-12-02",
 "last_day": "2026-12-23",
 "pokemon": [
 {
 "pokemon": "Rillaboom",
-"previews": 42197,
-"brought %": 0.7054,
-"leads %": 0.3294,
-"win % on team": 0.496,
+"previews": 43706,
+"brought %": 0.7068,
+"leads %": 0.3283,
+"win % on team": 0.4947,
 "mega %": 0.0,
-"turn 1": "Fake Out 48%, Wood Hammer 30%, High Horsepower 11%"
+"turn 1": "Fake Out 48%, Wood Hammer 31%, High Horsepower 11%"
 },
 {
 "pokemon": "Sneasler",
-"previews": 35692,
-"brought %": 0.6724,
-"leads %": 0.3805,
-"win % on team": 0.5059,
+"previews": 37751,
+"brought %": 0.6727,
+"leads %": 0.3811,
+"win % on team": 0.5057,
 "mega %": 0.0,
-"turn 1": "Fake Out 39%, Close Combat 24%, Dire Claw 15%"
+"turn 1": "Fake Out 39%, Close Combat 23%, Dire Claw 15%"
 },
 {
 "pokemon": "Basculegion",
-"previews": 27396,
-"brought %": 0.7309,
-"leads %": 0.1648,
-"win % on team": 0.5026,
+"previews": 28983,
+"brought %": 0.7343,
+"leads %": 0.1667,
+"win % on team": 0.5022,
 "mega %": 0.0,
-"turn 1": "Wave Crash 25%, Liquidation 23%, Flip Turn 21%"
+"turn 1": "Wave Crash 24%, Liquidation 23%, Flip Turn 21%"
 },
 {
 "pokemon": "Incineroar",
-"previews": 23091,
-"brought %": 0.7023,
-"leads %": 0.3731,
-"win % on team": 0.4717,
+"previews": 24076,
+"brought %": 0.7038,
+"leads %": 0.3741,
+"win % on team": 0.4702,
 "mega %": 0.0,
 "turn 1": "Fake Out 49%, Flare Blitz 35%, Parting Shot 10%"
 },
 {
 "pokemon": "Floette-Eternal",
-"previews": 19618,
-"brought %": 0.3771,
-"leads %": 0.2447,
-"win % on team": 0.4748,
+"previews": 20763,
+"brought %": 0.3786,
+"leads %": 0.2471,
+"win % on team": 0.4758,
 "mega %": 0.0,
-"turn 1": "Moonblast 42%, Calm Mind 20%, Protect 20%"
+"turn 1": "Moonblast 41%, Protect 20%, Calm Mind 20%"
 },
 {
 "pokemon": "Salamence",
-"previews": 19331,
-"brought %": 0.5674,
-"leads %": 0.4135,
-"win % on team": 0.4913,
+"previews": 20478,
+"brought %": 0.5678,
+"leads %": 0.4127,
+"win % on team": 0.4912,
 "mega %": 0.9321,
-"turn 1": "Hyper Voice 47%, Protect 20%, Draco Meteor 16%"
+"turn 1": "Hyper Voice 48%, Protect 20%, Draco Meteor 16%"
 },
 {
 "pokemon": "Heatran",
-"previews": 17660,
-"brought %": 0.6174,
-"leads %": 0.2544,
-"win % on team": 0.5146,
-"mega %": 0.1204,
+"previews": 18048,
+"brought %": 0.6127,
+"leads %": 0.2522,
+"win % on team": 0.514,
+"mega %": 0.1197,
 "turn 1": "Heat Wave 32%, Protect 25%, Earth Power 16%"
 },
 {
+"pokemon": "Kingambit",
+"previews": 15517,
+"brought %": 0.6531,
+"leads %": 0.2719,
+"win % on team": 0.5464,
+"mega %": 0.0,
+"turn 1": "Kowtow Cleave 31%, Sucker Punch 20%, Protect 16%"
+},
+{
 "pokemon": "Raichu",
-"previews": 14960,
-"brought %": 0.471,
-"leads %": 0.3443,
-"win % on team": 0.5255,
+"previews": 15456,
+"brought %": 0.4677,
+"leads %": 0.3419,
+"win % on team": 0.5258,
 "mega %": 0.8337,
 "turn 1": "Fake Out 50%, Zap Cannon 29%, Protect 10%"
 },
 {
-"pokemon": "Kingambit",
-"previews": 14506,
-"brought %": 0.651,
-"leads %": 0.2709,
-"win % on team": 0.5457,
-"mega %": 0.0,
-"turn 1": "Kowtow Cleave 31%, Sucker Punch 20%, Protect 15%"
-},
-{
 "pokemon": "Whimsicott",
-"previews": 13229,
-"brought %": 0.7133,
-"leads %": 0.5556,
-"win % on team": 0.5014,
+"previews": 13832,
+"brought %": 0.7117,
+"leads %": 0.5552,
+"win % on team": 0.5034,
 "mega %": 0.0,
 "turn 1": "Tailwind 51%, Moonblast 22%, Protect 21%"
 },
 {
 "pokemon": "Primarina",
-"previews": 12167,
-"brought %": 0.5899,
-"leads %": 0.2257,
-"win % on team": 0.5129,
+"previews": 12465,
+"brought %": 0.5925,
+"leads %": 0.2281,
+"win % on team": 0.5123,
 "mega %": 0.0,
-"turn 1": "Hyper Voice 28%, Calm Mind 26%, Moonblast 24%"
+"turn 1": "Hyper Voice 27%, Calm Mind 26%, Moonblast 25%"
 },
 {
 "pokemon": "Staraptor",
-"previews": 11317,
-"brought %": 0.6593,
-"leads %": 0.3778,
-"win % on team": 0.5342,
-"mega %": 0.8258,
-"turn 1": "Close Combat 37%, Protect 25%, Tailwind 22%"
+"previews": 11741,
+"brought %": 0.6626,
+"leads %": 0.3823,
+"win % on team": 0.5343,
+"mega %": 0.8272,
+"turn 1": "Close Combat 37%, Protect 24%, Tailwind 22%"
 },
 {
 "pokemon": "Farigiraf",
-"previews": 10887,
-"brought %": 0.6975,
-"leads %": 0.4973,
-"win % on team": 0.4987,
+"previews": 11293,
+"brought %": 0.7014,
+"leads %": 0.5005,
+"win % on team": 0.4985,
 "mega %": 0.0,
-"turn 1": "Trick Room 56%, Protect 15%, Psychic 14%"
+"turn 1": "Trick Room 56%, Protect 16%, Psychic 14%"
 },
 {
 "pokemon": "Regidrago",
-"previews": 10784,
-"brought %": 0.6223,
-"leads %": 0.2904,
-"win % on team": 0.5159,
+"previews": 11272,
+"brought %": 0.624,
+"leads %": 0.2911,
+"win % on team": 0.5169,
 "mega %": 0.0,
-"turn 1": "Dragon Energy 48%, Protect 31%, Draco Meteor 11%"
+"turn 1": "Dragon Energy 49%, Protect 31%, Draco Meteor 11%"
 },
 {
 "pokemon": "Garchomp",
-"previews": 10582,
-"brought %": 0.6082,
-"leads %": 0.2599,
-"win % on team": 0.5091,
-"mega %": 0.0256,
-"turn 1": "Stomping Tantrum 22%, Protect 16%, Rock Slide 13%"
+"previews": 11077,
+"brought %": 0.6092,
+"leads %": 0.2588,
+"win % on team": 0.5092,
+"mega %": 0.0245,
+"turn 1": "Stomping Tantrum 23%, Protect 16%, Rock Slide 13%"
 },
 {
 "pokemon": "Charizard",
-"previews": 9666,
-"brought %": 0.5749,
-"leads %": 0.3148,
-"win % on team": 0.5273,
-"mega %": 0.9068,
+"previews": 10265,
+"brought %": 0.5794,
+"leads %": 0.317,
+"win % on team": 0.5301,
+"mega %": 0.9059,
 "turn 1": "Heat Wave 42%, Protect 34%, Weather Ball 14%"
 },
 {
 "pokemon": "Froslass",
-"previews": 9563,
-"brought %": 0.7228,
-"leads %": 0.5593,
-"win % on team": 0.5417,
-"mega %": 0.9455,
-"turn 1": "Aurora Veil 42%, Blizzard 32%, Protect 18%"
+"previews": 9947,
+"brought %": 0.7266,
+"leads %": 0.5649,
+"win % on team": 0.5406,
+"mega %": 0.9473,
+"turn 1": "Aurora Veil 42%, Blizzard 31%, Protect 18%"
 },
 {
 "pokemon": "Regieleki",
-"previews": 8016,
-"brought %": 0.5632,
-"leads %": 0.3645,
-"win % on team": 0.4901,
+"previews": 8114,
+"brought %": 0.5633,
+"leads %": 0.365,
+"win % on team": 0.4888,
 "mega %": 0.0,
 "turn 1": "Electroweb 29%, Volt Switch 24%, Protect 22%"
 },
 {
 "pokemon": "Gholdengo",
-"previews": 7237,
-"brought %": 0.7101,
-"leads %": 0.4028,
+"previews": 7450,
+"brought %": 0.7125,
+"leads %": 0.4019,
 "win % on team": 0.5126,
 "mega %": 0.0,
 "turn 1": "Make It Rain 42%, Nasty Plot 22%, Shadow Ball 18%"
 },
 {
 "pokemon": "Indeedee-F",
-"previews": 6346,
-"brought %": 0.752,
-"leads %": 0.3889,
-"win % on team": 0.4959,
+"previews": 6776,
+"brought %": 0.7457,
+"leads %": 0.3877,
+"win % on team": 0.4979,
 "mega %": 0.0,
-"turn 1": "Follow Me 42%, Helping Hand 21%, Psychic 15%"
+"turn 1": "Follow Me 41%, Helping Hand 21%, Psychic 15%"
 },
 {
 "pokemon": "Sylveon",
-"previews": 5040,
-"brought %": 0.6647,
-"leads %": 0.2909,
-"win % on team": 0.5212,
+"previews": 5463,
+"brought %": 0.6533,
+"leads %": 0.2839,
+"win % on team": 0.521,
 "mega %": 0.0,
-"turn 1": "Detect 40%, Hyper Voice 40%, Hyper Beam 11%"
+"turn 1": "Detect 41%, Hyper Voice 39%, Hyper Beam 11%"
 },
 {
 "pokemon": "Tyranitar",
-"previews": 5027,
-"brought %": 0.6089,
-"leads %": 0.2841,
-"win % on team": 0.5059,
-"mega %": 0.4877,
-"turn 1": "Protect 28%, Rock Slide 25%, Knock Off 24%"
+"previews": 5211,
+"brought %": 0.6056,
+"leads %": 0.2838,
+"win % on team": 0.5045,
+"mega %": 0.4892,
+"turn 1": "Protect 27%, Rock Slide 26%, Knock Off 24%"
 },
 {
 "pokemon": "Archaludon",
-"previews": 4815,
-"brought %": 0.6889,
-"leads %": 0.1938,
-"win % on team": 0.5275,
+"previews": 5129,
+"brought %": 0.6892,
+"leads %": 0.1905,
+"win % on team": 0.5264,
 "mega %": 0.0,
-"turn 1": "Electro Shot 30%, Snarl 25%, Dragon Pulse 15%"
+"turn 1": "Electro Shot 30%, Snarl 25%, Dragon Pulse 14%"
 },
 {
 "pokemon": "Excadrill",
-"previews": 4556,
-"brought %": 0.6475,
-"leads %": 0.3336,
-"win % on team": 0.5165,
-"mega %": 0.0203,
+"previews": 4731,
+"brought %": 0.6472,
+"leads %": 0.3331,
+"win % on team": 0.5149,
+"mega %": 0.0202,
 "turn 1": "High Horsepower 32%, Protect 32%, Iron Head 22%"
 },
 {
 "pokemon": "Pelipper",
-"previews": 4018,
-"brought %": 0.8372,
-"leads %": 0.3656,
-"win % on team": 0.5159,
+"previews": 4167,
+"brought %": 0.8375,
+"leads %": 0.3638,
+"win % on team": 0.5152,
 "mega %": 0.0,
-"turn 1": "Hurricane 34%, Tailwind 28%, Weather Ball 12%"
+"turn 1": "Hurricane 34%, Tailwind 29%, Weather Ball 13%"
 },
 {
 "pokemon": "Metagross",
-"previews": 3722,
-"brought %": 0.5997,
-"leads %": 0.3904,
-"win % on team": 0.529,
-"mega %": 0.8884,
+"previews": 4023,
+"brought %": 0.5881,
+"leads %": 0.3763,
+"win % on team": 0.5322,
+"mega %": 0.8825,
 "turn 1": "Psychic Fangs 35%, Protect 22%, Stomping Tantrum 18%"
 },
 {
 "pokemon": "Sinistcha",
-"previews": 3597,
-"brought %": 0.5541,
-"leads %": 0.1209,
-"win % on team": 0.4743,
+"previews": 3695,
+"brought %": 0.5524,
+"leads %": 0.1221,
+"win % on team": 0.475,
 "mega %": 0.0,
 "turn 1": "Matcha Gotcha 29%, Trick Room 26%, Rage Powder 23%"
 },
 {
 "pokemon": "Milotic",
-"previews": 3490,
-"brought %": 0.5344,
-"leads %": 0.3719,
-"win % on team": 0.5413,
+"previews": 3575,
+"brought %": 0.534,
+"leads %": 0.3729,
+"win % on team": 0.5379,
 "mega %": 0.0,
-"turn 1": "Hypnosis 22%, Icy Wind 21%, Scald 18%"
+"turn 1": "Hypnosis 21%, Icy Wind 20%, Scald 18%"
 },
 {
 "pokemon": "Ninetales-Alola",
-"previews": 3327,
-"brought %": 0.6357,
-"leads %": 0.394,
-"win % on team": 0.4761,
+"previews": 3373,
+"brought %": 0.6353,
+"leads %": 0.3931,
+"win % on team": 0.4752,
 "mega %": 0.0,
 "turn 1": "Aurora Veil 61%, Protect 17%, Blizzard 16%"
 },
 {
-"pokemon": "Tatsugiri",
-"previews": 3209,
-"brought %": 0.6488,
-"leads %": 0.1901,
-"win % on team": 0.4665,
-"mega %": 0.0,
-"turn 1": "Muddy Water 29%, Protect 23%, Endure 15%"
-},
-{
 "pokemon": "Arcanine-Hisui",
-"previews": 3127,
-"brought %": 0.7777,
-"leads %": 0.3064,
-"win % on team": 0.5312,
+"previews": 3312,
+"brought %": 0.7726,
+"leads %": 0.2992,
+"win % on team": 0.532,
 "mega %": 0.0,
 "turn 1": "Flare Blitz 40%, Protect 28%, Head Smash 27%"
 },
 {
-"pokemon": "Glimmora",
-"previews": 2991,
-"brought %": 0.6235,
-"leads %": 0.3878,
-"win % on team": 0.5125,
-"mega %": 0.43,
-"turn 1": "Spiky Shield 27%, Sludge Bomb 26%, Power Gem 20%"
+"pokemon": "Tatsugiri",
+"previews": 3262,
+"brought %": 0.6478,
+"leads %": 0.1888,
+"win % on team": 0.4681,
+"mega %": 0.0,
+"turn 1": "Muddy Water 29%, Protect 23%, Endure 15%"
 },
 {
 "pokemon": "Golisopod",
-"previews": 2991,
-"brought %": 0.6526,
-"leads %": 0.3811,
-"win % on team": 0.5256,
-"mega %": 0.9016,
-"turn 1": "Leech Life 35%, Iron Head 23%, Protect 22%"
+"previews": 3222,
+"brought %": 0.6561,
+"leads %": 0.3836,
+"win % on team": 0.5217,
+"mega %": 0.8997,
+"turn 1": "Leech Life 35%, Iron Head 25%, Protect 22%"
+},
+{
+"pokemon": "Glimmora",
+"previews": 3047,
+"brought %": 0.6278,
+"leads %": 0.3938,
+"win % on team": 0.5123,
+"mega %": 0.4224,
+"turn 1": "Spiky Shield 27%, Sludge Bomb 26%, Power Gem 19%"
 },
 {
 "pokemon": "Camerupt",
-"previews": 2592,
-"brought %": 0.6408,
-"leads %": 0.1003,
-"win % on team": 0.4826,
-"mega %": 0.8964,
-"turn 1": "Protect 36%, Heat Wave 30%, Earth Power 24%"
+"previews": 2742,
+"brought %": 0.6451,
+"leads %": 0.101,
+"win % on team": 0.481,
+"mega %": 0.8943,
+"turn 1": "Protect 35%, Heat Wave 29%, Earth Power 26%"
 },
 {
 "pokemon": "Dragapult",
-"previews": 2571,
-"brought %": 0.6655,
-"leads %": 0.4621,
-"win % on team": 0.5196,
+"previews": 2681,
+"brought %": 0.6639,
+"leads %": 0.4573,
+"win % on team": 0.5181,
 "mega %": 0.0,
-"turn 1": "Dragon Darts 17%, Draco Meteor 17%, Shadow Ball 15%"
+"turn 1": "Draco Meteor 18%, Dragon Darts 17%, Shadow Ball 15%"
 },
 {
 "pokemon": "Dondozo",
-"previews": 2540,
-"brought %": 0.6197,
-"leads %": 0.2236,
-"win % on team": 0.4547,
+"previews": 2601,
+"brought %": 0.6151,
+"leads %": 0.2203,
+"win % on team": 0.4567,
 "mega %": 0.0,
 "turn 1": "Protect 30%, Order Up 23%, Wave Crash 20%"
 },
 {
 "pokemon": "Volcarona",
-"previews": 2467,
-"brought %": 0.5334,
-"leads %": 0.3129,
-"win % on team": 0.563,
+"previews": 2581,
+"brought %": 0.5296,
+"leads %": 0.3107,
+"win % on team": 0.5645,
 "mega %": 0.0,
-"turn 1": "Quiver Dance 39%, Struggle Bug 17%, Protect 12%"
-},
-{
-"pokemon": "Gengar",
-"previews": 2176,
-"brought %": 0.6884,
-"leads %": 0.5515,
-"win % on team": 0.5018,
-"mega %": 0.9266,
-"turn 1": "Protect 30%, Sludge Bomb 22%, Perish Song 21%"
+"turn 1": "Quiver Dance 38%, Struggle Bug 18%, Protect 12%"
 },
 {
 "pokemon": "Grimmsnarl",
-"previews": 2145,
-"brought %": 0.5767,
-"leads %": 0.4872,
-"win % on team": 0.5152,
+"previews": 2317,
+"brought %": 0.5896,
+"leads %": 0.4972,
+"win % on team": 0.5196,
 "mega %": 0.0,
-"turn 1": "Light Screen 40%, Reflect 39%, Parting Shot 10%"
+"turn 1": "Light Screen 42%, Reflect 38%, Parting Shot 9%"
+},
+{
+"pokemon": "Gengar",
+"previews": 2242,
+"brought %": 0.6909,
+"leads %": 0.5486,
+"win % on team": 0.496,
+"mega %": 0.9258,
+"turn 1": "Protect 31%, Sludge Bomb 22%, Perish Song 21%"
 },
 {
 "pokemon": "Latias",
-"previews": 2093,
-"brought %": 0.528,
-"leads %": 0.3125,
-"win % on team": 0.4787,
-"mega %": 0.4742,
-"turn 1": "Tailwind 30%, Mist Ball 28%, Protect 16%"
-},
-{
-"pokemon": "Gardevoir",
-"previews": 1851,
-"brought %": 0.5921,
-"leads %": 0.3436,
-"win % on team": 0.5127,
-"mega %": 0.8914,
-"turn 1": "Hyper Voice 37%, Expanding Force 20%, Protect 20%"
+"previews": 2131,
+"brought %": 0.527,
+"leads %": 0.3139,
+"win % on team": 0.4791,
+"mega %": 0.4746,
+"turn 1": "Tailwind 30%, Mist Ball 27%, Protect 16%"
 },
 {
 "pokemon": "Delphox",
-"previews": 1808,
-"brought %": 0.4773,
-"leads %": 0.3601,
-"win % on team": 0.5581,
-"mega %": 0.8969,
-"turn 1": "Protect 29%, Nasty Plot 27%, Heat Wave 25%"
+"previews": 1976,
+"brought %": 0.462,
+"leads %": 0.3446,
+"win % on team": 0.5582,
+"mega %": 0.8872,
+"turn 1": "Protect 30%, Nasty Plot 26%, Heat Wave 25%"
+},
+{
+"pokemon": "Gardevoir",
+"previews": 1910,
+"brought %": 0.5963,
+"leads %": 0.3508,
+"win % on team": 0.5099,
+"mega %": 0.892,
+"turn 1": "Hyper Voice 38%, Protect 20%, Expanding Force 20%"
 },
 {
 "pokemon": "Venusaur",
-"previews": 1675,
-"brought %": 0.5642,
-"leads %": 0.3367,
-"win % on team": 0.4848,
-"mega %": 0.3217,
-"turn 1": "Sleep Powder 35%, Protect 26%, Sludge Bomb 17%"
+"previews": 1727,
+"brought %": 0.5698,
+"leads %": 0.3393,
+"win % on team": 0.4893,
+"mega %": 0.3262,
+"turn 1": "Sleep Powder 35%, Protect 25%, Sludge Bomb 18%"
 },
 {
 "pokemon": "Latios",
-"previews": 1586,
-"brought %": 0.6059,
-"leads %": 0.3714,
-"win % on team": 0.4697,
-"mega %": 0.206,
+"previews": 1609,
+"brought %": 0.606,
+"leads %": 0.3723,
+"win % on team": 0.4667,
+"mega %": 0.2051,
 "turn 1": "Tailwind 22%, Luster Purge 22%, Protect 20%"
 },
 {
 "pokemon": "Armarouge",
-"previews": 1451,
-"brought %": 0.6216,
-"leads %": 0.3949,
-"win % on team": 0.4838,
+"previews": 1521,
+"brought %": 0.6266,
+"leads %": 0.4076,
+"win % on team": 0.4845,
 "mega %": 0.0,
-"turn 1": "Expanding Force 40%, Protect 18%, Armor Cannon 14%"
+"turn 1": "Expanding Force 39%, Protect 18%, Armor Cannon 14%"
 },
 {
 "pokemon": "Dragonite",
-"previews": 1284,
-"brought %": 0.5164,
-"leads %": 0.3271,
-"win % on team": 0.486,
-"mega %": 0.4344,
+"previews": 1308,
+"brought %": 0.5115,
+"leads %": 0.3234,
+"win % on team": 0.4855,
+"mega %": 0.4305,
 "turn 1": "Tailwind 14%, Dragon Pulse 14%, Stomping Tantrum 13%"
 },
 {
 "pokemon": "Annihilape",
-"previews": 1261,
-"brought %": 0.686,
-"leads %": 0.4203,
-"win % on team": 0.483,
+"previews": 1288,
+"brought %": 0.6879,
+"leads %": 0.4161,
+"win % on team": 0.4814,
 "mega %": 0.0,
-"turn 1": "Bulk Up 26%, Rage Fist 15%, Drain Punch 14%"
+"turn 1": "Bulk Up 26%, Rage Fist 16%, Drain Punch 14%"
 },
 {
 "pokemon": "Basculegion-F",
-"previews": 1158,
+"previews": 1183,
 "brought %": 0.7642,
-"leads %": 0.4551,
-"win % on team": 0.5967,
+"leads %": 0.4531,
+"win % on team": 0.59,
 "mega %": 0.0,
 "turn 1": "Muddy Water 40%, Protect 27%, Ice Beam 19%"
 },
 {
 "pokemon": "Talonflame",
-"previews": 1072,
-"brought %": 0.7118,
-"leads %": 0.5224,
-"win % on team": 0.4375,
+"previews": 1092,
+"brought %": 0.7152,
+"leads %": 0.5238,
+"win % on team": 0.4386,
 "mega %": 0.0,
 "turn 1": "Tailwind 50%, Protect 23%, Dual Wingbeat 9%"
 },
 {
 "pokemon": "Swampert",
-"previews": 1045,
-"brought %": 0.5732,
-"leads %": 0.3043,
-"win % on team": 0.4737,
-"mega %": 0.773,
-"turn 1": "Protect 35%, Wave Crash 19%, High Horsepower 19%"
+"previews": 1086,
+"brought %": 0.5727,
+"leads %": 0.3057,
+"win % on team": 0.4761,
+"mega %": 0.7749,
+"turn 1": "Protect 35%, High Horsepower 19%, Wave Crash 19%"
+},
+{
+"pokemon": "Politoed",
+"previews": 1053,
+"brought %": 0.7123,
+"leads %": 0.2745,
+"win % on team": 0.4758,
+"mega %": 0.0,
+"turn 1": "Weather Ball 28%, Protect 25%, Muddy Water 17%"
+},
+{
+"pokemon": "Torkoal",
+"previews": 997,
+"brought %": 0.5717,
+"leads %": 0.1354,
+"win % on team": 0.4524,
+"mega %": 0.0,
+"turn 1": "Eruption 47%, Protect 20%, Heat Wave 9%"
 },
 {
 "pokemon": "Terrakion",
-"previews": 986,
-"brought %": 0.573,
-"leads %": 0.3012,
-"win % on team": 0.4483,
+"previews": 990,
+"brought %": 0.5717,
+"leads %": 0.3,
+"win % on team": 0.4485,
 "mega %": 0.0,
 "turn 1": "Rock Slide 40%, Protect 33%, Close Combat 8%"
 },
 {
-"pokemon": "Torkoal",
-"previews": 939,
-"brought %": 0.574,
-"leads %": 0.1406,
-"win % on team": 0.4473,
-"mega %": 0.0,
-"turn 1": "Eruption 48%, Protect 18%, Heat Wave 9%"
-},
-{
-"pokemon": "Politoed",
-"previews": 931,
-"brought %": 0.7078,
-"leads %": 0.261,
-"win % on team": 0.478,
-"mega %": 0.0,
-"turn 1": "Protect 26%, Weather Ball 24%, Muddy Water 15%"
-},
-{
 "pokemon": "Blaziken",
-"previews": 733,
-"brought %": 0.5825,
-"leads %": 0.3533,
-"win % on team": 0.4638,
-"mega %": 0.808,
-"turn 1": "Protect 27%, Flare Blitz 24%, Detect 23%"
+"previews": 758,
+"brought %": 0.5831,
+"leads %": 0.3536,
+"win % on team": 0.467,
+"mega %": 0.8009,
+"turn 1": "Protect 26%, Flare Blitz 25%, Detect 23%"
+},
+{
+"pokemon": "Meganium",
+"previews": 724,
+"brought %": 0.4876,
+"leads %": 0.2721,
+"win % on team": 0.511,
+"mega %": 0.9263,
+"turn 1": "Weather Ball 39%, Protect 22%, Solar Beam 20%"
 },
 {
 "pokemon": "Flamigo",
-"previews": 700,
-"brought %": 0.5943,
-"leads %": 0.25,
-"win % on team": 0.4371,
+"previews": 711,
+"brought %": 0.5963,
+"leads %": 0.2504,
+"win % on team": 0.4346,
 "mega %": 0.0,
 "turn 1": "Close Combat 37%, Detect 14%, Tailwind 13%"
 },
 {
-"pokemon": "Meganium",
-"previews": 695,
-"brought %": 0.4935,
-"leads %": 0.2763,
-"win % on team": 0.5194,
-"mega %": 0.9242,
-"turn 1": "Weather Ball 39%, Protect 23%, Solar Beam 19%"
-},
-{
 "pokemon": "Registeel",
-"previews": 679,
-"brought %": 0.6436,
-"leads %": 0.3638,
-"win % on team": 0.514,
+"previews": 682,
+"brought %": 0.6422,
+"leads %": 0.3636,
+"win % on team": 0.5132,
 "mega %": 0.0,
-"turn 1": "Iron Defense 63%, Protect 19%, Heavy Slam 5%"
+"turn 1": "Iron Defense 62%, Protect 19%, Heavy Slam 5%"
 },
 {
 "pokemon": "Scovillain",
-"previews": 645,
-"brought %": 0.5333,
-"leads %": 0.3814,
-"win % on team": 0.4341,
-"mega %": 0.875,
-"turn 1": "Protect 31%, Rage Powder 26%, Leech Seed 18%"
+"previews": 670,
+"brought %": 0.5313,
+"leads %": 0.3821,
+"win % on team": 0.4343,
+"mega %": 0.8736,
+"turn 1": "Protect 31%, Rage Powder 25%, Leech Seed 17%"
 },
 {
 "pokemon": "Zangoose",
-"previews": 626,
-"brought %": 0.6422,
-"leads %": 0.4153,
-"win % on team": 0.369,
+"previews": 633,
+"brought %": 0.6398,
+"leads %": 0.4139,
+"win % on team": 0.3712,
 "mega %": 0.0,
 "turn 1": "Fake Out 65%, Protect 11%, Facade 7%"
 },
 {
 "pokemon": "Aerodactyl",
-"previews": 584,
-"brought %": 0.5719,
-"leads %": 0.4384,
-"win % on team": 0.4041,
-"mega %": 0.3593,
-"turn 1": "Tailwind 45%, Rock Slide 18%, Dual Wingbeat 18%"
+"previews": 601,
+"brought %": 0.5624,
+"leads %": 0.4293,
+"win % on team": 0.4027,
+"mega %": 0.3609,
+"turn 1": "Tailwind 45%, Dual Wingbeat 19%, Rock Slide 18%"
 },
 {
 "pokemon": "Regice",
-"previews": 552,
-"brought %": 0.6703,
-"leads %": 0.2826,
-"win % on team": 0.5181,
+"previews": 571,
+"brought %": 0.662,
+"leads %": 0.275,
+"win % on team": 0.5131,
 "mega %": 0.0,
 "turn 1": "Blizzard 64%, Protect 11%, Thunderbolt 10%"
 },
 {
 "pokemon": "Indeedee",
-"previews": 540,
-"brought %": 0.763,
-"leads %": 0.263,
-"win % on team": 0.4685,
+"previews": 558,
+"brought %": 0.7563,
+"leads %": 0.2652,
+"win % on team": 0.4731,
 "mega %": 0.0,
-"turn 1": "Expanding Force 60%, Hyper Voice 8%, Helping Hand 6%"
+"turn 1": "Expanding Force 58%, Hyper Voice 8%, Trick Room 6%"
 },
 {
 "pokemon": "Maushold",
-"previews": 508,
-"brought %": 0.5846,
-"leads %": 0.3839,
-"win % on team": 0.3937,
+"previews": 529,
+"brought %": 0.5841,
+"leads %": 0.3819,
+"win % on team": 0.3932,
 "mega %": 0.0,
-"turn 1": "Population Bomb 26%, Beat Up 17%, Protect 16%"
+"turn 1": "Population Bomb 28%, Beat Up 17%, Protect 16%"
 },
 {
 "pokemon": "Mamoswine",
-"previews": 497,
-"brought %": 0.7264,
-"leads %": 0.4266,
-"win % on team": 0.4628,
+"previews": 512,
+"brought %": 0.7324,
+"leads %": 0.4355,
+"win % on team": 0.4688,
 "mega %": 0.0,
-"turn 1": "High Horsepower 38%, Icicle Crash 34%, Protect 17%"
+"turn 1": "High Horsepower 38%, Icicle Crash 34%, Protect 18%"
 },
 {
 "pokemon": "Kommo-o",
-"previews": 492,
-"brought %": 0.374,
-"leads %": 0.1809,
-"win % on team": 0.5285,
+"previews": 503,
+"brought %": 0.3718,
+"leads %": 0.1829,
+"win % on team": 0.5209,
 "mega %": 0.0,
-"turn 1": "Clangorous Soul 31%, Clanging Scales 27%, Protect 20%"
+"turn 1": "Clangorous Soul 32%, Clanging Scales 26%, Protect 19%"
 },
 {
 "pokemon": "Zoroark-Hisui",
-"previews": 477,
-"brought %": 0.5157,
+"previews": 488,
+"brought %": 0.5164,
 "leads %": 0.0,
-"win % on team": 0.4906,
+"win % on team": 0.4857,
 "mega %": 0.0,
 "turn 1": "Icy Wind 26%, Hyper Voice 26%, Bitter Malice 22%"
 },
 {
 "pokemon": "Baxcalibur",
-"previews": 475,
-"brought %": 0.5663,
-"leads %": 0.2379,
-"win % on team": 0.4337,
-"mega %": 0.5465,
+"previews": 477,
+"brought %": 0.566,
+"leads %": 0.2369,
+"win % on team": 0.4319,
+"mega %": 0.5481,
 "turn 1": "Protect 36%, High Horsepower 18%, Glaive Rush 14%"
 },
 {
 "pokemon": "Corviknight",
-"previews": 458,
-"brought %": 0.6223,
-"leads %": 0.3493,
-"win % on team": 0.4301,
+"previews": 476,
+"brought %": 0.6176,
+"leads %": 0.3529,
+"win % on team": 0.4307,
 "mega %": 0.0,
-"turn 1": "Tailwind 34%, Brave Bird 20%, Bulk Up 17%"
+"turn 1": "Tailwind 31%, Brave Bird 24%, Bulk Up 16%"
 },
 {
 "pokemon": "Greninja",
-"previews": 447,
-"brought %": 0.66,
-"leads %": 0.4004,
-"win % on team": 0.3781,
-"mega %": 0.2407,
-"turn 1": "Water Shuriken 23%, Protect 22%, Dark Pulse 17%"
-},
-{
-"pokemon": "Mawile",
-"previews": 437,
-"brought %": 0.5332,
-"leads %": 0.2014,
-"win % on team": 0.4462,
-"mega %": 0.8755,
-"turn 1": "Play Rough 35%, Protect 21%, Sucker Punch 20%"
+"previews": 456,
+"brought %": 0.6623,
+"leads %": 0.3969,
+"win % on team": 0.3794,
+"mega %": 0.2351,
+"turn 1": "Water Shuriken 24%, Protect 22%, Dark Pulse 16%"
 },
 {
 "pokemon": "Lucario",
-"previews": 433,
-"brought %": 0.5543,
-"leads %": 0.3557,
-"win % on team": 0.4065,
-"mega %": 0.2,
-"turn 1": "Aura Sphere 17%, Flash Cannon 17%, Calm Mind 16%"
+"previews": 455,
+"brought %": 0.5626,
+"leads %": 0.356,
+"win % on team": 0.4022,
+"mega %": 0.1875,
+"turn 1": "Aura Sphere 18%, Flash Cannon 16%, Calm Mind 15%"
+},
+{
+"pokemon": "Mawile",
+"previews": 450,
+"brought %": 0.5267,
+"leads %": 0.2,
+"win % on team": 0.4467,
+"mega %": 0.8776,
+"turn 1": "Play Rough 34%, Sucker Punch 21%, Protect 21%"
 },
 {
 "pokemon": "Blastoise",
-"previews": 427,
-"brought %": 0.5316,
-"leads %": 0.3607,
-"win % on team": 0.4356,
-"mega %": 0.8722,
+"previews": 443,
+"brought %": 0.5327,
+"leads %": 0.3657,
+"win % on team": 0.4357,
+"mega %": 0.8644,
 "turn 1": "Shell Smash 32%, Fake Out 28%, Water Spout 18%"
 },
 {
+"pokemon": "Chandelure",
+"previews": 424,
+"brought %": 0.4387,
+"leads %": 0.2736,
+"win % on team": 0.5401,
+"mega %": 0.5,
+"turn 1": "Heat Wave 39%, Protect 25%, Shadow Ball 13%"
+},
+{
 "pokemon": "Clefable",
-"previews": 400,
-"brought %": 0.545,
-"leads %": 0.195,
-"win % on team": 0.5275,
-"mega %": 0.1606,
-"turn 1": "Follow Me 42%, Moonblast 23%, Protect 13%"
+"previews": 413,
+"brought %": 0.5327,
+"leads %": 0.1937,
+"win % on team": 0.5351,
+"mega %": 0.1591,
+"turn 1": "Follow Me 44%, Moonblast 22%, Protect 12%"
 },
 {
 "pokemon": "Sceptile",
-"previews": 372,
-"brought %": 0.5054,
-"leads %": 0.3011,
-"win % on team": 0.4543,
-"mega %": 0.8404,
-"turn 1": "Earth Power 26%, Dragon Pulse 20%, Protect 17%"
+"previews": 379,
+"brought %": 0.5145,
+"leads %": 0.3061,
+"win % on team": 0.4538,
+"mega %": 0.841,
+"turn 1": "Earth Power 28%, Dragon Pulse 19%, Protect 17%"
 },
 {
 "pokemon": "Sableye",
-"previews": 365,
-"brought %": 0.6548,
-"leads %": 0.5068,
-"win % on team": 0.3507,
-"mega %": 0.0084,
-"turn 1": "Reflect 23%, Light Screen 21%, Fake Out 14%"
+"previews": 376,
+"brought %": 0.6516,
+"leads %": 0.5053,
+"win % on team": 0.3431,
+"mega %": 0.0082,
+"turn 1": "Light Screen 24%, Reflect 22%, Fake Out 13%"
 },
 {
 "pokemon": "Regirock",
-"previews": 360,
-"brought %": 0.55,
-"leads %": 0.3306,
-"win % on team": 0.4167,
+"previews": 362,
+"brought %": 0.5497,
+"leads %": 0.3315,
+"win % on team": 0.4144,
 "mega %": 0.0,
-"turn 1": "Iron Defense 35%, Body Press 20%, Protect 15%"
+"turn 1": "Iron Defense 36%, Body Press 20%, Protect 15%"
 },
 {
 "pokemon": "Tsareena",
-"previews": 347,
-"brought %": 0.6254,
-"leads %": 0.2709,
-"win % on team": 0.4438,
+"previews": 349,
+"brought %": 0.6275,
+"leads %": 0.2722,
+"win % on team": 0.4413,
 "mega %": 0.0,
-"turn 1": "Triple Axel 25%, Power Whip 17%, Trop Kick 12%"
+"turn 1": "Triple Axel 24%, Power Whip 18%, Trop Kick 12%"
 },
 {
 "pokemon": "Gliscor",
-"previews": 332,
-"brought %": 0.6205,
-"leads %": 0.3404,
-"win % on team": 0.4398,
+"previews": 338,
+"brought %": 0.6154,
+"leads %": 0.3343,
+"win % on team": 0.4408,
 "mega %": 0.0,
 "turn 1": "Dual Wingbeat 18%, Gunk Shot 18%, High Horsepower 17%"
 },
 {
+"pokemon": "Scrafty",
+"previews": 330,
+"brought %": 0.5727,
+"leads %": 0.2879,
+"win % on team": 0.4424,
+"mega %": 0.2116,
+"turn 1": "Fake Out 62%, Knock Off 14%, Close Combat 7%"
+},
+{
 "pokemon": "Regigigas",
-"previews": 328,
-"brought %": 0.6463,
-"leads %": 0.3506,
-"win % on team": 0.253,
+"previews": 329,
+"brought %": 0.6474,
+"leads %": 0.3526,
+"win % on team": 0.2523,
 "mega %": 0.0,
-"turn 1": "Crush Grip 17%, Protect 13%, Drain Punch 12%"
+"turn 1": "Crush Grip 17%, Protect 14%, Drain Punch 12%"
 },
 {
 "pokemon": "Lopunny",
@@ -724,15 +742,6 @@
 "win % on team": 0.5015,
 "mega %": 0.9062,
 "turn 1": "Fake Out 74%, Close Combat 9%, Protect 6%"
-},
-{
-"pokemon": "Scrafty",
-"previews": 313,
-"brought %": 0.5751,
-"leads %": 0.2875,
-"win % on team": 0.4345,
-"mega %": 0.2056,
-"turn 1": "Fake Out 63%, Knock Off 13%, Close Combat 8%"
 },
 {
 "pokemon": "Cobalion",
@@ -745,84 +754,102 @@
 },
 {
 "pokemon": "Kangaskhan",
-"previews": 294,
-"brought %": 0.585,
-"leads %": 0.4558,
-"win % on team": 0.449,
-"mega %": 0.4942,
-"turn 1": "Fake Out 75%, Double-Edge 12%, Hammer Arm 3%"
-},
-{
-"pokemon": "Espathra",
-"previews": 289,
-"brought %": 0.7266,
-"leads %": 0.5952,
-"win % on team": 0.4325,
-"mega %": 0.0,
-"turn 1": "Calm Mind 49%, Protect 31%, Lumina Crash 14%"
+"previews": 308,
+"brought %": 0.5747,
+"leads %": 0.4513,
+"win % on team": 0.4513,
+"mega %": 0.4972,
+"turn 1": "Fake Out 74%, Double-Edge 12%, Hammer Arm 3%"
 },
 {
 "pokemon": "Meowscarada",
-"previews": 287,
-"brought %": 0.6341,
-"leads %": 0.3624,
-"win % on team": 0.4808,
+"previews": 305,
+"brought %": 0.6361,
+"leads %": 0.3639,
+"win % on team": 0.482,
 "mega %": 0.0,
-"turn 1": "Flower Trick 29%, Triple Axel 28%, Knock Off 15%"
+"turn 1": "Flower Trick 29%, Triple Axel 29%, Knock Off 15%"
 },
 {
 "pokemon": "Toxapex",
-"previews": 287,
-"brought %": 0.561,
-"leads %": 0.2509,
-"win % on team": 0.3693,
+"previews": 299,
+"brought %": 0.5385,
+"leads %": 0.2408,
+"win % on team": 0.3779,
 "mega %": 0.0,
 "turn 1": "Infestation 34%, Toxic 29%, Baneful Bunker 22%"
 },
 {
+"pokemon": "Espathra",
+"previews": 292,
+"brought %": 0.7226,
+"leads %": 0.5925,
+"win % on team": 0.4315,
+"mega %": 0.0,
+"turn 1": "Calm Mind 49%, Protect 31%, Lumina Crash 14%"
+},
+{
 "pokemon": "Pawmot",
-"previews": 283,
-"brought %": 0.6184,
-"leads %": 0.3428,
-"win % on team": 0.4099,
+"previews": 285,
+"brought %": 0.614,
+"leads %": 0.3404,
+"win % on team": 0.414,
 "mega %": 0.0,
 "turn 1": "Fake Out 50%, Double Shock 24%, Close Combat 17%"
 },
 {
 "pokemon": "Hatterene",
-"previews": 258,
-"brought %": 0.6473,
-"leads %": 0.4496,
-"win % on team": 0.3837,
+"previews": 277,
+"brought %": 0.6426,
+"leads %": 0.4477,
+"win % on team": 0.3718,
 "mega %": 0.0,
-"turn 1": "Trick Room 63%, Protect 20%, Expanding Force 9%"
-},
-{
-"pokemon": "Aegislash",
-"previews": 249,
-"brought %": 0.5261,
-"leads %": 0.1807,
-"win % on team": 0.3614,
-"mega %": 0.0,
-"turn 1": "Poltergeist 24%, Wide Guard 20%, King's Shield 12%"
+"turn 1": "Trick Room 63%, Protect 20%, Expanding Force 8%"
 },
 {
 "pokemon": "Ceruledge",
-"previews": 243,
-"brought %": 0.6091,
-"leads %": 0.214,
-"win % on team": 0.4486,
+"previews": 255,
+"brought %": 0.6,
+"leads %": 0.2039,
+"win % on team": 0.4392,
 "mega %": 0.0,
 "turn 1": "Bitter Blade 36%, Swords Dance 20%, Bulk Up 16%"
 },
 {
-"pokemon": "Cinderace",
-"previews": 236,
-"brought %": 0.8475,
-"leads %": 0.5,
-"win % on team": 0.5763,
+"pokemon": "Aegislash",
+"previews": 253,
+"brought %": 0.5217,
+"leads %": 0.1779,
+"win % on team": 0.3676,
 "mega %": 0.0,
-"turn 1": "Pyro Ball 40%, U-turn 24%, Sucker Punch 24%"
+"turn 1": "Poltergeist 24%, Wide Guard 20%, King's Shield 12%"
+},
+{
+"pokemon": "Cinderace",
+"previews": 242,
+"brought %": 0.8512,
+"leads %": 0.4959,
+"win % on team": 0.5702,
+"mega %": 0.0,
+"turn 1": "Pyro Ball 39%, U-turn 25%, Sucker Punch 25%"
+},
+{
+"pokemon": "Rotom-Wash",
+"previews": 238,
+"brought %": 0.5924,
+"leads %": 0.3193,
+"win % on team": 0.3697,
+"mega %": 0.0,
+"turn 1": "Hydro Pump 19%, Will-O-Wisp 17%, Volt Switch 13%"
+},
+{
+"pokemon": "Mudsdale",
+"previews": 237,
+"brought %": 0.5232,
+"leads %": 0.2025,
+"win % on team": 0.481,
+"mega %": 0.0,
+"turn 1": "High Horsepower 28%, Protect 25%, Heavy Slam 22%"
 },
 {
 "pokemon": "Starmie",
@@ -835,39 +862,39 @@
 },
 {
 "pokemon": "Scizor",
-"previews": 225,
-"brought %": 0.5911,
-"leads %": 0.3022,
-"win % on team": 0.4311,
-"mega %": 0.3383,
+"previews": 228,
+"brought %": 0.5877,
+"leads %": 0.3026,
+"win % on team": 0.4342,
+"mega %": 0.3358,
 "turn 1": "Bullet Punch 26%, Bug Bite 26%, Protect 15%"
 },
 {
-"pokemon": "Rotom-Wash",
-"previews": 222,
-"brought %": 0.5946,
-"leads %": 0.3063,
-"win % on team": 0.3604,
+"pokemon": "Klefki",
+"previews": 223,
+"brought %": 0.7489,
+"leads %": 0.5381,
+"win % on team": 0.3722,
 "mega %": 0.0,
-"turn 1": "Hydro Pump 21%, Will-O-Wisp 19%, Volt Switch 12%"
-},
-{
-"pokemon": "Mudsdale",
-"previews": 221,
-"brought %": 0.5068,
-"leads %": 0.1855,
-"win % on team": 0.4661,
-"mega %": 0.0,
-"turn 1": "Protect 30%, Heavy Slam 26%, High Horsepower 19%"
+"turn 1": "Light Screen 30%, Reflect 22%, Rain Dance 16%"
 },
 {
 "pokemon": "Golurk",
-"previews": 218,
-"brought %": 0.578,
-"leads %": 0.2156,
-"win % on team": 0.5,
-"mega %": 0.3651,
+"previews": 221,
+"brought %": 0.5747,
+"leads %": 0.2127,
+"win % on team": 0.4932,
+"mega %": 0.3622,
 "turn 1": "Poltergeist 27%, Protect 27%, Headlong Rush 24%"
+},
+{
+"pokemon": "Mimikyu",
+"previews": 213,
+"brought %": 0.7089,
+"leads %": 0.4272,
+"win % on team": 0.4178,
+"mega %": 0.0,
+"turn 1": "Trick Room 39%, Play Rough 34%, Shadow Claw 9%"
 },
 {
 "pokemon": "Rotom-Heat",
@@ -879,157 +906,139 @@
 "turn 1": "Overheat 23%, Discharge 21%, Volt Switch 17%"
 },
 {
-"pokemon": "Mimikyu",
-"previews": 207,
-"brought %": 0.7101,
-"leads %": 0.4203,
-"win % on team": 0.4155,
+"pokemon": "Tinkaton",
+"previews": 210,
+"brought %": 0.5857,
+"leads %": 0.3619,
+"win % on team": 0.3857,
 "mega %": 0.0,
-"turn 1": "Trick Room 38%, Play Rough 35%, Shadow Claw 9%"
-},
-{
-"pokemon": "Klefki",
-"previews": 204,
-"brought %": 0.7353,
-"leads %": 0.5441,
-"win % on team": 0.348,
-"mega %": 0.0,
-"turn 1": "Light Screen 32%, Reflect 24%, Rain Dance 16%"
+"turn 1": "Fake Out 62%, Gigaton Hammer 17%, Play Rough 8%"
 },
 {
 "pokemon": "Palafin",
-"previews": 200,
-"brought %": 0.625,
-"leads %": 0.535,
-"win % on team": 0.41,
+"previews": 207,
+"brought %": 0.628,
+"leads %": 0.5362,
+"win % on team": 0.4058,
 "mega %": 0.0,
-"turn 1": "Flip Turn 77%, Protect 8%, Wave Crash 4%"
+"turn 1": "Flip Turn 76%, Protect 8%, Wave Crash 4%"
 },
 {
 "pokemon": "Typhlosion-Hisui",
-"previews": 195,
-"brought %": 0.6615,
-"leads %": 0.3897,
-"win % on team": 0.3949,
+"previews": 207,
+"brought %": 0.6715,
+"leads %": 0.401,
+"win % on team": 0.4058,
 "mega %": 0.0,
-"turn 1": "Eruption 46%, Heat Wave 24%, Shadow Ball 18%"
+"turn 1": "Eruption 48%, Heat Wave 23%, Shadow Ball 17%"
 },
 {
 "pokemon": "Absol",
-"previews": 193,
-"brought %": 0.4041,
-"leads %": 0.228,
-"win % on team": 0.3679,
-"mega %": 0.0128,
-"turn 1": "Shadow Claw 28%, Close Combat 17%, Detect 14%"
+"previews": 204,
+"brought %": 0.4118,
+"leads %": 0.2304,
+"win % on team": 0.3529,
+"mega %": 0.0119,
+"turn 1": "Shadow Claw 26%, Close Combat 16%, Detect 13%"
 },
 {
-"pokemon": "Tinkaton",
-"previews": 188,
-"brought %": 0.5798,
-"leads %": 0.3617,
-"win % on team": 0.3989,
+"pokemon": "Araquanid",
+"previews": 199,
+"brought %": 0.5276,
+"leads %": 0.2362,
+"win % on team": 0.3819,
 "mega %": 0.0,
-"turn 1": "Fake Out 61%, Gigaton Hammer 20%, Play Rough 9%"
+"turn 1": "Liquidation 40%, Wide Guard 18%, Protect 12%"
 },
 {
 "pokemon": "Hydreigon",
-"previews": 186,
-"brought %": 0.6398,
-"leads %": 0.3118,
-"win % on team": 0.3548,
+"previews": 195,
+"brought %": 0.6462,
+"leads %": 0.3128,
+"win % on team": 0.3641,
 "mega %": 0.0,
-"turn 1": "Dark Pulse 28%, Snarl 25%, Earth Power 14%"
+"turn 1": "Dark Pulse 27%, Snarl 24%, Earth Power 14%"
+},
+{
+"pokemon": "Hippowdon",
+"previews": 195,
+"brought %": 0.7026,
+"leads %": 0.2872,
+"win % on team": 0.4256,
+"mega %": 0.0,
+"turn 1": "High Horsepower 23%, Yawn 23%, Protect 13%"
+},
+{
+"pokemon": "Krookodile",
+"previews": 194,
+"brought %": 0.6907,
+"leads %": 0.3093,
+"win % on team": 0.4536,
+"mega %": 0.0,
+"turn 1": "Knock Off 35%, High Horsepower 22%, Protect 14%"
+},
+{
+"pokemon": "Conkeldurr",
+"previews": 192,
+"brought %": 0.5573,
+"leads %": 0.099,
+"win % on team": 0.3021,
+"mega %": 0.0,
+"turn 1": "Protect 25%, Drain Punch 19%, Close Combat 12%"
+},
+{
+"pokemon": "Vivillon",
+"previews": 191,
+"brought %": 0.6126,
+"leads %": 0.3351,
+"win % on team": 0.4346,
+"mega %": 0.0,
+"turn 1": "Sleep Powder 47%, Protect 25%, Tailwind 12%"
 },
 {
 "pokemon": "Altaria",
-"previews": 186,
-"brought %": 0.4247,
-"leads %": 0.1774,
-"win % on team": 0.4086,
+"previews": 189,
+"brought %": 0.418,
+"leads %": 0.1746,
+"win % on team": 0.4127,
 "mega %": 0.6456,
 "turn 1": "Hyper Voice 38%, Tailwind 27%, Protect 19%"
 },
 {
-"pokemon": "Araquanid",
-"previews": 185,
-"brought %": 0.5297,
-"leads %": 0.2324,
-"win % on team": 0.3784,
-"mega %": 0.0,
-"turn 1": "Liquidation 38%, Wide Guard 19%, Protect 14%"
-},
-{
-"pokemon": "Vivillon",
-"previews": 183,
-"brought %": 0.6011,
-"leads %": 0.3333,
-"win % on team": 0.4372,
-"mega %": 0.0,
-"turn 1": "Sleep Powder 50%, Protect 25%, Tailwind 10%"
-},
-{
-"pokemon": "Conkeldurr",
-"previews": 183,
-"brought %": 0.5574,
-"leads %": 0.0874,
-"win % on team": 0.3005,
-"mega %": 0.0,
-"turn 1": "Protect 23%, Close Combat 15%, Drain Punch 15%"
-},
-{
-"pokemon": "Hippowdon",
-"previews": 182,
-"brought %": 0.7143,
-"leads %": 0.2912,
-"win % on team": 0.4396,
-"mega %": 0.0,
-"turn 1": "High Horsepower 24%, Yawn 24%, Protect 11%"
-},
-{
-"pokemon": "Krookodile",
-"previews": 180,
-"brought %": 0.7,
-"leads %": 0.3167,
-"win % on team": 0.4611,
-"mega %": 0.0,
-"turn 1": "Knock Off 37%, High Horsepower 23%, Protect 11%"
-},
-{
 "pokemon": "Gyarados",
-"previews": 171,
-"brought %": 0.5497,
-"leads %": 0.2632,
-"win % on team": 0.4269,
-"mega %": 0.2872,
-"turn 1": "Dragon Dance 29%, Protect 26%, Crunch 16%"
+"previews": 181,
+"brought %": 0.5525,
+"leads %": 0.2541,
+"win % on team": 0.4199,
+"mega %": 0.27,
+"turn 1": "Dragon Dance 28%, Protect 25%, Crunch 16%"
 },
 {
 "pokemon": "Porygon-Z",
-"previews": 163,
-"brought %": 0.5767,
-"leads %": 0.3313,
-"win % on team": 0.4601,
+"previews": 169,
+"brought %": 0.574,
+"leads %": 0.3373,
+"win % on team": 0.4615,
 "mega %": 0.0,
-"turn 1": "Tri Attack 20%, Protect 17%, Volt Switch 15%"
+"turn 1": "Tri Attack 19%, Protect 19%, Volt Switch 14%"
 },
 {
 "pokemon": "Gallade",
-"previews": 162,
-"brought %": 0.5617,
-"leads %": 0.3148,
-"win % on team": 0.4136,
-"mega %": 0.2527,
+"previews": 163,
+"brought %": 0.5644,
+"leads %": 0.319,
+"win % on team": 0.411,
+"mega %": 0.2609,
 "turn 1": "Psycho Cut 24%, Sacred Sword 22%, Protect 22%"
 },
 {
-"pokemon": "Chandelure",
-"previews": 161,
-"brought %": 0.5528,
-"leads %": 0.3106,
-"win % on team": 0.4161,
-"mega %": 0.3483,
-"turn 1": "Heat Wave 29%, Protect 19%, Trick Room 19%"
+"pokemon": "Empoleon",
+"previews": 152,
+"brought %": 0.6053,
+"leads %": 0.2763,
+"win % on team": 0.4474,
+"mega %": 0.0,
+"turn 1": "Yawn 25%, Protect 21%, Flash Cannon 18%"
 },
 {
 "pokemon": "Glaceon",
@@ -1041,13 +1050,13 @@
 "turn 1": "Blizzard 68%, Freeze-Dry 14%, Ice Beam 5%"
 },
 {
-"pokemon": "Empoleon",
-"previews": 149,
-"brought %": 0.5973,
-"leads %": 0.2752,
-"win % on team": 0.443,
-"mega %": 0.0,
-"turn 1": "Yawn 25%, Protect 21%, Flash Cannon 18%"
+"pokemon": "Beedrill",
+"previews": 143,
+"brought %": 0.6154,
+"leads %": 0.3706,
+"win % on team": 0.4406,
+"mega %": 0.875,
+"turn 1": "U-turn 30%, Protect 28%, Drill Run 21%"
 },
 {
 "pokemon": "Lycanroc-Dusk",
@@ -1059,22 +1068,22 @@
 "turn 1": "Rock Slide 35%, Accelerock 22%, Close Combat 13%"
 },
 {
-"pokemon": "Beedrill",
-"previews": 132,
-"brought %": 0.6212,
-"leads %": 0.3636,
-"win % on team": 0.4167,
-"mega %": 0.8659,
-"turn 1": "U-turn 33%, Protect 31%, Drill Run 18%"
-},
-{
 "pokemon": "Azumarill",
-"previews": 131,
-"brought %": 0.5878,
-"leads %": 0.1756,
-"win % on team": 0.3664,
+"previews": 133,
+"brought %": 0.5789,
+"leads %": 0.1729,
+"win % on team": 0.3759,
 "mega %": 0.0,
 "turn 1": "Belly Drum 54%, Protect 15%, Play Rough 15%"
+},
+{
+"pokemon": "Slowking-Galar",
+"previews": 131,
+"brought %": 0.7252,
+"leads %": 0.4962,
+"win % on team": 0.4504,
+"mega %": 0.0,
+"turn 1": "Trick Room 52%, Sludge Bomb 23%, Protect 10%"
 },
 {
 "pokemon": "Runerigus",
@@ -1086,6 +1095,15 @@
 "turn 1": "Trick Room 71%, Will-O-Wisp 16%, Poltergeist 9%"
 },
 {
+"pokemon": "Overqwil",
+"previews": 131,
+"brought %": 0.6412,
+"leads %": 0.3664,
+"win % on team": 0.5573,
+"mega %": 0.0,
+"turn 1": "Poison Jab 20%, Gunk Shot 11%, Throat Chop 11%"
+},
+{
 "pokemon": "Emboar",
 "previews": 131,
 "brought %": 0.542,
@@ -1095,49 +1113,49 @@
 "turn 1": "Bulk Up 39%, Flare Blitz 36%, Close Combat 7%"
 },
 {
-"pokemon": "Overqwil",
-"previews": 125,
-"brought %": 0.624,
-"leads %": 0.36,
-"win % on team": 0.56,
-"mega %": 0.0,
-"turn 1": "Poison Jab 21%, Gunk Shot 12%, Protect 9%"
-},
-{
-"pokemon": "Slowking-Galar",
-"previews": 121,
-"brought %": 0.7355,
-"leads %": 0.5207,
-"win % on team": 0.4545,
-"mega %": 0.0,
-"turn 1": "Trick Room 53%, Sludge Bomb 23%, Protect 9%"
+"pokemon": "Chesnaught",
+"previews": 117,
+"brought %": 0.4786,
+"leads %": 0.2479,
+"win % on team": 0.4188,
+"mega %": 0.75,
+"turn 1": "Iron Defense 25%, Belly Drum 25%, Drain Punch 12%"
 },
 {
 "pokemon": "Crabominable",
-"previews": 113,
-"brought %": 0.531,
-"leads %": 0.1239,
-"win % on team": 0.4867,
-"mega %": 0.8333,
-"turn 1": "Ice Hammer 30%, Protect 20%, Mach Punch 20%"
+"previews": 116,
+"brought %": 0.5345,
+"leads %": 0.1379,
+"win % on team": 0.4828,
+"mega %": 0.8387,
+"turn 1": "Protect 33%, Ice Hammer 25%, Mach Punch 17%"
 },
 {
 "pokemon": "Grapploct",
-"previews": 112,
-"brought %": 0.5357,
-"leads %": 0.0625,
-"win % on team": 0.4018,
+"previews": 114,
+"brought %": 0.5351,
+"leads %": 0.0614,
+"win % on team": 0.4123,
 "mega %": 0.0,
 "turn 1": "Storm Throw 100%"
 },
 {
-"pokemon": "Chesnaught",
+"pokemon": "Ditto",
+"previews": 113,
+"brought %": 0.6637,
+"leads %": 0.1681,
+"win % on team": 0.5133,
+"mega %": 0.0,
+"turn 1": "Moonblast 19%, Protect 19%, Fake Out 12%"
+},
+{
+"pokemon": "Abomasnow",
 "previews": 111,
-"brought %": 0.4955,
-"leads %": 0.2613,
-"win % on team": 0.4324,
-"mega %": 0.7455,
-"turn 1": "Iron Defense 25%, Belly Drum 25%, Drain Punch 12%"
+"brought %": 0.5676,
+"leads %": 0.2252,
+"win % on team": 0.3604,
+"mega %": 0.746,
+"turn 1": "Blizzard 41%, Aurora Veil 29%, Protect 12%"
 },
 {
 "pokemon": "Grafaiai",
@@ -1149,31 +1167,31 @@
 "turn 1": "Toxic 40%, Parting Shot 17%, Knock Off 7%"
 },
 {
-"pokemon": "Abomasnow",
-"previews": 106,
-"brought %": 0.5755,
-"leads %": 0.2358,
-"win % on team": 0.3679,
-"mega %": 0.7705,
-"turn 1": "Blizzard 41%, Aurora Veil 29%, Protect 12%"
-},
-{
 "pokemon": "Glalie",
-"previews": 105,
-"brought %": 0.6381,
-"leads %": 0.4857,
-"win % on team": 0.2476,
-"mega %": 0.7761,
-"turn 1": "Explosion 59%, Protect 20%, Earthquake 7%"
+"previews": 106,
+"brought %": 0.6415,
+"leads %": 0.4906,
+"win % on team": 0.2453,
+"mega %": 0.7794,
+"turn 1": "Explosion 58%, Protect 22%, Earthquake 7%"
 },
 {
 "pokemon": "Malamar",
-"previews": 103,
-"brought %": 0.6214,
-"leads %": 0.3592,
-"win % on team": 0.4272,
-"mega %": 0.3281,
-"turn 1": "Protect 24%, Skill Swap 24%, Superpower 24%"
+"previews": 104,
+"brought %": 0.625,
+"leads %": 0.3654,
+"win % on team": 0.4231,
+"mega %": 0.3385,
+"turn 1": "Superpower 27%, Protect 23%, Skill Swap 23%"
+},
+{
+"pokemon": "Rhyperior",
+"previews": 100,
+"brought %": 0.66,
+"leads %": 0.18,
+"win % on team": 0.33,
+"mega %": 0.0,
+"turn 1": "Protect 38%, Rock Wrecker 23%, Rock Slide 23%"
 },
 {
 "pokemon": "Jolteon",
@@ -1185,22 +1203,31 @@
 "turn 1": "Electroweb 28%, Discharge 25%, Detect 12%"
 },
 {
-"pokemon": "Rhyperior",
-"previews": 96,
-"brought %": 0.6562,
-"leads %": 0.1875,
-"win % on team": 0.3229,
-"mega %": 0.0,
-"turn 1": "Protect 38%, Rock Wrecker 23%, Rock Slide 23%"
+"pokemon": "Alakazam",
+"previews": 97,
+"brought %": 0.6186,
+"leads %": 0.4021,
+"win % on team": 0.2268,
+"mega %": 0.5167,
+"turn 1": "Expanding Force 36%, Dazzling Gleam 11%, Protect 11%"
 },
 {
-"pokemon": "Alakazam",
+"pokemon": "Snorlax",
 "previews": 93,
-"brought %": 0.6237,
-"leads %": 0.3978,
-"win % on team": 0.2151,
-"mega %": 0.5,
-"turn 1": "Expanding Force 35%, Dazzling Gleam 12%, Protect 12%"
+"brought %": 0.7634,
+"leads %": 0.2903,
+"win % on team": 0.3763,
+"mega %": 0.0,
+"turn 1": "Belly Drum 21%, Protect 12%, Stockpile 12%"
+},
+{
+"pokemon": "Oranguru",
+"previews": 91,
+"brought %": 0.7363,
+"leads %": 0.5385,
+"win % on team": 0.3187,
+"mega %": 0.0,
+"turn 1": "Trick Room 60%, Instruct 15%, Psychic 10%"
 },
 {
 "pokemon": "Luxray",
@@ -1212,22 +1239,22 @@
 "turn 1": "Protect 36%, Wild Charge 29%, Volt Switch 21%"
 },
 {
-"pokemon": "Snorlax",
-"previews": 88,
-"brought %": 0.7841,
-"leads %": 0.2841,
-"win % on team": 0.3977,
-"mega %": 0.0,
-"turn 1": "Belly Drum 22%, Protect 13%, Stockpile 13%"
-},
-{
 "pokemon": "Meowstic-F",
-"previews": 87,
-"brought %": 0.5287,
-"leads %": 0.4138,
-"win % on team": 0.3218,
+"previews": 89,
+"brought %": 0.5169,
+"leads %": 0.4045,
+"win % on team": 0.3146,
 "mega %": 0.7391,
 "turn 1": "Fake Out 52%, Expanding Force 31%, Protect 10%"
+},
+{
+"pokemon": "Pyroar",
+"previews": 88,
+"brought %": 0.5682,
+"leads %": 0.3068,
+"win % on team": 0.5455,
+"mega %": 0.96,
+"turn 1": "Heat Wave 52%, Protect 36%, Overheat 8%"
 },
 {
 "pokemon": "Vileplume",
@@ -1239,31 +1266,31 @@
 "turn 1": "Sleep Powder 62%, Leaf Storm 12%, Moonblast 12%"
 },
 {
-"pokemon": "Oranguru",
-"previews": 83,
-"brought %": 0.7108,
-"leads %": 0.506,
-"win % on team": 0.3133,
-"mega %": 0.0,
-"turn 1": "Trick Room 67%, Psychic 11%, Instruct 8%"
-},
-{
 "pokemon": "Kleavor",
-"previews": 82,
-"brought %": 0.5976,
-"leads %": 0.4146,
-"win % on team": 0.5488,
+"previews": 84,
+"brought %": 0.5833,
+"leads %": 0.4048,
+"win % on team": 0.5595,
 "mega %": 0.0,
 "turn 1": "Stone Axe 59%, X-Scissor 28%, Protect 10%"
 },
 {
-"pokemon": "Pyroar",
+"pokemon": "Heracross",
 "previews": 81,
 "brought %": 0.5679,
-"leads %": 0.2963,
-"win % on team": 0.5432,
-"mega %": 0.9565,
-"turn 1": "Heat Wave 48%, Protect 39%, Overheat 9%"
+"leads %": 0.2469,
+"win % on team": 0.2469,
+"mega %": 0.4565,
+"turn 1": "Protect 50%, Pin Missile 31%, Night Daze 12%"
+},
+{
+"pokemon": "Pincurchin",
+"previews": 78,
+"brought %": 0.5256,
+"leads %": 0.2051,
+"win % on team": 0.3718,
+"mega %": 0.0,
+"turn 1": "Rising Voltage 73%, Discharge 18%, Wild Charge 9%"
 },
 {
 "pokemon": "Virizion",
@@ -1275,15 +1302,6 @@
 "turn 1": "Stone Edge 32%, Horn Leech 23%, Swords Dance 9%"
 },
 {
-"pokemon": "Ditto",
-"previews": 76,
-"brought %": 0.7105,
-"leads %": 0.2105,
-"win % on team": 0.4605,
-"mega %": 0.0,
-"turn 1": "Fake Out 15%, Moonblast 15%, Protect 15%"
-},
-{
 "pokemon": "Arcanine",
 "previews": 76,
 "brought %": 0.6316,
@@ -1293,22 +1311,31 @@
 "turn 1": "Snarl 39%, Flare Blitz 30%, Will-O-Wisp 17%"
 },
 {
-"pokemon": "Heracross",
+"pokemon": "Hawlucha",
 "previews": 75,
-"brought %": 0.56,
-"leads %": 0.24,
-"win % on team": 0.2533,
-"mega %": 0.4524,
-"turn 1": "Protect 50%, Pin Missile 29%, Night Daze 14%"
+"brought %": 0.6533,
+"leads %": 0.3333,
+"win % on team": 0.4,
+"mega %": 0.3469,
+"turn 1": "Detect 25%, Close Combat 20%, Coaching 15%"
 },
 {
 "pokemon": "Weavile",
-"previews": 74,
-"brought %": 0.7432,
-"leads %": 0.4595,
-"win % on team": 0.2703,
+"previews": 75,
+"brought %": 0.7333,
+"leads %": 0.4533,
+"win % on team": 0.2667,
 "mega %": 0.0,
 "turn 1": "Fake Out 39%, Knock Off 13%, Triple Axel 13%"
+},
+{
+"pokemon": "Drampa",
+"previews": 74,
+"brought %": 0.3649,
+"leads %": 0.0946,
+"win % on team": 0.4054,
+"mega %": 0.4815,
+"turn 1": "Protect 50%, Energy Ball 17%, Shadow Ball 17%"
 },
 {
 "pokemon": "Houndstone",
@@ -1320,13 +1347,22 @@
 "turn 1": "Poltergeist 50%, Focus Blast 20%, Ally Switch 10%"
 },
 {
-"pokemon": "Hawlucha",
+"pokemon": "Alcremie",
 "previews": 72,
-"brought %": 0.6389,
-"leads %": 0.3194,
-"win % on team": 0.4167,
-"mega %": 0.3478,
-"turn 1": "Detect 22%, Close Combat 22%, Entrainment 11%"
+"brought %": 0.5694,
+"leads %": 0.3333,
+"win % on team": 0.375,
+"mega %": 0.0,
+"turn 1": "Decorate 50%, Helping Hand 25%, Light Screen 8%"
+},
+{
+"pokemon": "Dragalge",
+"previews": 72,
+"brought %": 0.5278,
+"leads %": 0.1806,
+"win % on team": 0.2917,
+"mega %": 0.5789,
+"turn 1": "Sludge Bomb 43%, Draco Meteor 29%, Toxic 29%"
 },
 {
 "pokemon": "Steelix",
@@ -1338,58 +1374,40 @@
 "turn 1": "Heavy Slam 46%, High Horsepower 23%, Protect 15%"
 },
 {
-"pokemon": "Drampa",
-"previews": 71,
-"brought %": 0.3662,
-"leads %": 0.0986,
-"win % on team": 0.4085,
-"mega %": 0.5,
-"turn 1": "Protect 50%, Energy Ball 17%, Shadow Ball 17%"
-},
-{
-"pokemon": "Dragalge",
-"previews": 69,
-"brought %": 0.5507,
-"leads %": 0.1884,
-"win % on team": 0.2754,
-"mega %": 0.5789,
-"turn 1": "Sludge Bomb 43%, Draco Meteor 29%, Toxic 29%"
-},
-{
-"pokemon": "Pincurchin",
-"previews": 68,
-"brought %": 0.5441,
-"leads %": 0.2059,
-"win % on team": 0.3529,
-"mega %": 0.0,
-"turn 1": "Rising Voltage 73%, Discharge 18%, Wild Charge 9%"
-},
-{
-"pokemon": "Alcremie",
-"previews": 68,
-"brought %": 0.5735,
-"leads %": 0.3529,
-"win % on team": 0.3676,
-"mega %": 0.0,
-"turn 1": "Decorate 50%, Helping Hand 25%, Light Screen 8%"
-},
-{
 "pokemon": "Ampharos",
-"previews": 68,
-"brought %": 0.4853,
-"leads %": 0.0882,
-"win % on team": 0.3529,
-"mega %": 0.697,
+"previews": 71,
+"brought %": 0.4789,
+"leads %": 0.0986,
+"win % on team": 0.3662,
+"mega %": 0.6765,
 "turn 1": "Volt Switch 25%, Thunderbolt 25%, Charge 25%"
 },
 {
 "pokemon": "Eelektross",
+"previews": 71,
+"brought %": 0.493,
+"leads %": 0.2113,
+"win % on team": 0.4225,
+"mega %": 0.6571,
+"turn 1": "Volt Switch 22%, Knock Off 11%, Giga Drain 11%"
+},
+{
+"pokemon": "Aggron",
+"previews": 70,
+"brought %": 0.5571,
+"leads %": 0.2714,
+"win % on team": 0.2143,
+"mega %": 0.8974,
+"turn 1": "Iron Defense 50%, Protect 22%, Body Press 11%"
+},
+{
+"pokemon": "Audino",
 "previews": 68,
-"brought %": 0.5,
-"leads %": 0.2059,
-"win % on team": 0.4118,
-"mega %": 0.6765,
-"turn 1": "Volt Switch 25%, Knock Off 12%, Giga Drain 12%"
+"brought %": 0.5294,
+"leads %": 0.4706,
+"win % on team": 0.3824,
+"mega %": 0.6944,
+"turn 1": "Trick Room 43%, Simple Beam 20%, Yawn 13%"
 },
 {
 "pokemon": "Feraligatr",
@@ -1401,13 +1419,13 @@
 "turn 1": "Slash 43%, Dragon Dance 43%, Protect 14%"
 },
 {
-"pokemon": "Audino",
+"pokemon": "Hydrapple",
 "previews": 65,
-"brought %": 0.5077,
-"leads %": 0.4462,
-"win % on team": 0.4,
-"mega %": 0.697,
-"turn 1": "Trick Room 41%, Simple Beam 22%, Yawn 15%"
+"brought %": 0.4923,
+"leads %": 0.1385,
+"win % on team": 0.3846,
+"mega %": 0.0,
+"turn 1": "Fickle Beam 43%, Earth Power 14%, Pollen Puff 14%"
 },
 {
 "pokemon": "Skeledirge",
@@ -1419,15 +1437,6 @@
 "turn 1": "Torch Song 27%, Heat Wave 20%, Flamethrower 13%"
 },
 {
-"pokemon": "Aggron",
-"previews": 65,
-"brought %": 0.5538,
-"leads %": 0.2615,
-"win % on team": 0.2,
-"mega %": 0.8889,
-"turn 1": "Iron Defense 50%, Protect 25%, Body Press 6%"
-},
-{
 "pokemon": "Spiritomb",
 "previews": 62,
 "brought %": 0.6935,
@@ -1437,13 +1446,13 @@
 "turn 1": "Trick Room 42%, Will-O-Wisp 23%, Snarl 15%"
 },
 {
-"pokemon": "Hydrapple",
-"previews": 61,
-"brought %": 0.4754,
-"leads %": 0.1475,
-"win % on team": 0.3934,
-"mega %": 0.0,
-"turn 1": "Fickle Beam 43%, Earth Power 14%, Pollen Puff 14%"
+"pokemon": "Medicham",
+"previews": 62,
+"brought %": 0.5323,
+"leads %": 0.3226,
+"win % on team": 0.2419,
+"mega %": 0.1818,
+"turn 1": "Skill Swap 36%, Fake Out 21%, Close Combat 7%"
 },
 {
 "pokemon": "Banette",
@@ -1455,6 +1464,24 @@
 "turn 1": "Will-O-Wisp 23%, Swagger 18%, Destiny Bond 9%"
 },
 {
+"pokemon": "Bellibolt",
+"previews": 61,
+"brought %": 0.6885,
+"leads %": 0.2623,
+"win % on team": 0.3115,
+"mega %": 0.0,
+"turn 1": "Thunderbolt 29%, Soak 21%, Acid Spray 21%"
+},
+{
+"pokemon": "Goodra-Hisui",
+"previews": 61,
+"brought %": 0.7377,
+"leads %": 0.1967,
+"win % on team": 0.3934,
+"mega %": 0.0,
+"turn 1": "Earthquake 20%, Heavy Slam 20%, Draco Meteor 20%"
+},
+{
 "pokemon": "Decidueye-Hisui",
 "previews": 60,
 "brought %": 0.7,
@@ -1464,22 +1491,13 @@
 "turn 1": "Triple Arrows 60%, Knock Off 20%, Leaf Blade 20%"
 },
 {
-"pokemon": "Medicham",
-"previews": 57,
-"brought %": 0.5088,
-"leads %": 0.2982,
-"win % on team": 0.193,
-"mega %": 0.2069,
-"turn 1": "Skill Swap 45%, Fake Out 18%, Close Combat 9%"
-},
-{
-"pokemon": "Goodra-Hisui",
-"previews": 57,
-"brought %": 0.7193,
-"leads %": 0.193,
-"win % on team": 0.4211,
+"pokemon": "Ninetales",
+"previews": 58,
+"brought %": 0.6207,
+"leads %": 0.3621,
+"win % on team": 0.4138,
 "mega %": 0.0,
-"turn 1": "Earthquake 22%, Heavy Slam 22%, Dragon Tail 11%"
+"turn 1": "Heat Wave 78%, Overheat 11%, Weather Ball 11%"
 },
 {
 "pokemon": "Mr. Mime",
@@ -1500,24 +1518,6 @@
 "turn 1": "Aqua Cutter 50%, Ceaseless Edge 33%, Flip Turn 17%"
 },
 {
-"pokemon": "Bellibolt",
-"previews": 55,
-"brought %": 0.6909,
-"leads %": 0.2545,
-"win % on team": 0.3455,
-"mega %": 0.0,
-"turn 1": "Thunderbolt 33%, Soak 25%, Parabolic Charge 17%"
-},
-{
-"pokemon": "Ninetales",
-"previews": 54,
-"brought %": 0.6667,
-"leads %": 0.3889,
-"win % on team": 0.4074,
-"mega %": 0.0,
-"turn 1": "Heat Wave 78%, Overheat 11%, Weather Ball 11%"
-},
-{
 "pokemon": "Skarmory",
 "previews": 54,
 "brought %": 0.6667,
@@ -1536,6 +1536,24 @@
 "turn 1": "Earthquake 25%, Earth Power 17%, Protect 17%"
 },
 {
+"pokemon": "Serperior",
+"previews": 53,
+"brought %": 0.5094,
+"leads %": 0.283,
+"win % on team": 0.2453,
+"mega %": 0.0,
+"turn 1": "Glare 36%, Protect 27%, Leaf Storm 18%"
+},
+{
+"pokemon": "Infernape",
+"previews": 51,
+"brought %": 0.7255,
+"leads %": 0.5294,
+"win % on team": 0.4118,
+"mega %": 0.0,
+"turn 1": "Fake Out 58%, Heat Wave 15%, Aura Sphere 8%"
+},
+{
 "pokemon": "Tauros-Paldea-Aqua",
 "previews": 50,
 "brought %": 0.58,
@@ -1545,6 +1563,15 @@
 "turn 1": "Liquidation 29%, Surf 29%, Raging Bull 29%"
 },
 {
+"pokemon": "Noivern",
+"previews": 50,
+"brought %": 0.48,
+"leads %": 0.36,
+"win % on team": 0.3,
+"mega %": 0.0,
+"turn 1": "Tailwind 57%, Taunt 14%, Shadow Claw 7%"
+},
+{
 "pokemon": "Meowstic",
 "previews": 49,
 "brought %": 0.7347,
@@ -1552,24 +1579,6 @@
 "win % on team": 0.449,
 "mega %": 0.0,
 "turn 1": "Fake Out 27%, Reflect 15%, Thunder Wave 8%"
-},
-{
-"pokemon": "Serperior",
-"previews": 49,
-"brought %": 0.5306,
-"leads %": 0.2857,
-"win % on team": 0.2653,
-"mega %": 0.0,
-"turn 1": "Glare 40%, Protect 30%, Leaf Storm 20%"
-},
-{
-"pokemon": "Infernape",
-"previews": 49,
-"brought %": 0.7143,
-"leads %": 0.5102,
-"win % on team": 0.4286,
-"mega %": 0.0,
-"turn 1": "Fake Out 54%, Heat Wave 17%, Aura Sphere 8%"
 },
 {
 "pokemon": "Slowbro",
@@ -1617,6 +1626,15 @@
 "turn 1": "Fake Out 67%, Drain Punch 11%, Power Whip 6%"
 },
 {
+"pokemon": "Heliolisk",
+"previews": 42,
+"brought %": 0.5952,
+"leads %": 0.3333,
+"win % on team": 0.3333,
+"mega %": 0.0,
+"turn 1": "Glare 27%, Volt Switch 18%, Thunderbolt 9%"
+},
+{
 "pokemon": "Pikachu",
 "previews": 42,
 "brought %": 0.5238,
@@ -1635,6 +1653,24 @@
 "turn 1": "Trick Room 64%, Protect 18%, Focus Blast 5%"
 },
 {
+"pokemon": "Cofagrigus",
+"previews": 39,
+"brought %": 0.641,
+"leads %": 0.5128,
+"win % on team": 0.4359,
+"mega %": 0.0,
+"turn 1": "Trick Room 67%, Shadow Ball 6%, Hex 6%"
+},
+{
+"pokemon": "Garganacl",
+"previews": 39,
+"brought %": 0.7692,
+"leads %": 0.2308,
+"win % on team": 0.3846,
+"mega %": 0.0,
+"turn 1": "Salt Cure 29%, Explosion 29%, Wide Guard 14%"
+},
+{
 "pokemon": "Wyrdeer",
 "previews": 39,
 "brought %": 0.7692,
@@ -1644,22 +1680,58 @@
 "turn 1": "Trick Room 56%, Psyshield Bash 19%, Expanding Force 6%"
 },
 {
-"pokemon": "Garganacl",
-"previews": 37,
-"brought %": 0.7568,
-"leads %": 0.2432,
-"win % on team": 0.4054,
-"mega %": 0.0,
-"turn 1": "Salt Cure 29%, Explosion 29%, Wide Guard 14%"
+"pokemon": "Barbaracle",
+"previews": 38,
+"brought %": 0.5789,
+"leads %": 0.2632,
+"win % on team": 0.4211,
+"mega %": 0.7273,
+"turn 1": "Shell Smash 43%, Protect 29%, Rock Slide 14%"
 },
 {
 "pokemon": "Liepard",
-"previews": 36,
-"brought %": 0.6944,
-"leads %": 0.5278,
-"win % on team": 0.5,
+"previews": 38,
+"brought %": 0.7105,
+"leads %": 0.5526,
+"win % on team": 0.4737,
 "mega %": 0.0,
-"turn 1": "Fake Out 84%, Charm 5%, Foul Play 5%"
+"turn 1": "Fake Out 76%, Charm 5%, Foul Play 5%"
+},
+{
+"pokemon": "Manectric",
+"previews": 36,
+"brought %": 0.5,
+"leads %": 0.3056,
+"win % on team": 0.25,
+"mega %": 0.6111,
+"turn 1": "Snarl 27%, Volt Switch 18%, Thunderbolt 18%"
+},
+{
+"pokemon": "Ariados",
+"previews": 36,
+"brought %": 0.5,
+"leads %": 0.3056,
+"win % on team": 0.3056,
+"mega %": 0.0,
+"turn 1": "Rage Powder 40%, Protect 30%, Acid Spray 10%"
+},
+{
+"pokemon": "Grumpig",
+"previews": 36,
+"brought %": 0.5833,
+"leads %": 0.4167,
+"win % on team": 0.3056,
+"mega %": 0.0,
+"turn 1": "Snarl 30%, Trick Room 20%, Earth Power 10%"
+},
+{
+"pokemon": "Emolga",
+"previews": 35,
+"brought %": 0.6,
+"leads %": 0.4571,
+"win % on team": 0.3429,
+"mega %": 0.0,
+"turn 1": "Tailwind 64%, Nuzzle 18%, Thunderbolt 9%"
 },
 {
 "pokemon": "Persian-Alola",
@@ -1671,31 +1743,22 @@
 "turn 1": "Fake Out 44%, Parting Shot 12%, Icy Wind 12%"
 },
 {
-"pokemon": "Barbaracle",
-"previews": 35,
-"brought %": 0.5714,
-"leads %": 0.2286,
-"win % on team": 0.4,
-"mega %": 0.7,
-"turn 1": "Shell Smash 40%, Rock Slide 20%, Close Combat 20%"
-},
-{
-"pokemon": "Noivern",
+"pokemon": "Chimecho",
 "previews": 34,
 "brought %": 0.4706,
-"leads %": 0.3235,
-"win % on team": 0.3529,
-"mega %": 0.0,
-"turn 1": "Tailwind 40%, Taunt 20%, Shadow Claw 10%"
+"leads %": 0.2353,
+"win % on team": 0.4412,
+"mega %": 0.6875,
+"turn 1": "Cosmic Power 71%, Trick Room 29%"
 },
 {
-"pokemon": "Ariados",
+"pokemon": "Quaquaval",
 "previews": 34,
-"brought %": 0.5,
-"leads %": 0.2941,
-"win % on team": 0.3235,
+"brought %": 0.3824,
+"leads %": 0.0294,
+"win % on team": 0.2941,
 "mega %": 0.0,
-"turn 1": "Rage Powder 33%, Protect 33%, Acid Spray 11%"
+"turn 1": "Aqua Step 100%"
 },
 {
 "pokemon": "Lycanroc",
@@ -1716,67 +1779,13 @@
 "turn 1": "Heat Wave 50%, Nasty Plot 25%, Protect 25%"
 },
 {
-"pokemon": "Heliolisk",
+"pokemon": "Sirfetch\u2019d",
 "previews": 33,
-"brought %": 0.697,
-"leads %": 0.4242,
-"win % on team": 0.1818,
+"brought %": 0.5455,
+"leads %": 0.1818,
+"win % on team": 0.3939,
 "mega %": 0.0,
-"turn 1": "Glare 27%, Volt Switch 18%, Thunderbolt 9%"
-},
-{
-"pokemon": "Chimecho",
-"previews": 33,
-"brought %": 0.4545,
-"leads %": 0.2121,
-"win % on team": 0.4545,
-"mega %": 0.6667,
-"turn 1": "Cosmic Power 67%, Trick Room 33%"
-},
-{
-"pokemon": "Cofagrigus",
-"previews": 33,
-"brought %": 0.697,
-"leads %": 0.5455,
-"win % on team": 0.4242,
-"mega %": 0.0,
-"turn 1": "Trick Room 65%, Shadow Ball 6%, Hex 6%"
-},
-{
-"pokemon": "Manectric",
-"previews": 33,
-"brought %": 0.5152,
-"leads %": 0.303,
-"win % on team": 0.2424,
-"mega %": 0.5882,
-"turn 1": "Snarl 30%, Volt Switch 20%, Protect 20%"
-},
-{
-"pokemon": "Quaquaval",
-"previews": 33,
-"brought %": 0.3939,
-"leads %": 0.0303,
-"win % on team": 0.303,
-"mega %": 0.0,
-"turn 1": "Aqua Step 100%"
-},
-{
-"pokemon": "Grumpig",
-"previews": 33,
-"brought %": 0.6061,
-"leads %": 0.4242,
-"win % on team": 0.303,
-"mega %": 0.0,
-"turn 1": "Snarl 30%, Trick Room 20%, Earth Power 10%"
-},
-{
-"pokemon": "Emolga",
-"previews": 32,
-"brought %": 0.5938,
-"leads %": 0.4375,
-"win % on team": 0.3125,
-"mega %": 0.0,
-"turn 1": "Tailwind 60%, Nuzzle 20%, Thunderbolt 10%"
+"turn 1": "First Impression 50%, Detect 25%, Close Combat 25%"
 },
 {
 "pokemon": "Raichu-Alola",
@@ -1788,6 +1797,15 @@
 "turn 1": "Psychic Terrain 31%, Rain Dance 23%, Volt Switch 15%"
 },
 {
+"pokemon": "Toxicroak",
+"previews": 32,
+"brought %": 0.5625,
+"leads %": 0.2812,
+"win % on team": 0.375,
+"mega %": 0.0,
+"turn 1": "Fake Out 43%, Knock Off 29%, Earthquake 14%"
+},
+{
 "pokemon": "Arbok",
 "previews": 31,
 "brought %": 0.7097,
@@ -1797,13 +1815,22 @@
 "turn 1": "Gunk Shot 71%, Knock Off 21%, Stomping Tantrum 7%"
 },
 {
-"pokemon": "Sirfetch\u2019d",
+"pokemon": "Trevenant",
 "previews": 31,
-"brought %": 0.5161,
-"leads %": 0.1613,
-"win % on team": 0.4194,
+"brought %": 0.6774,
+"leads %": 0.2581,
+"win % on team": 0.2581,
 "mega %": 0.0,
-"turn 1": "First Impression 67%, Detect 33%"
+"turn 1": "Leech Seed 25%, Trick Room 25%, Shadow Claw 25%"
+},
+{
+"pokemon": "Mr. Rime",
+"previews": 30,
+"brought %": 0.7333,
+"leads %": 0.5,
+"win % on team": 0.3,
+"mega %": 0.0,
+"turn 1": "Fake Out 27%, Trick Room 27%, Role Play 27%"
 },
 {
 "pokemon": "Vaporeon",
