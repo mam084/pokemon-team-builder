@@ -16,6 +16,10 @@ intervals are about +-1.3 points, too wide to see the half-point changes a build
 
 Each week is saved to .cache/pooled_builder_lab/ as it finishes, so a run that stops can resume.
 Result (Reg M-C, Dec 3 2026): no ranking rule beat the shipped builds; see docs/experiments.md.
+
+The "clean edge" variants are Hidden gems with the builder's edge bonus read from src/gem_edges.py, fitted
+on the replays before each week's cut (as labs/gem_edge_lab.py does). With no saved match model for the
+regulation (a new one), the variants that need it (win chance, rating) are skipped.
 """
 import copy
 import pickle
@@ -30,6 +34,7 @@ import numpy as np
 
 import labs.offmeta_lab as OFF
 import src.builder as B
+import src.gem_edges as G
 from src import team_rating as R
 from src.builder import build_teams
 from src.cooccurrence import Cooccurrence
@@ -76,6 +81,7 @@ def setup(cut: str):
     for n in usage.team_sheet_usage(dex):
         name_of.setdefault(root(n), n)
     share = {root(n): v for n, v in usage.team_sheet_usage(dex).items()}
+    usage.clean_edges = G.fit(G.games(before, dex))["edges"]   # pre-cut only, shipped C
     games = []
     for r in after:
         if r.get("forfeit"):
@@ -118,6 +124,23 @@ def pick_by(mode, key, pool=9, keep=3):
     return f
 
 
+def clean_edge(mode, weight):
+    """build_teams with EDGE_WEIGHT = weight and the edge read from the pre-cut clean edges."""
+    def f(core, dex, usage, ctx):
+        clean = usage.clean_edges
+
+        def edge(pset, dex_, usage_):
+            s = dex_.get_species(pset.species)
+            return clean.get(dex_.sheet_id(s), 0.0) if s is not None else 0.0
+        old = B.EDGE_WEIGHT, B._edge
+        B.EDGE_WEIGHT, B._edge = weight, edge
+        try:
+            return build_teams(core, dex, usage, mode=mode)
+        finally:
+            B.EDGE_WEIGHT, B._edge = old
+    return f
+
+
 def chance(t, dex, usage, ctx):
     return R.learned_vs_meta(t.sets, dex, usage, ctx["model"], ctx["sides"], ctx["weights"])
 
@@ -141,7 +164,12 @@ VARIANTS = [
     ("hidden: first 3 of 9 by fit", "hidden", pick_by("hidden", fit_only)),
     ("off-meta", "neutral", plain("neutral")),
     ("off-meta: best 3 of 9 by win chance", "neutral", pick_by("neutral", chance)),
+    ("hidden: clean edge 2", "hidden", clean_edge("hidden", 2.0)),
+    ("hidden: clean edge 5", "hidden", clean_edge("hidden", 5.0)),
+    ("hidden: clean edge 10", "hidden", clean_edge("hidden", 10.0)),
 ]
+NEEDS_MODEL = {"hidden: best 3 of 9 by win chance", "hidden: best 3 of 9 by rating",
+               "off-meta: best 3 of 9 by win chance"}
 
 
 def slope(x, y):
@@ -153,6 +181,9 @@ def slope(x, y):
 def main(cuts=CUTS, variants=VARIANTS, boot=1000, only_buckets=None):
     saved = load_model(CURRENT.regulation)
     ref = R.load_reference(CURRENT.regulation)
+    if saved is None or ref is None:   # a new regulation: no learned match model yet
+        print(f"no match model for {CURRENT.regulation}: skipping {', '.join(sorted(NEEDS_MODEL))}")
+        variants = [v for v in variants if v[0] not in NEEDS_MODEL]
     rows = defaultdict(list)    # label -> [(cluster, x, y, bucket)]
     t0 = time.time()
     for cut in cuts:
@@ -164,9 +195,12 @@ def main(cuts=CUTS, variants=VARIANTS, boot=1000, only_buckets=None):
             continue
         week = defaultdict(list)
         dex, usage, root, name_of, share, games, cores = setup(cut)
-        model, n_tr = precut_match_model(cut, saved)
-        sides, weights = R.meta_sides(build_archetypes(usage, dex, team_size=6), usage, dex)
-        ctx = {"model": model, "sides": sides, "weights": weights, "ref": ref}
+        if saved is not None and ref is not None:
+            model, n_tr = precut_match_model(cut, saved)
+            sides, weights = R.meta_sides(build_archetypes(usage, dex, team_size=6), usage, dex)
+            ctx = {"model": model, "sides": sides, "weights": weights, "ref": ref}
+        else:
+            ctx, n_tr = {}, 0
         print(f"{cut}: {len(games)} team-games, {len(cores)} cores, match model on {n_tr} pre-cut matches "
               f"[{time.time() - t0:.0f}s]", flush=True)
         core_set = set(cores)

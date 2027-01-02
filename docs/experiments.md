@@ -748,6 +748,16 @@ held-out log loss by +0.0010 (95% +0.0004 to +0.0016) over per-Pokémon edges, a
 (Golisopod into sun and rain, Basculegion and Archaludon into rain, Sneasler into Trick Room); nothing yet
 for rare ones.
 
+**Re-run on Reg M-D (Dec 31, 2026).** Log loss (fit before Dec 24, shipped C = 0.001, test Dec 24-30): gain over
+ratings alone +0.0014 (95% +0.0006 to +0.0021) on all 51,989 games, +0.0012 (+0.0004 to +0.0022) on the
+37,776 with a Pokémon under 3%. Builder (`labs/pooled_builder_lab.py --cuts 2026-12-10,2026-12-17,2026-12-24`,
+edges refitted before each cut; no Reg M-D match model yet, so the win-chance variants were skipped), clean
+edge vs plain Hidden gems, paired difference in points per shared Pokémon (90%): weight 2 -0.17 (-0.58 to
++0.27), 5 -0.09 (-0.71 to +0.53), 10 -0.34 (-1.15 to +0.51) over all cores; on cores under 3%, 2 -0.02
+(-0.64 to +0.58), 5 +0.25 (-0.50 to +1.04), 10 +1.05 (+0.08 to +2.14). The edges now predict held-out games,
+but no weight beats no edge over all cores, and weight 10 helps rare cores but costs common ones (-0.45,
+-1.31 to +0.41). That is one of six comparisons, so it may be chance. `EDGE_WEIGHT` stays 0.
+
 ## A sharper builder test, and ranking gem teams by the win model (`labs/pooled_builder_lab.py`, Dec 3, not shipped)
 
 The one-week per-game test (*Off-meta cores*) gives each variant its own interval, about +-1.3 points: too
