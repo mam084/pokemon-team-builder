@@ -1,0 +1,273 @@
+{
+ "regulation": "regmd",
+ "cut": "2026-12-30",
+ "test_dates": [
+  "2026-12-30",
+  "2027-01-02"
+ ],
+ "reference_teams": 1122,
+ "best_real_team": 0.6029,
+ "held_out_teams": 523,
+ "changed_share": 0.0096,
+ "ranking": {
+  "without bounds": {
+   "spearman": 0.1482,
+   "quarters": [
+    {
+     "predicted": 0.4251,
+     "actual": 0.4229,
+     "teams": 131,
+     "games": 577
+    },
+    {
+     "predicted": 0.4702,
+     "actual": 0.5064,
+     "teams": 131,
+     "games": 622
+    },
+    {
+     "predicted": 0.4956,
+     "actual": 0.504,
+     "teams": 131,
+     "games": 629
+    },
+    {
+     "predicted": 0.5296,
+     "actual": 0.5328,
+     "teams": 130,
+     "games": 640
+    }
+   ],
+   "max": 0.594
+  },
+  "with bounds": {
+   "spearman": 0.1481,
+   "quarters": [
+    {
+     "predicted": 0.4252,
+     "actual": 0.4229,
+     "teams": 131,
+     "games": 577
+    },
+    {
+     "predicted": 0.4702,
+     "actual": 0.5064,
+     "teams": 131,
+     "games": 622
+    },
+    {
+     "predicted": 0.4956,
+     "actual": 0.504,
+     "teams": 131,
+     "games": 629
+    },
+    {
+     "predicted": 0.5296,
+     "actual": 0.5328,
+     "teams": 130,
+     "games": 640
+    }
+   ],
+   "max": 0.594
+  }
+ },
+ "objective": {
+  "teams": 523,
+  "win chance": {
+   "spearman": 0.1481,
+   "quarters": [
+    {
+     "predicted": 0.4252,
+     "actual": 0.4229,
+     "teams": 131,
+     "games": 577
+    },
+    {
+     "predicted": 0.4702,
+     "actual": 0.5064,
+     "teams": 131,
+     "games": 622
+    },
+    {
+     "predicted": 0.4956,
+     "actual": 0.504,
+     "teams": 131,
+     "games": 629
+    },
+    {
+     "predicted": 0.5296,
+     "actual": 0.5328,
+     "teams": 130,
+     "games": 640
+    }
+   ]
+  },
+  "team score": {
+   "spearman": 0.1914,
+   "quarters": [
+    {
+     "predicted": -4.5371,
+     "actual": 0.4184,
+     "teams": 131,
+     "games": 533
+    },
+    {
+     "predicted": -1.0493,
+     "actual": 0.4635,
+     "teams": 131,
+     "games": 617
+    },
+    {
+     "predicted": 0.482,
+     "actual": 0.5399,
+     "teams": 131,
+     "games": 639
+    },
+    {
+     "predicted": 1.5234,
+     "actual": 0.5346,
+     "teams": 130,
+     "games": 679
+    }
+   ]
+  },
+  "gain_ci": [
+   -0.017,
+   0.1099
+  ]
+ },
+ "search": [
+  {
+   "start": "Snow (Rillaboom + Sneasler)",
+   "without bounds": {
+    "from": 0.4364,
+    "to": 0.6734,
+    "swaps": 6,
+    "team": [
+     "Flareon",
+     "Dragonite",
+     "Sylveon",
+     "Hippowdon",
+     "Kangaskhan",
+     "Cinderace"
+    ]
+   },
+   "with bounds": {
+    "from": 0.4364,
+    "to": 0.6029,
+    "swaps": 4,
+    "team": [
+     "Basculegion-M",
+     "Sneasler",
+     "Sylveon",
+     "Primarina",
+     "Kangaskhan",
+     "Cinderace"
+    ]
+   },
+   "team score": {
+    "from": 37,
+    "to": 98,
+    "win": 0.574,
+    "swaps": 6,
+    "team": [
+     "Rillaboom",
+     "Sylveon",
+     "Kingambit",
+     "Arcanine-Hisui",
+     "Staraptor",
+     "Raichu"
+    ],
+    "real_5of6": 2
+   }
+  },
+  {
+   "start": "Goodstuffs (Sneasler + Rillaboom)",
+   "without bounds": {
+    "from": 0.5166,
+    "to": 0.6712,
+    "swaps": 6,
+    "team": [
+     "Sylveon",
+     "Hippowdon",
+     "Cinderace",
+     "Flareon",
+     "Scizor",
+     "Kangaskhan"
+    ]
+   },
+   "with bounds": {
+    "from": 0.5166,
+    "to": 0.6029,
+    "swaps": 3,
+    "team": [
+     "Incineroar",
+     "Rillaboom",
+     "Cinderace",
+     "Basculegion-M",
+     "Kingambit",
+     "Kangaskhan"
+    ]
+   },
+   "team score": {
+    "from": 18,
+    "to": 99,
+    "win": 0.5685,
+    "swaps": 3,
+    "team": [
+     "Sneasler",
+     "Raichu",
+     "Sylveon",
+     "Basculegion-M",
+     "Kingambit",
+     "Salamence"
+    ],
+    "real_5of6": 47
+   }
+  },
+  {
+   "start": "Sun + Tailwind (Whimsicott + Regidrago)",
+   "without bounds": {
+    "from": 0.498,
+    "to": 0.6712,
+    "swaps": 6,
+    "team": [
+     "Cinderace",
+     "Scizor",
+     "Sylveon",
+     "Kangaskhan",
+     "Hippowdon",
+     "Flareon"
+    ]
+   },
+   "with bounds": {
+    "from": 0.498,
+    "to": 0.6029,
+    "swaps": 3,
+    "team": [
+     "Cinderace",
+     "Kingambit",
+     "Sylveon",
+     "Charizard",
+     "Rillaboom",
+     "Basculegion-M"
+    ]
+   },
+   "team score": {
+    "from": 60,
+    "to": 86,
+    "win": 0.5064,
+    "swaps": 1,
+    "team": [
+     "Whimsicott",
+     "Regidrago",
+     "Sneasler",
+     "Charizard",
+     "Kingambit",
+     "Basculegion-M"
+    ],
+    "real_5of6": 37
+   }
+  }
+ ]
+}

@@ -1,0 +1,1365 @@
+{
+ "regulation": "regmd",
+ "matches": 4549,
+ "train_matches": 3416,
+ "test_matches": 1133,
+ "test_dates": [
+  "2026-12-30",
+  "2027-01-02"
+ ],
+ "settings": {
+  "C": 0.001,
+  "shrink": 0.5,
+  "cv_log_loss": 0.67842,
+  "species_effects": true,
+  "cv_without_species": 0.67937,
+  "cv_with_species": 0.67842,
+  "elo_k": 32.0,
+  "elo_new_boost": 1.0
+ },
+ "test": {
+  "learned model (skill + team)": {
+   "accuracy": 0.5772,
+   "log_loss": 0.6675,
+   "brier": 0.2376,
+   "auc": 0.6215
+  },
+  "player skill only": {
+   "accuracy": 0.5693,
+   "log_loss": 0.6708,
+   "brier": 0.239,
+   "auc": 0.6148
+  },
+  "team only": {
+   "accuracy": 0.5481,
+   "log_loss": 0.688,
+   "brier": 0.2474,
+   "auc": 0.5643
+  },
+  "damage-calc matchup score": {
+   "accuracy": 0.5234,
+   "log_loss": 0.691,
+   "brier": 0.2489,
+   "auc": 0.532
+  },
+  "popularity only": {
+   "accuracy": 0.5278,
+   "log_loss": 0.6916,
+   "brier": 0.2492,
+   "auc": 0.5318
+  },
+  "coin flip": {
+   "accuracy": 0.5,
+   "log_loss": 0.6931,
+   "brier": 0.25,
+   "auc": 0.5
+  }
+ },
+ "gain_ci95": {
+  "team beyond skill": [
+   -0.00544,
+   0.01204
+  ],
+  "learned vs damage-calc score": [
+   0.01239,
+   0.03544
+  ]
+ },
+ "calibration": [
+  {
+   "predicted": 0.354,
+   "actual": 0.348,
+   "matches": 227
+  },
+  {
+   "predicted": 0.448,
+   "actual": 0.476,
+   "matches": 227
+  },
+  {
+   "predicted": 0.505,
+   "actual": 0.498,
+   "matches": 227
+  },
+  {
+   "predicted": 0.561,
+   "actual": 0.571,
+   "matches": 226
+  },
+  {
+   "predicted": 0.659,
+   "actual": 0.668,
+   "matches": 226
+  }
+ ],
+ "model": {
+  "features": [
+   "skill (Glicko)",
+   "skill (Elo)",
+   "experience",
+   "matchup score",
+   "bring-4 score",
+   "best damage (mean %)",
+   "OHKOs",
+   "2HKOs",
+   "outspeeds (share)",
+   "base speed (mean)",
+   "bulk (mean)",
+   "tool: Fake Out",
+   "tool: Intimidate",
+   "tool: Tailwind",
+   "tool: Trick Room",
+   "tool: Reflect",
+   "tool: Light Screen",
+   "tool: Redirection",
+   "tool: Sleep",
+   "tool: Taunt",
+   "tool: Encore",
+   "tool: Helping Hand",
+   "tool: Speed drops",
+   "tool: Paralysis",
+   "tool: Burn",
+   "tool: Priority attack",
+   "tool: Weather",
+   "tool: Terrain",
+   "tool: Setup",
+   "tool: Recovery",
+   "Trick Room x slow team",
+   "Tailwind x fast team"
+  ],
+  "species": [
+   "aegislash",
+   "aerodactyl",
+   "altaria",
+   "annihilape",
+   "arcaninehisui",
+   "archaludon",
+   "armarouge",
+   "basculegion",
+   "baxcalibur",
+   "blastoise",
+   "blaziken",
+   "camerupt",
+   "ceruledge",
+   "charizard",
+   "clefable",
+   "cobalion",
+   "corviknight",
+   "delphox",
+   "dondozo",
+   "dragapult",
+   "dragonite",
+   "excadrill",
+   "farigiraf",
+   "flamigo",
+   "floetteeternal",
+   "froslass",
+   "garchomp",
+   "gardevoir",
+   "gengar",
+   "gholdengo",
+   "glimmora",
+   "gliscor",
+   "golisopod",
+   "golurk",
+   "greninja",
+   "grimmsnarl",
+   "gyarados",
+   "hatterene",
+   "heatran",
+   "hippowdon",
+   "incineroar",
+   "indeedee",
+   "kangaskhan",
+   "kingambit",
+   "kommoo",
+   "latias",
+   "latios",
+   "lucario",
+   "lycanrocdusk",
+   "mamoswine",
+   "maushold",
+   "mawile",
+   "meganium",
+   "meowscarada",
+   "metagross",
+   "milotic",
+   "mimikyu",
+   "ninetalesalola",
+   "pelipper",
+   "politoed",
+   "primarina",
+   "raichu",
+   "regice",
+   "regidrago",
+   "regieleki",
+   "registeel",
+   "rhyperior",
+   "rillaboom",
+   "rotomwash",
+   "sableye",
+   "salamence",
+   "sceptile",
+   "scizor",
+   "scovillain",
+   "scrafty",
+   "sinistcha",
+   "sneasler",
+   "snorlax",
+   "staraptor",
+   "swampert",
+   "sylveon",
+   "talonflame",
+   "tatsugiri",
+   "terrakion",
+   "torkoal",
+   "toxapex",
+   "tsareena",
+   "typhlosionhisui",
+   "tyranitar",
+   "venusaur",
+   "vivillon",
+   "volcarona",
+   "whimsicott",
+   "zoroarkhisui"
+  ],
+  "coef": [
+   0.366929,
+   0.385645,
+   0.035857,
+   0.056,
+   0.02605,
+   0.256943,
+   0.069755,
+   0.045724,
+   0.013751,
+   -0.000539,
+   0.098464,
+   0.029262,
+   -0.0023,
+   -0.029143,
+   -0.016189,
+   0.007588,
+   -0.030118,
+   0.077669,
+   0.055205,
+   -0.067206,
+   0.026142,
+   -0.002192,
+   0.051845,
+   -0.367645,
+   0.101346,
+   0.056848,
+   0.053899,
+   -0.049113,
+   0.061892,
+   0.00196,
+   -0.055166,
+   0.049571,
+   -0.019215,
+   0.061298,
+   -0.091409,
+   0.005841,
+   0.018701,
+   0.007481,
+   0.068191,
+   0.026128,
+   -0.05163,
+   -0.030026,
+   0.075738,
+   0.059319,
+   -0.033296,
+   0.018483,
+   -0.073566,
+   -0.022787,
+   -0.037985,
+   -0.002431,
+   -0.007475,
+   -0.034993,
+   -0.072379,
+   -0.018943,
+   -0.033342,
+   -0.01235,
+   0.019911,
+   0.024956,
+   -0.036466,
+   0.067742,
+   0.074477,
+   -0.028433,
+   0.080243,
+   -0.014399,
+   0.026882,
+   -0.106616,
+   -0.259001,
+   -0.006963,
+   -0.299519,
+   -0.193274,
+   -0.055114,
+   0.25468,
+   0.006774,
+   0.006994,
+   -0.037942,
+   0.052505,
+   0.13917,
+   -0.030778,
+   0.058182,
+   -0.078145,
+   -0.065316,
+   -0.051863,
+   -0.090638,
+   -0.084133,
+   -0.24139,
+   -0.126998,
+   -0.026142,
+   -0.01678,
+   0.12992,
+   -0.038628,
+   0.029152,
+   -0.019597,
+   -0.005839,
+   0.017125,
+   -0.002386,
+   -0.023855,
+   -0.01036,
+   0.05302,
+   0.012393,
+   -0.006235,
+   -0.004011,
+   0.050525,
+   0.050354,
+   -0.21076,
+   -0.072415,
+   0.034878,
+   -0.13144,
+   -0.00128,
+   0.050017,
+   -0.089649,
+   -0.007724,
+   0.01375,
+   -0.015235,
+   -0.032379,
+   0.016865,
+   -0.06678,
+   -0.038687,
+   0.117379,
+   -0.00725,
+   -0.022848,
+   -0.025108,
+   0.047925,
+   -0.193062,
+   0.031076,
+   -0.018501,
+   -0.040053
+  ]
+ },
+ "effects": [
+  {
+   "feature": "skill (Glicko)",
+   "coef": 0.36693,
+   "lo90": 0.30632,
+   "hi90": 0.4191,
+   "points": 9.17,
+   "differs_in": 0.8422
+  },
+  {
+   "feature": "skill (Elo)",
+   "coef": 0.38564,
+   "lo90": 0.33264,
+   "hi90": 0.44672,
+   "points": 9.64,
+   "differs_in": 0.8422
+  },
+  {
+   "feature": "experience",
+   "coef": 0.03586,
+   "lo90": 0.00976,
+   "hi90": 0.06583,
+   "points": 0.9,
+   "differs_in": 0.5918
+  },
+  {
+   "feature": "matchup score",
+   "coef": 0.056,
+   "lo90": 0.00734,
+   "hi90": 0.1059,
+   "points": 1.4,
+   "differs_in": 0.9923
+  },
+  {
+   "feature": "bring-4 score",
+   "coef": 0.02605,
+   "lo90": 0.00199,
+   "hi90": 0.04867,
+   "points": 0.65,
+   "differs_in": 0.9971
+  },
+  {
+   "feature": "best damage (mean %)",
+   "coef": 0.25694,
+   "lo90": 0.07085,
+   "hi90": 0.4635,
+   "points": 6.42,
+   "differs_in": 0.9971
+  },
+  {
+   "feature": "OHKOs",
+   "coef": 0.06976,
+   "lo90": 0.01752,
+   "hi90": 0.11861,
+   "points": 1.74,
+   "differs_in": 0.8932
+  },
+  {
+   "feature": "2HKOs",
+   "coef": 0.04572,
+   "lo90": 0.01004,
+   "hi90": 0.08294,
+   "points": 1.14,
+   "differs_in": 0.9138
+  },
+  {
+   "feature": "outspeeds (share)",
+   "coef": 0.01375,
+   "lo90": -0.06302,
+   "hi90": 0.07576,
+   "points": 0.34,
+   "differs_in": 0.9613
+  },
+  {
+   "feature": "base speed (mean)",
+   "coef": -0.00054,
+   "lo90": -0.0024,
+   "hi90": 0.00104,
+   "points": -0.01,
+   "differs_in": 0.9886
+  },
+  {
+   "feature": "bulk (mean)",
+   "coef": 0.09846,
+   "lo90": -0.00549,
+   "hi90": 0.21935,
+   "points": 2.46,
+   "differs_in": 0.9958
+  },
+  {
+   "feature": "tool: Fake Out",
+   "coef": 0.02926,
+   "lo90": 0.01438,
+   "hi90": 0.04571,
+   "points": 0.73,
+   "differs_in": 0.7243
+  },
+  {
+   "feature": "tool: Intimidate",
+   "coef": -0.0023,
+   "lo90": -0.05794,
+   "hi90": 0.03702,
+   "points": -0.06,
+   "differs_in": 0.4942
+  },
+  {
+   "feature": "tool: Tailwind",
+   "coef": -0.02914,
+   "lo90": -0.08345,
+   "hi90": 0.02379,
+   "points": -0.73,
+   "differs_in": 0.5008
+  },
+  {
+   "feature": "tool: Trick Room",
+   "coef": -0.01619,
+   "lo90": -0.05948,
+   "hi90": 0.01614,
+   "points": -0.4,
+   "differs_in": 0.3502
+  },
+  {
+   "feature": "tool: Reflect",
+   "coef": 0.00759,
+   "lo90": -0.05057,
+   "hi90": 0.05047,
+   "points": 0.19,
+   "differs_in": 0.3078
+  },
+  {
+   "feature": "tool: Light Screen",
+   "coef": -0.03012,
+   "lo90": -0.06979,
+   "hi90": 0.01155,
+   "points": -0.75,
+   "differs_in": 0.3253
+  },
+  {
+   "feature": "tool: Redirection",
+   "coef": 0.07767,
+   "lo90": 0.04592,
+   "hi90": 0.10818,
+   "points": 1.94,
+   "differs_in": 0.5157
+  },
+  {
+   "feature": "tool: Sleep",
+   "coef": 0.05521,
+   "lo90": -0.05346,
+   "hi90": 0.15625,
+   "points": 1.38,
+   "differs_in": 0.1519
+  },
+  {
+   "feature": "tool: Taunt",
+   "coef": -0.06721,
+   "lo90": -0.20136,
+   "hi90": 0.06285,
+   "points": -1.68,
+   "differs_in": 0.0457
+  },
+  {
+   "feature": "tool: Encore",
+   "coef": 0.02614,
+   "lo90": -0.03345,
+   "hi90": 0.08045,
+   "points": 0.65,
+   "differs_in": 0.3212
+  },
+  {
+   "feature": "tool: Helping Hand",
+   "coef": -0.00219,
+   "lo90": -0.0441,
+   "hi90": 0.03209,
+   "points": -0.05,
+   "differs_in": 0.4003
+  },
+  {
+   "feature": "tool: Speed drops",
+   "coef": 0.05184,
+   "lo90": -0.0009,
+   "hi90": 0.09775,
+   "points": 1.3,
+   "differs_in": 0.3502
+  },
+  {
+   "feature": "tool: Paralysis",
+   "coef": -0.36765,
+   "lo90": -0.65724,
+   "hi90": -0.19395,
+   "points": -9.19,
+   "differs_in": 0.0136
+  },
+  {
+   "feature": "tool: Burn",
+   "coef": 0.10135,
+   "lo90": -0.00237,
+   "hi90": 0.22399,
+   "points": 2.53,
+   "differs_in": 0.1097
+  },
+  {
+   "feature": "tool: Priority attack",
+   "coef": 0.05685,
+   "lo90": 0.03239,
+   "hi90": 0.0773,
+   "points": 1.42,
+   "differs_in": 0.6738
+  },
+  {
+   "feature": "tool: Weather",
+   "coef": 0.0539,
+   "lo90": 0.00879,
+   "hi90": 0.09168,
+   "points": 1.35,
+   "differs_in": 0.5093
+  },
+  {
+   "feature": "tool: Terrain",
+   "coef": -0.04911,
+   "lo90": -0.08626,
+   "hi90": -0.0155,
+   "points": -1.23,
+   "differs_in": 0.4827
+  },
+  {
+   "feature": "tool: Setup",
+   "coef": 0.06189,
+   "lo90": 0.02868,
+   "hi90": 0.08956,
+   "points": 1.55,
+   "differs_in": 0.6245
+  },
+  {
+   "feature": "tool: Recovery",
+   "coef": 0.00196,
+   "lo90": -0.05913,
+   "hi90": 0.07518,
+   "points": 0.05,
+   "differs_in": 0.2049
+  },
+  {
+   "feature": "Trick Room x slow team",
+   "coef": -0.05517,
+   "lo90": -0.16005,
+   "hi90": 0.02376,
+   "points": -1.38,
+   "differs_in": 0.2809
+  },
+  {
+   "feature": "Tailwind x fast team",
+   "coef": 0.04957,
+   "lo90": -0.0064,
+   "hi90": 0.09455,
+   "points": 1.24,
+   "differs_in": 0.7604
+  },
+  {
+   "feature": "species: aegislash",
+   "coef": -0.01922,
+   "lo90": -0.19881,
+   "hi90": 0.12796,
+   "points": -0.48,
+   "differs_in": 0.009
+  },
+  {
+   "feature": "species: aerodactyl",
+   "coef": 0.0613,
+   "lo90": -0.27946,
+   "hi90": 0.23221,
+   "points": 1.53,
+   "differs_in": 0.0121
+  },
+  {
+   "feature": "species: altaria",
+   "coef": -0.09141,
+   "lo90": -0.28388,
+   "hi90": 0.04224,
+   "points": -2.29,
+   "differs_in": 0.0112
+  },
+  {
+   "feature": "species: annihilape",
+   "coef": 0.00584,
+   "lo90": -0.04752,
+   "hi90": 0.0668,
+   "points": 0.15,
+   "differs_in": 0.0297
+  },
+  {
+   "feature": "species: arcaninehisui",
+   "coef": 0.0187,
+   "lo90": -0.05256,
+   "hi90": 0.09512,
+   "points": 0.47,
+   "differs_in": 0.0629
+  },
+  {
+   "feature": "species: archaludon",
+   "coef": 0.00748,
+   "lo90": -0.01926,
+   "hi90": 0.03301,
+   "points": 0.19,
+   "differs_in": 0.1649
+  },
+  {
+   "feature": "species: armarouge",
+   "coef": 0.06819,
+   "lo90": -0.01293,
+   "hi90": 0.12862,
+   "points": 1.7,
+   "differs_in": 0.0598
+  },
+  {
+   "feature": "species: basculegion",
+   "coef": 0.02613,
+   "lo90": 0.00086,
+   "hi90": 0.04787,
+   "points": 0.65,
+   "differs_in": 0.4392
+  },
+  {
+   "feature": "species: baxcalibur",
+   "coef": -0.05163,
+   "lo90": -0.22258,
+   "hi90": 0.08722,
+   "points": -1.29,
+   "differs_in": 0.013
+  },
+  {
+   "feature": "species: blastoise",
+   "coef": -0.03003,
+   "lo90": -0.20064,
+   "hi90": 0.19553,
+   "points": -0.75,
+   "differs_in": 0.0095
+  },
+  {
+   "feature": "species: blaziken",
+   "coef": 0.07574,
+   "lo90": 0.01075,
+   "hi90": 0.13138,
+   "points": 1.89,
+   "differs_in": 0.0484
+  },
+  {
+   "feature": "species: camerupt",
+   "coef": 0.05932,
+   "lo90": 0.00534,
+   "hi90": 0.09488,
+   "points": 1.48,
+   "differs_in": 0.0613
+  },
+  {
+   "feature": "species: ceruledge",
+   "coef": -0.0333,
+   "lo90": -0.14571,
+   "hi90": 0.06023,
+   "points": -0.83,
+   "differs_in": 0.0134
+  },
+  {
+   "feature": "species: charizard",
+   "coef": 0.01848,
+   "lo90": -0.00186,
+   "hi90": 0.04231,
+   "points": 0.46,
+   "differs_in": 0.2761
+  },
+  {
+   "feature": "species: clefable",
+   "coef": -0.07357,
+   "lo90": -0.18524,
+   "hi90": 0.03878,
+   "points": -1.84,
+   "differs_in": 0.0145
+  },
+  {
+   "feature": "species: cobalion",
+   "coef": -0.02279,
+   "lo90": -0.23905,
+   "hi90": 0.09455,
+   "points": -0.57,
+   "differs_in": 0.0136
+  },
+  {
+   "feature": "species: corviknight",
+   "coef": -0.03798,
+   "lo90": -0.217,
+   "hi90": 0.08885,
+   "points": -0.95,
+   "differs_in": 0.0084
+  },
+  {
+   "feature": "species: delphox",
+   "coef": -0.00243,
+   "lo90": -0.04647,
+   "hi90": 0.04157,
+   "points": -0.06,
+   "differs_in": 0.069
+  },
+  {
+   "feature": "species: dondozo",
+   "coef": -0.00747,
+   "lo90": -0.08736,
+   "hi90": 0.05418,
+   "points": -0.19,
+   "differs_in": 0.0506
+  },
+  {
+   "feature": "species: dragapult",
+   "coef": -0.03499,
+   "lo90": -0.06401,
+   "hi90": -0.00776,
+   "points": -0.87,
+   "differs_in": 0.1341
+  },
+  {
+   "feature": "species: dragonite",
+   "coef": -0.07238,
+   "lo90": -0.14952,
+   "hi90": 0.01923,
+   "points": -1.81,
+   "differs_in": 0.0453
+  },
+  {
+   "feature": "species: excadrill",
+   "coef": -0.01894,
+   "lo90": -0.0592,
+   "hi90": 0.00803,
+   "points": -0.47,
+   "differs_in": 0.129
+  },
+  {
+   "feature": "species: farigiraf",
+   "coef": -0.03334,
+   "lo90": -0.06056,
+   "hi90": -0.01054,
+   "points": -0.83,
+   "differs_in": 0.213
+  },
+  {
+   "feature": "species: flamigo",
+   "coef": -0.01235,
+   "lo90": -0.21109,
+   "hi90": 0.11885,
+   "points": -0.31,
+   "differs_in": 0.0165
+  },
+  {
+   "feature": "species: floetteeternal",
+   "coef": 0.01991,
+   "lo90": -0.00095,
+   "hi90": 0.04095,
+   "points": 0.5,
+   "differs_in": 0.2761
+  },
+  {
+   "feature": "species: froslass",
+   "coef": 0.02496,
+   "lo90": -0.01243,
+   "hi90": 0.05778,
+   "points": 0.62,
+   "differs_in": 0.1761
+  },
+  {
+   "feature": "species: garchomp",
+   "coef": -0.03647,
+   "lo90": -0.06394,
+   "hi90": -0.00953,
+   "points": -0.91,
+   "differs_in": 0.2996
+  },
+  {
+   "feature": "species: gardevoir",
+   "coef": 0.06774,
+   "lo90": 0.00441,
+   "hi90": 0.1172,
+   "points": 1.69,
+   "differs_in": 0.0609
+  },
+  {
+   "feature": "species: gengar",
+   "coef": 0.07448,
+   "lo90": 0.0153,
+   "hi90": 0.11252,
+   "points": 1.86,
+   "differs_in": 0.1038
+  },
+  {
+   "feature": "species: gholdengo",
+   "coef": -0.02843,
+   "lo90": -0.06248,
+   "hi90": 0.00616,
+   "points": -0.71,
+   "differs_in": 0.1605
+  },
+  {
+   "feature": "species: glimmora",
+   "coef": 0.08024,
+   "lo90": 0.03345,
+   "hi90": 0.13373,
+   "points": 2.01,
+   "differs_in": 0.0871
+  },
+  {
+   "feature": "species: gliscor",
+   "coef": -0.0144,
+   "lo90": -0.15435,
+   "hi90": 0.11037,
+   "points": -0.36,
+   "differs_in": 0.0125
+  },
+  {
+   "feature": "species: golisopod",
+   "coef": 0.02688,
+   "lo90": -0.01159,
+   "hi90": 0.06504,
+   "points": 0.67,
+   "differs_in": 0.14
+  },
+  {
+   "feature": "species: golurk",
+   "coef": -0.10662,
+   "lo90": -0.29308,
+   "hi90": 0.01398,
+   "points": -2.67,
+   "differs_in": 0.0108
+  },
+  {
+   "feature": "species: greninja",
+   "coef": -0.259,
+   "lo90": -0.4502,
+   "hi90": -0.05721,
+   "points": -6.48,
+   "differs_in": 0.0092
+  },
+  {
+   "feature": "species: grimmsnarl",
+   "coef": -0.00696,
+   "lo90": -0.04692,
+   "hi90": 0.04147,
+   "points": -0.17,
+   "differs_in": 0.0925
+  },
+  {
+   "feature": "species: gyarados",
+   "coef": -0.29952,
+   "lo90": -0.4766,
+   "hi90": -0.16451,
+   "points": -7.49,
+   "differs_in": 0.009
+  },
+  {
+   "feature": "species: hatterene",
+   "coef": -0.19327,
+   "lo90": -0.34195,
+   "hi90": -0.03537,
+   "points": -4.83,
+   "differs_in": 0.0095
+  },
+  {
+   "feature": "species: heatran",
+   "coef": -0.05511,
+   "lo90": -0.08786,
+   "hi90": -0.01241,
+   "points": -1.38,
+   "differs_in": 0.2332
+  },
+  {
+   "feature": "species: hippowdon",
+   "coef": 0.25468,
+   "lo90": 0.06135,
+   "hi90": 0.46278,
+   "points": 6.37,
+   "differs_in": 0.0095
+  },
+  {
+   "feature": "species: incineroar",
+   "coef": 0.00677,
+   "lo90": -0.00808,
+   "hi90": 0.01926,
+   "points": 0.17,
+   "differs_in": 0.4001
+  },
+  {
+   "feature": "species: indeedee",
+   "coef": 0.00699,
+   "lo90": -0.01698,
+   "hi90": 0.03026,
+   "points": 0.17,
+   "differs_in": 0.1981
+  },
+  {
+   "feature": "species: kangaskhan",
+   "coef": -0.03794,
+   "lo90": -0.12148,
+   "hi90": 0.04449,
+   "points": -0.95,
+   "differs_in": 0.0123
+  },
+  {
+   "feature": "species: kingambit",
+   "coef": 0.0525,
+   "lo90": 0.02919,
+   "hi90": 0.07198,
+   "points": 1.31,
+   "differs_in": 0.4029
+  },
+  {
+   "feature": "species: kommoo",
+   "coef": 0.13917,
+   "lo90": 0.05781,
+   "hi90": 0.22012,
+   "points": 3.48,
+   "differs_in": 0.035
+  },
+  {
+   "feature": "species: latias",
+   "coef": -0.03078,
+   "lo90": -0.10795,
+   "hi90": 0.02551,
+   "points": -0.77,
+   "differs_in": 0.0431
+  },
+  {
+   "feature": "species: latios",
+   "coef": 0.05818,
+   "lo90": -0.07718,
+   "hi90": 0.18212,
+   "points": 1.45,
+   "differs_in": 0.0233
+  },
+  {
+   "feature": "species: lucario",
+   "coef": -0.07815,
+   "lo90": -0.28858,
+   "hi90": 0.06441,
+   "points": -1.95,
+   "differs_in": 0.0125
+  },
+  {
+   "feature": "species: lycanrocdusk",
+   "coef": -0.06532,
+   "lo90": -0.32643,
+   "hi90": 0.14347,
+   "points": -1.63,
+   "differs_in": 0.0125
+  },
+  {
+   "feature": "species: mamoswine",
+   "coef": -0.05186,
+   "lo90": -0.1692,
+   "hi90": 0.04535,
+   "points": -1.3,
+   "differs_in": 0.0204
+  },
+  {
+   "feature": "species: maushold",
+   "coef": -0.09064,
+   "lo90": -0.20071,
+   "hi90": 0.05101,
+   "points": -2.27,
+   "differs_in": 0.0134
+  },
+  {
+   "feature": "species: mawile",
+   "coef": -0.08413,
+   "lo90": -0.21008,
+   "hi90": 0.01332,
+   "points": -2.1,
+   "differs_in": 0.0196
+  },
+  {
+   "feature": "species: meganium",
+   "coef": -0.24139,
+   "lo90": -0.3554,
+   "hi90": -0.12595,
+   "points": -6.03,
+   "differs_in": 0.0152
+  },
+  {
+   "feature": "species: meowscarada",
+   "coef": -0.127,
+   "lo90": -0.34089,
+   "hi90": -0.01542,
+   "points": -3.17,
+   "differs_in": 0.0196
+  },
+  {
+   "feature": "species: metagross",
+   "coef": -0.02614,
+   "lo90": -0.06553,
+   "hi90": 0.01827,
+   "points": -0.65,
+   "differs_in": 0.1213
+  },
+  {
+   "feature": "species: milotic",
+   "coef": -0.01678,
+   "lo90": -0.05601,
+   "hi90": 0.02201,
+   "points": -0.42,
+   "differs_in": 0.095
+  },
+  {
+   "feature": "species: mimikyu",
+   "coef": 0.12992,
+   "lo90": 0.0015,
+   "hi90": 0.23978,
+   "points": 3.25,
+   "differs_in": 0.0114
+  },
+  {
+   "feature": "species: ninetalesalola",
+   "coef": -0.03863,
+   "lo90": -0.11299,
+   "hi90": 0.01664,
+   "points": -0.97,
+   "differs_in": 0.0747
+  },
+  {
+   "feature": "species: pelipper",
+   "coef": 0.02915,
+   "lo90": 0.00215,
+   "hi90": 0.05547,
+   "points": 0.73,
+   "differs_in": 0.1559
+  },
+  {
+   "feature": "species: politoed",
+   "coef": -0.0196,
+   "lo90": -0.1653,
+   "hi90": 0.06332,
+   "points": -0.49,
+   "differs_in": 0.022
+  },
+  {
+   "feature": "species: primarina",
+   "coef": -0.00584,
+   "lo90": -0.02799,
+   "hi90": 0.01619,
+   "points": -0.15,
+   "differs_in": 0.3262
+  },
+  {
+   "feature": "species: raichu",
+   "coef": 0.01712,
+   "lo90": -0.0032,
+   "hi90": 0.0391,
+   "points": 0.43,
+   "differs_in": 0.3904
+  },
+  {
+   "feature": "species: regice",
+   "coef": -0.00239,
+   "lo90": -0.11475,
+   "hi90": 0.11194,
+   "points": -0.06,
+   "differs_in": 0.0125
+  },
+  {
+   "feature": "species: regidrago",
+   "coef": -0.02386,
+   "lo90": -0.04904,
+   "hi90": 0.00214,
+   "points": -0.6,
+   "differs_in": 0.2113
+  },
+  {
+   "feature": "species: regieleki",
+   "coef": -0.01036,
+   "lo90": -0.04297,
+   "hi90": 0.02316,
+   "points": -0.26,
+   "differs_in": 0.166
+  },
+  {
+   "feature": "species: registeel",
+   "coef": 0.05302,
+   "lo90": -0.17329,
+   "hi90": 0.16402,
+   "points": 1.33,
+   "differs_in": 0.0178
+  },
+  {
+   "feature": "species: rhyperior",
+   "coef": 0.01239,
+   "lo90": -0.2773,
+   "hi90": 0.16774,
+   "points": 0.31,
+   "differs_in": 0.0092
+  },
+  {
+   "feature": "species: rillaboom",
+   "coef": -0.00624,
+   "lo90": -0.01821,
+   "hi90": 0.00536,
+   "points": -0.16,
+   "differs_in": 0.4871
+  },
+  {
+   "feature": "species: rotomwash",
+   "coef": -0.00401,
+   "lo90": -0.12004,
+   "hi90": 0.0781,
+   "points": -0.1,
+   "differs_in": 0.0134
+  },
+  {
+   "feature": "species: sableye",
+   "coef": 0.05053,
+   "lo90": -0.03679,
+   "hi90": 0.14793,
+   "points": 1.26,
+   "differs_in": 0.0237
+  },
+  {
+   "feature": "species: salamence",
+   "coef": 0.05035,
+   "lo90": 0.02256,
+   "hi90": 0.07943,
+   "points": 1.26,
+   "differs_in": 0.2706
+  },
+  {
+   "feature": "species: sceptile",
+   "coef": -0.21076,
+   "lo90": -0.31798,
+   "hi90": -0.12596,
+   "points": -5.27,
+   "differs_in": 0.0099
+  },
+  {
+   "feature": "species: scizor",
+   "coef": -0.07241,
+   "lo90": -0.38445,
+   "hi90": 0.1371,
+   "points": -1.81,
+   "differs_in": 0.0112
+  },
+  {
+   "feature": "species: scovillain",
+   "coef": 0.03488,
+   "lo90": -0.01082,
+   "hi90": 0.06887,
+   "points": 0.87,
+   "differs_in": 0.0725
+  },
+  {
+   "feature": "species: scrafty",
+   "coef": -0.13144,
+   "lo90": -0.28182,
+   "hi90": 0.01778,
+   "points": -3.29,
+   "differs_in": 0.013
+  },
+  {
+   "feature": "species: sinistcha",
+   "coef": -0.00128,
+   "lo90": -0.03669,
+   "hi90": 0.03134,
+   "points": -0.03,
+   "differs_in": 0.1559
+  },
+  {
+   "feature": "species: sneasler",
+   "coef": 0.05002,
+   "lo90": 0.02871,
+   "hi90": 0.074,
+   "points": 1.25,
+   "differs_in": 0.4825
+  },
+  {
+   "feature": "species: snorlax",
+   "coef": -0.08965,
+   "lo90": -0.30421,
+   "hi90": 0.05565,
+   "points": -2.24,
+   "differs_in": 0.0097
+  },
+  {
+   "feature": "species: staraptor",
+   "coef": -0.00772,
+   "lo90": -0.03612,
+   "hi90": 0.01164,
+   "points": -0.19,
+   "differs_in": 0.1989
+  },
+  {
+   "feature": "species: swampert",
+   "coef": 0.01375,
+   "lo90": -0.0563,
+   "hi90": 0.06808,
+   "points": 0.34,
+   "differs_in": 0.0323
+  },
+  {
+   "feature": "species: sylveon",
+   "coef": -0.01524,
+   "lo90": -0.06691,
+   "hi90": 0.02877,
+   "points": -0.38,
+   "differs_in": 0.1161
+  },
+  {
+   "feature": "species: talonflame",
+   "coef": -0.03238,
+   "lo90": -0.14556,
+   "hi90": 0.06915,
+   "points": -0.81,
+   "differs_in": 0.0354
+  },
+  {
+   "feature": "species: tatsugiri",
+   "coef": 0.01686,
+   "lo90": -0.02583,
+   "hi90": 0.05813,
+   "points": 0.42,
+   "differs_in": 0.0851
+  },
+  {
+   "feature": "species: terrakion",
+   "coef": -0.06678,
+   "lo90": -0.21694,
+   "hi90": 0.08268,
+   "points": -1.67,
+   "differs_in": 0.013
+  },
+  {
+   "feature": "species: torkoal",
+   "coef": -0.03869,
+   "lo90": -0.1107,
+   "hi90": 0.04973,
+   "points": -0.97,
+   "differs_in": 0.0308
+  },
+  {
+   "feature": "species: toxapex",
+   "coef": 0.11738,
+   "lo90": 0.00089,
+   "hi90": 0.22738,
+   "points": 2.93,
+   "differs_in": 0.0222
+  },
+  {
+   "feature": "species: tsareena",
+   "coef": -0.00725,
+   "lo90": -0.09407,
+   "hi90": 0.05224,
+   "points": -0.18,
+   "differs_in": 0.0165
+  },
+  {
+   "feature": "species: typhlosionhisui",
+   "coef": -0.02285,
+   "lo90": -0.14547,
+   "hi90": 0.09041,
+   "points": -0.57,
+   "differs_in": 0.0149
+  },
+  {
+   "feature": "species: tyranitar",
+   "coef": -0.02511,
+   "lo90": -0.05243,
+   "hi90": 0.00323,
+   "points": -0.63,
+   "differs_in": 0.1405
+  },
+  {
+   "feature": "species: venusaur",
+   "coef": 0.04792,
+   "lo90": -0.0048,
+   "hi90": 0.0929,
+   "points": 1.2,
+   "differs_in": 0.0824
+  },
+  {
+   "feature": "species: vivillon",
+   "coef": -0.19306,
+   "lo90": -0.3728,
+   "hi90": -0.03481,
+   "points": -4.83,
+   "differs_in": 0.0163
+  },
+  {
+   "feature": "species: volcarona",
+   "coef": 0.03108,
+   "lo90": -0.00384,
+   "hi90": 0.06491,
+   "points": 0.78,
+   "differs_in": 0.1148
+  },
+  {
+   "feature": "species: whimsicott",
+   "coef": -0.0185,
+   "lo90": -0.03609,
+   "hi90": -0.00178,
+   "points": -0.46,
+   "differs_in": 0.2939
+  },
+  {
+   "feature": "species: zoroarkhisui",
+   "coef": -0.04005,
+   "lo90": -0.21395,
+   "hi90": 0.0838,
+   "points": -1.0,
+   "differs_in": 0.0112
+  }
+ ]
+}

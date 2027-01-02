@@ -1,0 +1,170 @@
+{
+ "regulation": "regmd",
+ "matches": 4549,
+ "fit_matches": 3241,
+ "test_matches": 1308,
+ "test_dates": [
+  "2026-12-30",
+  "2027-01-02"
+ ],
+ "models": {
+  "team vs team (bring 4)": {
+   "k": 0.1271,
+   "accuracy": 0.513,
+   "log_loss": 0.6916,
+   "brier": 0.2492,
+   "calibration": [
+    {
+     "score": -1.5,
+     "predicted": 0.453,
+     "actual": 0.458,
+     "matches": 262
+    },
+    {
+     "score": -0.58,
+     "predicted": 0.482,
+     "actual": 0.519,
+     "matches": 262
+    },
+    {
+     "score": 0.01,
+     "predicted": 0.5,
+     "actual": 0.584,
+     "matches": 262
+    },
+    {
+     "score": 0.58,
+     "predicted": 0.518,
+     "actual": 0.517,
+     "matches": 261
+    },
+    {
+     "score": 1.59,
+     "predicted": 0.55,
+     "actual": 0.533,
+     "matches": 261
+    }
+   ]
+  },
+  "team vs team (all 6)": {
+   "k": 0.2706,
+   "accuracy": 0.5235,
+   "log_loss": 0.6909,
+   "brier": 0.2489,
+   "calibration": [
+    {
+     "score": -0.74,
+     "predicted": 0.45,
+     "actual": 0.443,
+     "matches": 262
+    },
+    {
+     "score": -0.28,
+     "predicted": 0.481,
+     "actual": 0.538,
+     "matches": 262
+    },
+    {
+     "score": 0.0,
+     "predicted": 0.5,
+     "actual": 0.55,
+     "matches": 262
+    },
+    {
+     "score": 0.29,
+     "predicted": 0.519,
+     "actual": 0.533,
+     "matches": 261
+    },
+    {
+     "score": 0.8,
+     "predicted": 0.554,
+     "actual": 0.548,
+     "matches": 261
+    }
+   ]
+  },
+  "score vs the meta": {
+   "k": 0.4403,
+   "accuracy": 0.5195,
+   "log_loss": 0.6902,
+   "brier": 0.2486,
+   "calibration": [
+    {
+     "score": -0.6,
+     "predicted": 0.434,
+     "actual": 0.469,
+     "matches": 262
+    },
+    {
+     "score": -0.22,
+     "predicted": 0.476,
+     "actual": 0.531,
+     "matches": 262
+    },
+    {
+     "score": 0.02,
+     "predicted": 0.502,
+     "actual": 0.542,
+     "matches": 262
+    },
+    {
+     "score": 0.26,
+     "predicted": 0.528,
+     "actual": 0.467,
+     "matches": 261
+    },
+    {
+     "score": 0.69,
+     "predicted": 0.575,
+     "actual": 0.602,
+     "matches": 261
+    }
+   ]
+  },
+  "popularity": {
+   "k": 0.0183,
+   "accuracy": 0.5318,
+   "log_loss": 0.6914,
+   "brier": 0.2491,
+   "calibration": [
+    {
+     "score": -12.11,
+     "predicted": 0.445,
+     "actual": 0.477,
+     "matches": 262
+    },
+    {
+     "score": -3.8,
+     "predicted": 0.483,
+     "actual": 0.492,
+     "matches": 262
+    },
+    {
+     "score": 0.15,
+     "predicted": 0.501,
+     "actual": 0.546,
+     "matches": 262
+    },
+    {
+     "score": 4.55,
+     "predicted": 0.521,
+     "actual": 0.544,
+     "matches": 261
+    },
+    {
+     "score": 11.55,
+     "predicted": 0.553,
+     "actual": 0.552,
+     "matches": 261
+    }
+   ]
+  },
+  "coin flip": {
+   "k": 0.0,
+   "accuracy": 0.5,
+   "log_loss": 0.6931,
+   "brier": 0.25
+  }
+ }
+}

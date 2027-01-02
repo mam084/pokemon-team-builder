@@ -1,64 +1,71 @@
 {
  "regulation": "regmd",
- "usage_month": "replays",
- "teams": 0,
- "pairing_teams": 0,
- "train_teams": 0,
- "test_teams": 0,
- "train_tournaments": 0,
- "test_tournaments": 0,
+ "usage_month": "2026-12",
+ "teams": 2005,
+ "pairing_teams": 750,
+ "train_teams": 650,
+ "test_teams": 605,
+ "train_tournaments": 10,
+ "test_tournaments": 11,
  "test_dates": [
-  "",
-  ""
+  "2026-12-30",
+  "2027-01-02"
  ],
- "queries": 0,
- "candidate_pool": 0,
+ "queries": 3630,
+ "candidate_pool": 66,
  "tuned_weights": {
-  "synergy": 0.0,
+  "synergy": 1.0,
   "defense": 0.0,
   "offense": 0.0,
   "roles": 0.0,
-  "meta": 1.0,
+  "meta": 0.0,
   "plan": 0.0
  },
- "train_mrr": 0.0,
+ "train_mrr": 0.651,
  "results": {
   "tuned weights": {
-   "hit@1": 0.0,
-   "hit@5": 0.0,
-   "hit@10": 0.0,
-   "mrr": 0.0,
-   "in_pool": 0.0
+   "hit@1": 0.4796,
+   "hit@5": 0.7028,
+   "hit@10": 0.7744,
+   "mrr": 0.5794,
+   "in_pool": 0.8879
   },
   "hand-set weights": {
-   "hit@1": 0.0,
-   "hit@5": 0.0,
-   "hit@10": 0.0,
-   "mrr": 0.0,
-   "in_pool": 0.0
+   "hit@1": 0.1716,
+   "hit@5": 0.4264,
+   "hit@10": 0.5725,
+   "mrr": 0.3006,
+   "in_pool": 0.8879
   },
   "synergy only": {
-   "hit@1": 0.0,
-   "hit@5": 0.0,
-   "hit@10": 0.0,
-   "mrr": 0.0,
-   "in_pool": 0.0
+   "hit@1": 0.4796,
+   "hit@5": 0.7028,
+   "hit@10": 0.7744,
+   "mrr": 0.5794,
+   "in_pool": 0.8879
   },
   "popularity only": {
-   "hit@1": 0.0,
-   "hit@5": 0.0,
-   "hit@10": 0.0,
-   "mrr": 0.0,
-   "in_pool": 0.0
+   "hit@1": 0.1168,
+   "hit@5": 0.3336,
+   "hit@10": 0.4738,
+   "mrr": 0.2286,
+   "in_pool": 0.8879
+  },
+  "before: lift synergy": {
+   "hit@1": 0.3722,
+   "hit@5": 0.6328,
+   "hit@10": 0.7091,
+   "mrr": 0.4879,
+   "in_pool": 0.8879
   },
   "random": {
-   "hit@1": 0.0,
-   "hit@5": 0.0,
-   "hit@10": 0.0,
-   "mrr": 0.0,
+   "hit@1": 0.0152,
+   "hit@5": 0.0758,
+   "hit@10": 0.1515,
+   "mrr": 0.0723,
    "in_pool": 1.0
   }
  },
  "format": "gen9championsvgc2026regmd",
- "seconds": 0.0
+ "seconds": 325.4
 }
